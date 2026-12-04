@@ -345,11 +345,6 @@ sequenceDiagram
 
 모델이 상황을 보고 어떤 도구를 쓸지 **스스로 판단**하고, 코드가 그 도구를 **실행**하고, 모델이 결과를 보고 다시 답해요. 이 흐름이 AI 에이전트의 핵심 원리예요. 도구가 많아지고 이 과정을 여러 번 되풀이하면 더 복잡한 일을 해내는 에이전트가 돼요.
 
-**더 나아가기**
-
-- **MCP(Model Context Protocol)**: 이런 도구를 여러 AI 앱에서 같은 방식으로 연결할 수 있게 정한 표준이에요.
-- **피지컬 AI**: 함수가 화면 대신 실제 기기를 움직이면 피지컬 AI가 돼요. [E3 pixel](examples/E3_pixel/)은 고른 색을 시리얼 통신으로 네오픽셀에 보내는 예제예요. 05의 `change_color`가 이 일을 하게 바꾸면 챗봇이 실제 조명을 켜요. 최근에는 오픈AI의 GPT-6 Astra처럼 대형 모델이 로봇의 기술 함수(잡기, 이동 등)를 불러 실제 로봇을 움직이게 하는 시도도 나오고 있어요.
-
 ## 🔗 참고 링크
 
 - [How to install uv on Windows](https://pydevtools.com/handbook/how-to/how-to-install-uv-on-windows/) (pydevtools, 영어): 윈도우에서 uv를 설치하는 방법과 설치가 안 될 때의 해결법(실행 정책 오류, uv를 찾지 못할 때, 백신이 막을 때)
