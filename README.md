@@ -322,7 +322,7 @@ for content in st.session_state.chat_session.get_history():
 
 ### function calling
 
-[05 무드등 챗봇](examples/05_function_tools/function_tools.py)은 제미나이에게 `change_color` 함수를 도구로 쥐여 줘요. 제미나이는 함수를 직접 실행하지 않아요. "이 함수를 이 값으로 불러 달라"고 **요청**하고, 실행은 우리 코드(SDK)가 해요.
+[05 내 감정을 알아주는 챗봇](examples/05_function_tools/function_tools.py)은 제미나이에게 `change_color` 함수를 도구로 쥐여 줘요. 제미나이는 함수를 직접 실행하지 않아요. "이 함수를 이 값으로 불러 달라"고 **요청**하고, 실행은 우리 코드(SDK)가 해요.
 
 ```mermaid
 sequenceDiagram
