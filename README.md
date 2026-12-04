@@ -395,7 +395,7 @@ VS Code에서 `.env` 파일을 만들고 키를 넣습니다.
 
 1. VS Code 왼쪽 탐색기(Explorer)에서 파일 목록 아래 빈 곳을 마우스 오른쪽 버튼으로 누르고 [새 파일(New File)]을 고릅니다. 이름에 `.env`를 입력하고 Enter를 누릅니다.
 2. `.env.example`을 열고 Ctrl + A, Ctrl + C로 내용을 모두 복사합니다. `.env`로 돌아와 Ctrl + V로 붙여 넣습니다.
-3. `여기에_발급받은_API_키를_입력하세요`를 지우고 그 자리에 발급받은 키를 붙여 넣습니다. 따옴표나 띄어쓰기 없이 바로 씁니다. Ctrl + S로 저장합니다.
+3. `your_api_key_here`를 지우고 그 자리에 발급받은 키를 붙여 넣습니다. 따옴표나 띄어쓰기 없이 바로 씁니다. Ctrl + S로 저장합니다.
 4. 키를 넣거나 바꾼 뒤에는 터미널에서 Ctrl + C로 앱을 끄고 다시 실행합니다.
 
 키를 코드에 직접 적으면 코드를 공유하거나 깃허브에 올릴 때 키도 함께 새어 나갑니다. 그래서 키는 `.env`에 따로 둡니다. `.env`는 `.gitignore`에 들어 있어서 깃에 올라가지 않습니다.
@@ -527,8 +527,8 @@ uv run streamlit run examples/03_chatbot/chatbot.py
 
 | 증상 | 원인 | 해결 |
 |---|---|---|
-| `UnicodeEncodeError: 'ascii' codec can't encode` | `.env`의 `여기에_발급받은_API_키를_입력하세요`를 지우지 않음 | 안내 문구를 지우고 키만 남긴 뒤 앱을 껐다 다시 실행 |
-| `400 INVALID_ARGUMENT`, `API key not valid` | 키가 틀림 (일부만 복사했거나 다른 글자가 붙음) | 키를 다시 복사해 넣고 앱을 껐다 다시 실행 |
+| `400 INVALID_ARGUMENT`, `API key not valid` | 키가 틀림 (`.env`의 `your_api_key_here`를 지우지 않았거나, 키를 일부만 복사했거나, 다른 글자가 붙음) | `=` 뒤를 모두 지우고 키를 다시 복사해 넣은 뒤 앱을 껐다 다시 실행 |
+| `UnicodeEncodeError: 'ascii' codec can't encode` | 키에 한글이 섞임 | `=` 뒤를 모두 지우고 키를 다시 복사해 넣은 뒤 앱을 껐다 다시 실행 |
 | `429 RESOURCE_EXHAUSTED` | 정해진 시간 안에 보낼 수 있는 요청 수를 넘음 | 잠시 기다렸다가 다시 보내기 |
 | `503 UNAVAILABLE` | 구글 서버에 요청이 몰림 | 잠시 기다렸다가 다시 보내기 |
 | `ConnectError` | 인터넷이 끊김 | 인터넷 연결을 확인하고 다시 보내기 |
