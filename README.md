@@ -245,18 +245,22 @@ st.write("카운트:", st.session_state.count)
 
 [03 챗봇](examples/03_chatbot/chatbot.py)에서 제미나이 API에 연결해요.
 
-**API 키 설정**
+#### 1. AI Studio에서 키 발급 받기
 
-1. `.env.example`을 복사해서 `.env` 파일을 만들어요.
+[Google AI Studio](https://aistudio.google.com/apikey)에서 키를 발급받아요.
 
-   ```powershell
-   copy .env.example .env
-   ```
+#### 2. API 키 설정
 
-2. `.env`를 열고 `GEMINI_API_KEY=` 뒤에 키를 붙여 넣어요. 따옴표나 띄어쓰기 없이 바로 써요. 키는 [Google AI Studio](https://aistudio.google.com/apikey)에서 발급해요. 수업에서는 강사가 나눠 줘요.
-3. 키를 넣거나 바꾼 뒤에는 Ctrl + C로 앱을 끄고 다시 실행해요.
+VS Code에서 `.env` 파일을 만들고 키를 넣어요.
 
-`.env`는 `.gitignore`에 들어 있어서 깃에 올라가지 않아요. "API 키가 설정되지 않았습니다"가 뜨면 프로젝트 맨 위 폴더에 `.env`가 있는지, 이름이 `.env.txt`로 저장되지 않았는지 확인해요.
+1. VS Code 왼쪽 탐색기에서 파일 목록 아래 빈 곳을 마우스 오른쪽 버튼으로 누르고 [새 파일]을 골라요. 이름에 `.env`를 입력하고 Enter를 눌러요.
+2. `.env.example`을 열고 Ctrl + A, Ctrl + C로 내용을 모두 복사해요. `.env`로 돌아와 Ctrl + V로 붙여 넣어요.
+3. `여기에_발급받은_API_키를_입력하세요`를 지우고 그 자리에 발급받은 키를 붙여 넣어요. 따옴표나 띄어쓰기 없이 바로 써요. Ctrl + S로 저장해요.
+4. 키를 넣거나 바꾼 뒤에는 터미널에서 Ctrl + C로 앱을 끄고 다시 실행해요.
+
+`.env`는 `.gitignore`에 들어 있어서 깃에 올라가지 않아요. "API 키가 설정되지 않았습니다"가 뜨면 `.env`가 `README.md`와 같은 위치(프로젝트 맨 위)에 있는지 확인해요.
+
+#### 3. API 연동
 
 **연결은 한 번만: `@st.cache_resource`**
 
@@ -344,11 +348,6 @@ sequenceDiagram
 **AI 에이전트**
 
 모델이 상황을 보고 어떤 도구를 쓸지 **스스로 판단**하고, 코드가 그 도구를 **실행**하고, 모델이 결과를 보고 다시 답해요. 이 흐름이 AI 에이전트의 핵심 원리예요. 도구가 많아지고 이 과정을 여러 번 되풀이하면 더 복잡한 일을 해내는 에이전트가 돼요.
-
-**더 나아가기**
-
-- **MCP(Model Context Protocol)**: 이런 도구를 여러 AI 앱에서 같은 방식으로 연결할 수 있게 정한 표준이에요.
-- **피지컬 AI**: 함수가 화면 대신 실제 기기를 움직이면 피지컬 AI가 돼요. [E3 pixel](examples/E3_pixel/)은 고른 색을 시리얼 통신으로 네오픽셀에 보내는 예제예요. 05의 `change_color`가 이 일을 하게 바꾸면 챗봇이 실제 조명을 켜요. 최근에는 오픈AI의 GPT-6 Astra처럼 대형 모델이 로봇의 기술 함수(잡기, 이동 등)를 불러 실제 로봇을 움직이게 하는 시도도 나오고 있어요.
 
 ## 🔗 참고 링크
 
