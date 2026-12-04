@@ -222,6 +222,25 @@ if st.button("더하기"):
 st.write("카운트:", count)
 ```
 
+**실행 흐름**
+
+버튼을 한 번 누르면 다음 순서로 실행됩니다.
+
+1. 스크립트가 처음부터 다시 실행됩니다.
+2. `count = 0`이 다시 실행되어 `count`가 0이 됩니다.
+3. `st.button`은 방금 눌린 이 실행에서만 `True`를 돌려줍니다. 그래서 `count`가 1이 됩니다.
+4. 1을 출력합니다. 다시 눌러도 같은 일이 되풀이되어 늘 1입니다.
+
+[app.py](app.py)의 풍선이 버튼을 누를 때만 날아가는 것도 같은 이유입니다.
+
+**실행 확인**
+
+```powershell
+uv run streamlit run examples/01_counter/inmemory_counter.py
+```
+
+확인: 버튼을 여러 번 눌러도 카운트가 1에서 멈추면 됩니다.
+
 ### st.session_state
 
 `st.session_state`는 재실행해도 값이 남아 있는 저장소입니다. 처음 한 번만 값을 만들고, 그다음부터는 저장된 값을 꺼내 씁니다.
@@ -237,6 +256,21 @@ if st.button("더하기"):
 
 st.write("카운트:", st.session_state.count)
 ```
+
+**실행 확인**
+
+```powershell
+uv run streamlit run examples/01_counter/session_counter.py
+```
+
+확인: 버튼을 누를 때마다 카운트가 1씩 늘어나면 됩니다.
+
+**값이 지워지는 때**
+
+브라우저 탭 하나가 앱에 접속해 있는 동안을 세션이라고 합니다. `st.session_state`는 세션마다 하나씩 있고, 세션이 끝나면 함께 사라집니다.
+
+- 브라우저를 새로고침하면 새 세션이 시작됩니다. 그래서 카운트가 0으로 돌아갑니다.
+- 새 탭에서 같은 주소를 열면 0부터 따로 셉니다. 먼저 열어 둔 탭의 카운트는 그대로입니다.
 
 [02 에코봇](examples/02_echobot/echobot.py)도 같은 방법으로 대화 기록(`messages`)을 저장합니다.
 
