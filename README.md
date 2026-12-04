@@ -398,6 +398,58 @@ for content in st.session_state.chat_session.get_history():
             st.markdown(part.text)
 ```
 
+### 페르소나: 시스템 프롬프트
+
+페르소나는 챗봇의 역할, 성격, 말투입니다. 페르소나는 시스템 프롬프트로 정합니다. 시스템 프롬프트는 대화 전체에 적용되는 지시이고, 사용자 화면에는 보이지 않습니다.
+
+[04 고양이 챗봇](examples/04_persona/persona.py)은 03 챗봇과 거의 같습니다. 채팅 세션을 만들 때 시스템 프롬프트를 넣는 부분만 다릅니다.
+
+```python
+from google.genai import types
+
+if "chat_session" not in st.session_state:
+    st.session_state.chat_session = client.chats.create(
+        model=MODEL_NAME,
+        config=types.GenerateContentConfig(
+            system_instruction="너는 야옹이야. 고양이처럼 말해야해. 야옹!"
+        )
+    )
+```
+
+**설정 묶음: `config`와 `system_instruction`**
+
+`config`는 모델 설정을 묶어 넘기는 자리이고, `types.GenerateContentConfig`로 만듭니다. 그 안의 `system_instruction`에 시스템 프롬프트를 적습니다. 채팅 세션을 만들 때 한 번 넣으면 그 뒤로 `send_message`를 부를 때마다 계속 적용됩니다.
+
+**기록에 나오지 않는 이유**
+
+시스템 프롬프트는 대화 내용이 아니라 채팅 세션의 설정입니다. 그래서 `get_history()`가 돌려주는 기록에 들어가지 않고, 기록을 다시 그리는 화면에도 나오지 않습니다.
+
+**실행 확인**
+
+```powershell
+uv run streamlit run examples/04_persona/persona.py
+```
+
+확인: 아무 말이나 걸었을 때 고양이 말투로 답하면 됩니다.
+
+**나만의 캐릭터로 바꾸기**
+
+`system_instruction`의 문자열을 바꾸면 다른 캐릭터가 됩니다. 시스템 프롬프트에는 다음 세 가지를 담으면 좋습니다.
+
+- 역할: 챗봇이 누구인지 정합니다.
+- 말투: 어떤 말투로 답할지 정합니다.
+- 규칙: 꼭 지킬 것이나 하지 말아야 할 것을 정합니다.
+
+```python
+system_instruction="너는 초등학생에게 과학을 알려 주는 로봇 선생님이야. 문장 끝마다 '삐빅'을 붙여. 답은 세 문장 이내로 짧게 해."
+```
+
+시스템 프롬프트를 바꾸고 파일을 저장한 뒤에는 **브라우저를 새로고침**합니다. 채팅 세션이 `st.session_state`에 남아 있어서, 파일만 저장하면 예전 시스템 프롬프트로 만든 세션을 계속 씁니다. 새로고침하면 앞의 대화는 지워지고, 바꾼 시스템 프롬프트로 새 세션이 만들어집니다.
+
+**05 예제로 이어지는 점**
+
+05 예제도 같은 `config` 자리에 `system_instruction`을 쓰고, 여기에 도구 목록(`tools`)을 더합니다.
+
 ### 함수 호출(function calling)
 
 [05 내 감정을 알아주는 챗봇](examples/05_function_tools/function_tools.py)은 제미나이에게 `change_color` 함수를 도구로 쥐여 줍니다. 제미나이는 함수를 직접 실행하지 않습니다. "이 함수를 이 값으로 불러 달라"고 **요청**하고, 실행은 우리 코드(SDK)가 합니다.
