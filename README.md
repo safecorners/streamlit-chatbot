@@ -78,6 +78,8 @@ uv run streamlit run examples/03_chatbot/chatbot.py
 
 ## 개발 환경 설정 (How to Run)
 
+윈도우 기준입니다. 명령은 모두 VS Code 터미널에 입력합니다. 단계마다 확인까지 끝내고 다음으로 넘어갑니다.
+
 ### uv란?
 
 [uv](https://docs.astral.sh/uv/)는 파이썬 설치와 라이브러리(의존성) 관리를 한 번에 해 주는 도구입니다.
@@ -90,9 +92,17 @@ uv run streamlit run examples/03_chatbot/chatbot.py
 uv run streamlit run app.py
 ```
 
-윈도우 기준입니다. 명령은 모두 VS Code 터미널에 입력합니다. 단계마다 확인까지 끝내고 다음으로 넘어갑니다.
+### 1. VS Code 설치
 
-### 1. 프로젝트 내려받기
+1. [VS Code 내려받기](https://code.visualstudio.com/)에서 윈도우용 설치 파일을 받아 실행합니다. 사용권 계약에 동의한 뒤, 나머지 선택 사항은 그대로 두고 끝까지 진행합니다. 관리자 권한은 필요 없습니다.
+2. VS Code는 처음에 영어 화면으로 열립니다. 한국어 언어 팩을 설치하겠느냐는 알림이 나오면 설치하고 다시 시작합니다.
+3. 알림이 나오지 않으면 Ctrl + Shift + P를 누르고 `Configure Display Language`를 입력해 한국어를 고릅니다. 다시 시작하라고 하면 다시 시작합니다.
+
+확인: 위쪽 메뉴가 [파일(File)], [편집(Edit)]처럼 한글로 보이면 됩니다.
+
+아래 설명의 메뉴 이름은 한글(영어)로 함께 적었습니다. 영어 화면 그대로 따라가도 됩니다.
+
+### 2. 프로젝트 내려받기
 
 **ZIP으로 받기**
 
@@ -106,7 +116,7 @@ uv run streamlit run app.py
 <details>
 <summary>Git이 설치되어 있다면: git clone으로 받기</summary>
 
-VS Code를 열고 상단 메뉴에서 [터미널] → [새 터미널]을 눌러 입력합니다. 아직 폴더를 열지 않았으니 `cd ~`로 내 사용자 폴더로 먼저 이동합니다.
+VS Code를 열고 상단 메뉴에서 [터미널(Terminal)] → [새 터미널(New Terminal)]을 눌러 입력합니다. 아직 폴더를 열지 않았으니 `cd ~`로 내 사용자 폴더로 먼저 이동합니다.
 
 ```powershell
 cd ~
@@ -119,11 +129,16 @@ git clone https://github.com/safecorners/streamlit-chatbot.git
 
 **VS Code로 열기**
 
-VS Code에서 [파일] → [폴더 열기]로 내려받은 프로젝트 폴더를 열고, 단축키 Ctrl + `를 누르거나 상단 메뉴에서 [터미널] → [새 터미널]을 눌러 터미널을 엽니다. 아래 명령은 모두 이 터미널에 입력합니다.
+VS Code에서 [파일(File)] → [폴더 열기(Open Folder)]로 내려받은 프로젝트 폴더를 엽니다.
 
-확인: VS Code 왼쪽 탐색기에 `README.md`와 `pyproject.toml`이 바로 보이면 됩니다.
+- 폴더를 처음 열면 이 폴더의 작성자를 신뢰하는지 묻습니다. 신뢰한다(Yes, I trust the authors)를 고릅니다. 묻는 창 대신 위쪽에 제한 모드(Restricted Mode) 띠가 보이면 띠에서 폴더를 신뢰하도록 바꿉니다. 신뢰하지 않으면 터미널이 열리지 않거나 Python 확장이 꺼집니다.
+- 권장 확장을 설치하겠느냐는 알림이 나오면 설치합니다. Python 확장 등이 설치됩니다.
 
-### 2. 파이썬과 uv 설치
+단축키 Ctrl + `를 누르거나 상단 메뉴에서 [터미널(Terminal)] → [새 터미널(New Terminal)]을 눌러 터미널을 엽니다. 아래 명령은 모두 이 터미널에 입력합니다.
+
+확인: VS Code 왼쪽 탐색기(Explorer)에 `README.md`와 `pyproject.toml`이 바로 보이면 됩니다.
+
+### 3. 파이썬과 uv 설치
 
 **uv 설치**
 
@@ -149,20 +164,13 @@ uv python install
 
 확인: `Installed Python 3.12.x`가 나오면 됩니다.
 
-### 3. 의존성 설치
+### 4. 의존성 설치
 
 ```powershell
 uv sync
 ```
 
 `.venv` 폴더가 생기고, `uv.lock`에 적힌 버전 그대로 라이브러리가 설치됩니다.
-
-**VS Code에서 가상환경 확인**
-
-VS Code가 `.venv`의 파이썬을 자동으로 고릅니다. 오른쪽 아래 상태 표시줄에 `('.venv': venv)`가 보이는지 확인합니다. 안 보이면 직접 고릅니다.
-
-1. Ctrl + Shift + P를 누르고 `Python: Select Interpreter`를 입력합니다. 한국어 화면이면 "Python: 인터프리터 선택"으로 나옵니다.
-2. 목록에서 `.venv`가 들어간 항목을 고릅니다.
 
 **실행 확인**
 
@@ -172,15 +180,26 @@ uv run streamlit run app.py
 
 확인: 브라우저에 "안녕하세요." 화면이 뜨고, 버튼을 누르면 풍선이 날아갑니다. 앱을 끌 때는 터미널에서 Ctrl + C를 누릅니다.
 
-앞으로 예제를 실행할 때도 `streamlit run` 앞에 `uv run`을 붙입니다.
+앞으로 예제를 실행할 때도 `streamlit run` 앞에 `uv run`을 붙입니다. 다른 예제를 실행할 때는 먼저 Ctrl + C로 지금 앱을 끕니다. 끄지 않고 실행하면 `http://localhost:8502`처럼 주소가 다른 앱이 하나 더 뜹니다.
+
+**VS Code에서 가상환경 확인**
+
+실행에는 영향이 없습니다. `uv run`이 `.venv`의 파이썬으로 실행하기 때문입니다. 편집기에서 코드에 밑줄이 생기지 않고 자동 완성이 되게 하려는 확인입니다.
+
+VS Code가 `.venv`의 파이썬을 자동으로 고릅니다. `app.py`를 열고 오른쪽 아래 상태 표시줄에 `('.venv': venv)`가 보이는지 확인합니다. 이 표시는 파이썬 파일을 열었을 때만 나옵니다. 안 보이면 직접 고릅니다.
+
+1. Ctrl + Shift + P를 누르고 `Python: Select Interpreter`를 입력합니다. 한국어 화면이면 "Python: 인터프리터 선택"으로 나옵니다.
+2. 목록에서 `.venv`가 들어간 항목을 고릅니다.
 
 ### 자주 나는 오류
 
 | 증상 | 원인 | 해결 |
 |---|---|---|
+| VS Code 메뉴가 영어로 나옴 | 한국어 언어 팩이 설치되지 않음 | Ctrl + Shift + P → `Configure Display Language` → 한국어 고르기 (영어 화면 그대로 써도 됨) |
+| 터미널이 열리지 않거나 창 위쪽에 제한 모드(Restricted Mode) 띠가 보임 | 폴더를 신뢰하지 않음 | 위쪽 띠에서 폴더를 신뢰하도록 바꾸기 |
 | `uv`를 찾을 수 없다고 나옴 | VS Code가 uv 설치 전의 설정을 그대로 씀 | VS Code를 완전히 껐다 다시 켜기 |
 | uv 설치 명령이 막히거나 다운로드 오류가 남 | 보안 프로그램, 망 차단 | [윈도우 uv 설치 안내](https://pydevtools.com/handbook/how-to/how-to-install-uv-on-windows/)의 "Fix a failed install" 보기 |
-| `No pyproject.toml found`가 나옴 | 프로젝트 폴더가 아닌 곳에서 실행함 (압축을 푼 바깥 폴더를 연 경우가 많음) | VS Code에서 [파일] → [폴더 열기]로 `README.md`와 `pyproject.toml`이 보이는 폴더를 열고 그 터미널에서 실행 |
+| `No pyproject.toml found`가 나옴 | 프로젝트 폴더가 아닌 곳에서 실행함 (압축을 푼 바깥 폴더를 연 경우가 많음) | VS Code에서 [파일(File)] → [폴더 열기(Open Folder)]로 `README.md`와 `pyproject.toml`이 보이는 폴더를 열고 그 터미널에서 실행 |
 | `uv sync` 중 인증서(certificate) 오류 | 학교·회사 망의 보안 장비 | `uv sync --system-certs` |
 | `streamlit`을 찾을 수 없다고 나옴 | 앞에 `uv run`을 빠뜨림 | `uv run streamlit run app.py`처럼 앞에 `uv run`을 붙여 실행 |
 | 첫 실행 때 터미널이 이메일을 물어봄 | Streamlit 첫 실행 안내 | 빈칸 그대로 Enter |
@@ -206,6 +225,13 @@ st.text("안녕하세요.")
 if st.button("저를 눌러주세요!"):
     st.balloons()
 ```
+
+**코드를 고쳤을 때**
+
+앱을 켜 둔 채 `app.py`의 글자를 바꾸고 Ctrl + S로 저장합니다. 브라우저 오른쪽 위에 `Rerun`과 `Always rerun` 버튼이 나옵니다.
+
+- `Rerun`: 지금 한 번 다시 실행해 바뀐 코드를 반영합니다.
+- `Always rerun`: 앞으로 저장할 때마다 자동으로 다시 실행합니다.
 
 ### Streamlit 특징: 반응형과 재실행
 
@@ -367,7 +393,7 @@ uv run streamlit run examples/02_echobot/echobot.py
 
 VS Code에서 `.env` 파일을 만들고 키를 넣습니다.
 
-1. VS Code 왼쪽 탐색기에서 파일 목록 아래 빈 곳을 마우스 오른쪽 버튼으로 누르고 [새 파일]을 고릅니다. 이름에 `.env`를 입력하고 Enter를 누릅니다.
+1. VS Code 왼쪽 탐색기(Explorer)에서 파일 목록 아래 빈 곳을 마우스 오른쪽 버튼으로 누르고 [새 파일(New File)]을 고릅니다. 이름에 `.env`를 입력하고 Enter를 누릅니다.
 2. `.env.example`을 열고 Ctrl + A, Ctrl + C로 내용을 모두 복사합니다. `.env`로 돌아와 Ctrl + V로 붙여 넣습니다.
 3. `여기에_발급받은_API_키를_입력하세요`를 지우고 그 자리에 발급받은 키를 붙여 넣습니다. 따옴표나 띄어쓰기 없이 바로 씁니다. Ctrl + S로 저장합니다.
 4. 키를 넣거나 바꾼 뒤에는 터미널에서 Ctrl + C로 앱을 끄고 다시 실행합니다.
