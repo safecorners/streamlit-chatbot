@@ -22,60 +22,6 @@
 5. 페르소나 만들기
 6. 내 감정을 알아주는 챗봇 만들기
 
-## 폴더 구조
-
-```
-streamlit-chatbot/
-├── app.py              # 첫 Streamlit 앱 (실행 확인용)
-├── examples/           # 수업 예제 (번호 순서대로)
-│   ├── 01_counter/
-│   ├── 02_echobot/
-│   ├── 03_chatbot/
-│   ├── 04_persona/
-│   ├── 05_function_tools/
-│   ├── E1_stream/
-│   ├── E2_system_prompt/
-│   └── E3_pixel/
-├── README.md           # 지금 보는 안내 문서
-├── pyproject.toml      # 프로젝트 정보와 의존성 목록
-├── uv.lock             # 설치할 라이브러리의 정확한 버전
-├── .python-version     # 쓸 파이썬 버전 (3.12)
-├── requirements.txt    # pip용 백업 목록
-├── .vscode/            # VS Code 설정 (가상환경, 추천 확장)
-├── .venv/              # uv sync가 만듦 (저장소에는 없음)
-├── .env.example        # API 키 설정 견본
-├── .env                # 03에서 직접 만듦 (.gitignore에 있어 깃에 안 올라감)
-└── .gitignore          # 깃에 올리지 않을 파일 목록 (.env, .venv 등)
-```
-
-## 예제
-
-`examples/` 폴더의 번호 순서대로 따라갑니다.
-
-| 번호 | 예제 | 배우는 것 |
-|---|---|---|
-| 01 | [counter](examples/01_counter/) | 세션 스테이트 |
-| 02 | [echobot](examples/02_echobot/) | 채팅 화면 (`st.chat_message`, `st.chat_input`) |
-| 03 | [chatbot](examples/03_chatbot/) | 제미나이 API 연동 |
-| 04 | [persona](examples/04_persona/) | 시스템 프롬프트로 페르소나 입히기 |
-| 05 | [function_tools](examples/05_function_tools/) | 함수 도구로 팔레트 색 바꾸기 |
-
-### 확장 예제 (E)
-
-E는 확장(Expand)입니다. 본 예제에 기능을 더한 예제입니다.
-
-| 번호 | 예제 | 바탕 예제 | 배우는 것 |
-|---|---|---|---|
-| E1 | [stream](examples/E1_stream/) | 03 | 스트리밍 응답 (`st.write_stream`) |
-| E2 | [system_prompt](examples/E2_system_prompt/) | 04 | 시스템 프롬프트를 파일로 분리 |
-| E3 | [pixel](examples/E3_pixel/) | 05 | 시리얼 통신으로 네오픽셀 색 바꾸기 (아두이노 필요) |
-
-예제 실행:
-
-```
-uv run streamlit run examples/03_chatbot/chatbot.py
-```
-
 ## 개발 환경 설정 (How to Run)
 
 윈도우 기준입니다. 명령은 모두 VS Code 터미널에 입력합니다. 단계마다 확인까지 끝내고 다음으로 넘어갑니다.
@@ -704,6 +650,60 @@ uv run streamlit run examples/05_function_tools/function_tools.py
 **AI 에이전트**
 
 모델이 상황을 보고 어떤 도구를 쓸지 **스스로 판단**하고, 코드가 그 도구를 **실행**하고, 모델이 결과를 보고 다시 답합니다. 이 흐름이 AI 에이전트의 핵심 원리입니다. 도구가 많아지고 이 과정을 여러 번 되풀이하면 더 복잡한 일을 해내는 에이전트가 됩니다.
+
+## 예제
+
+`examples/` 폴더의 번호 순서대로 따라갑니다.
+
+| 번호 | 예제 | 배우는 것 |
+|---|---|---|
+| 01 | [counter](examples/01_counter/) | 세션 스테이트 |
+| 02 | [echobot](examples/02_echobot/) | 채팅 화면 (`st.chat_message`, `st.chat_input`) |
+| 03 | [chatbot](examples/03_chatbot/) | 제미나이 API 연동 |
+| 04 | [persona](examples/04_persona/) | 시스템 프롬프트로 페르소나 입히기 |
+| 05 | [function_tools](examples/05_function_tools/) | 함수 도구로 팔레트 색 바꾸기 |
+
+### 확장 예제 (E)
+
+E는 확장(Expand)입니다. 본 예제에 기능을 더한 예제입니다.
+
+| 번호 | 예제 | 바탕 예제 | 배우는 것 |
+|---|---|---|---|
+| E1 | [stream](examples/E1_stream/) | 03 | 스트리밍 응답 (`st.write_stream`) |
+| E2 | [system_prompt](examples/E2_system_prompt/) | 04 | 시스템 프롬프트를 파일로 분리 |
+| E3 | [pixel](examples/E3_pixel/) | 05 | 시리얼 통신으로 네오픽셀 색 바꾸기 (아두이노 필요) |
+
+예제 실행:
+
+```
+uv run streamlit run examples/03_chatbot/chatbot.py
+```
+
+## 폴더 구조
+
+```
+streamlit-chatbot/
+├── app.py              # 첫 Streamlit 앱 (실행 확인용)
+├── examples/           # 수업 예제 (번호 순서대로)
+│   ├── 01_counter/
+│   ├── 02_echobot/
+│   ├── 03_chatbot/
+│   ├── 04_persona/
+│   ├── 05_function_tools/
+│   ├── E1_stream/
+│   ├── E2_system_prompt/
+│   └── E3_pixel/
+├── README.md           # 지금 보는 안내 문서
+├── pyproject.toml      # 프로젝트 정보와 의존성 목록
+├── uv.lock             # 설치할 라이브러리의 정확한 버전
+├── .python-version     # 쓸 파이썬 버전 (3.12)
+├── requirements.txt    # pip용 백업 목록
+├── .vscode/            # VS Code 설정 (가상환경, 추천 확장)
+├── .venv/              # uv sync가 만듦 (저장소에는 없음)
+├── .env.example        # API 키 설정 견본
+├── .env                # 03에서 직접 만듦 (.gitignore에 있어 깃에 안 올라감)
+└── .gitignore          # 깃에 올리지 않을 파일 목록 (.env, .venv 등)
+```
 
 ## 참고 링크
 
