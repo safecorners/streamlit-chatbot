@@ -153,7 +153,7 @@ VS Code가 `.venv`의 파이썬을 자동으로 고릅니다. `app.py`를 열고
 
 ### Streamlit 시작하기
 
-[Streamlit](https://streamlit.io/)은 파이썬 코드만으로 웹앱을 만드는 라이브러리입니다. HTML, CSS, 자바스크립트 없이 `st.title`, `st.button` 같은 함수를 부르면 그대로 화면이 됩니다.
+[Streamlit](https://streamlit.io/)은 데이터를 인터랙티브 앱과 대시보드로 바꿔 주는 파이썬 프레임워크입니다. AI 채팅 앱을 만드는 데도 잘 맞습니다. 화면과 로직을 모두 파이썬으로 쓰고, `st.title`, `st.button` 같은 함수를 부르면 그대로 화면이 됩니다.
 
 [app.py](app.py):
 
