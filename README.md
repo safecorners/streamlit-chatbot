@@ -15,82 +15,16 @@
 
 ## 순서
 
-1. 개발 환경 설정 및 Streamlit 시작하기
-2. 카운터 예제 세션 스테이트
-3. 에코봇 예제 메시지 컨테이너 만들기
-4. 제미나이 API 연동하기
-5. 페르소나 만들기
-6. 내 감정을 알아주는 챗봇 만들기
-
-## 폴더 구조
-
-```
-streamlit-chatbot/
-├── app.py              # 첫 Streamlit 앱 (실행 확인용)
-├── examples/           # 수업 예제 (번호 순서대로)
-│   ├── 01_counter/
-│   ├── 02_echobot/
-│   ├── 03_chatbot/
-│   ├── 04_persona/
-│   ├── 05_function_tools/
-│   ├── E1_stream/
-│   ├── E2_system_prompt/
-│   └── E3_pixel/
-├── README.md           # 지금 보는 안내 문서
-├── pyproject.toml      # 프로젝트 정보와 의존성 목록
-├── uv.lock             # 설치할 라이브러리의 정확한 버전
-├── .python-version     # 쓸 파이썬 버전 (3.12)
-├── requirements.txt    # pip용 백업 목록
-├── .vscode/            # VS Code 설정 (가상환경, 추천 확장)
-├── .venv/              # uv sync가 만듦 (저장소에는 없음)
-├── .env.example        # API 키 설정 견본
-├── .env                # 03에서 직접 만듦 (.gitignore에 있어 깃에 안 올라감)
-└── .gitignore          # 깃에 올리지 않을 파일 목록 (.env, .venv 등)
-```
-
-## 예제
-
-`examples/` 폴더의 번호 순서대로 따라갑니다.
-
-| 번호 | 예제 | 배우는 것 |
-|---|---|---|
-| 01 | [counter](examples/01_counter/) | 세션 스테이트 |
-| 02 | [echobot](examples/02_echobot/) | 채팅 화면 (`st.chat_message`, `st.chat_input`) |
-| 03 | [chatbot](examples/03_chatbot/) | 제미나이 API 연동 |
-| 04 | [persona](examples/04_persona/) | 시스템 프롬프트로 페르소나 입히기 |
-| 05 | [function_tools](examples/05_function_tools/) | 함수 도구로 팔레트 색 바꾸기 |
-
-### 확장 예제 (E)
-
-E는 확장(Expand)입니다. 본 예제에 기능을 더한 예제입니다.
-
-| 번호 | 예제 | 바탕 예제 | 배우는 것 |
-|---|---|---|---|
-| E1 | [stream](examples/E1_stream/) | 03 | 스트리밍 응답 (`st.write_stream`) |
-| E2 | [system_prompt](examples/E2_system_prompt/) | 04 | 시스템 프롬프트를 파일로 분리 |
-| E3 | [pixel](examples/E3_pixel/) | 05 | 시리얼 통신으로 네오픽셀 색 바꾸기 (아두이노 필요) |
-
-예제 실행:
-
-```
-uv run streamlit run examples/03_chatbot/chatbot.py
-```
+1. [개발 환경 설정](#개발-환경-설정-how-to-run) 및 [Streamlit 시작하기](#streamlit-시작하기)
+2. [카운터 예제 세션 스테이트](#01-카운터-세션-스테이트)
+3. [에코봇 예제 메시지 컨테이너 만들기](#02-에코봇-메시지-컨테이너)
+4. [제미나이 API 연동하기](#03-챗봇-제미나이-api-연동)
+5. [페르소나 만들기](#04-페르소나-시스템-프롬프트)
+6. [내 감정을 알아주는 챗봇 만들기](#05-내-감정을-알아주는-챗봇-함수-호출function-calling)
 
 ## 개발 환경 설정 (How to Run)
 
 윈도우 기준입니다. 명령은 모두 VS Code 터미널에 입력합니다. 단계마다 확인까지 끝내고 다음으로 넘어갑니다.
-
-### uv란?
-
-[uv](https://docs.astral.sh/uv/)는 파이썬 설치와 라이브러리(의존성) 관리를 한 번에 해 주는 도구입니다.
-
-- 이 프로젝트에 맞는 파이썬 버전(`.python-version`의 3.12)을 설치합니다.
-- 프로젝트 폴더 안에 가상환경(`.venv`)을 만들고, `uv.lock`에 적힌 버전 그대로 라이브러리를 설치합니다. 그래서 누구의 노트북에서든 같은 환경이 됩니다.
-- 실행할 때는 명령 앞에 `uv run`을 붙입니다. 가상환경을 따로 켜지 않아도 `.venv`의 파이썬으로 실행합니다.
-
-```powershell
-uv run streamlit run app.py
-```
 
 ### 1. VS Code 설치
 
@@ -139,6 +73,14 @@ VS Code에서 [파일(File)] → [폴더 열기(Open Folder)]로 내려받은 �
 확인: VS Code 왼쪽 탐색기(Explorer)에 `README.md`와 `pyproject.toml`이 바로 보이면 됩니다.
 
 ### 3. 파이썬과 uv 설치
+
+**uv란?**
+
+[uv](https://docs.astral.sh/uv/)는 파이썬 설치와 라이브러리(의존성) 관리를 한 번에 해 주는 도구입니다.
+
+- 이 프로젝트에 맞는 파이썬 버전(`.python-version`의 3.12)을 설치합니다.
+- 프로젝트 폴더 안에 가상환경(`.venv`)을 만들고, `uv.lock`에 적힌 버전 그대로 라이브러리를 설치합니다. 그래서 누구의 노트북에서든 같은 환경이 됩니다.
+- 실행할 때는 `uv run streamlit run app.py`처럼 명령 앞에 `uv run`을 붙입니다. 가상환경을 따로 켜지 않아도 `.venv`의 파이썬으로 실행합니다.
 
 **uv 설치**
 
@@ -209,7 +151,7 @@ VS Code가 `.venv`의 파이썬을 자동으로 고릅니다. `app.py`를 열고
 
 위 순서대로 따라갑니다.
 
-### Streamlit이란?
+### Streamlit 시작하기
 
 [Streamlit](https://streamlit.io/)은 파이썬 코드만으로 웹앱을 만드는 라이브러리입니다. HTML, CSS, 자바스크립트 없이 `st.title`, `st.button` 같은 함수를 부르면 그대로 화면이 됩니다.
 
@@ -233,7 +175,11 @@ if st.button("저를 눌러주세요!"):
 - `Rerun`: 지금 한 번 다시 실행해 바뀐 코드를 반영합니다.
 - `Always rerun`: 앞으로 저장할 때마다 자동으로 다시 실행합니다.
 
-### Streamlit 특징: 반응형과 재실행
+### 01 카운터: 세션 스테이트
+
+[01 카운터](examples/01_counter/)에는 파일이 두 개 있습니다. 값이 지워지는 카운터를 먼저 실행해 보고, 그다음 `st.session_state`로 고칩니다.
+
+#### 반응형과 재실행
 
 버튼을 누르거나 글을 입력하면 Streamlit은 **스크립트 전체를 위에서부터 다시 실행**합니다. 그래서 일반 변수는 실행될 때마다 처음 값으로 돌아갑니다.
 
@@ -267,7 +213,7 @@ uv run streamlit run examples/01_counter/inmemory_counter.py
 
 확인: 버튼을 여러 번 눌러도 카운트가 1에서 멈추면 됩니다.
 
-### st.session_state
+#### st.session_state
 
 `st.session_state`는 재실행해도 값이 남아 있는 저장소입니다. 처음 한 번만 값을 만들고, 그다음부터는 저장된 값을 꺼내 씁니다.
 
@@ -300,7 +246,7 @@ uv run streamlit run examples/01_counter/session_counter.py
 
 [02 에코봇](examples/02_echobot/echobot.py)도 같은 방법으로 대화 기록(`messages`)을 저장합니다.
 
-### 에코봇: 메시지 컨테이너
+### 02 에코봇: 메시지 컨테이너
 
 [02 에코봇](examples/02_echobot/echobot.py)은 입력한 말을 그대로 따라 하는 챗봇입니다. 제미나이를 연결하기 전에 채팅 화면부터 만듭니다.
 
@@ -375,7 +321,7 @@ uv run streamlit run examples/02_echobot/echobot.py
 
 03 챗봇에서는 `response = prompt` 자리를 제미나이 호출이 대신합니다. 대화 기록도 `messages` 대신 제미나이 채팅 세션이 저장하므로, 화면에 다시 그릴 때는 `chat_session.get_history()`를 씁니다.
 
-### 제미나이 SDK
+### 03 챗봇: 제미나이 API 연동
 
 [03 챗봇](examples/03_chatbot/chatbot.py)에서 제미나이 API에 연결합니다.
 
@@ -464,7 +410,7 @@ st.markdown(response.text)
 - 01 카운터에서 일반 변수가 `count = 0`으로 돌아가던 것과 같은 구조입니다. 그때 `st.session_state`가 값을 기억해 준 것처럼, 여기서는 채팅 세션이 대화를 기억해 줍니다.
 - 대화가 길어질수록 한 번에 보내는 글도 늘어납니다.
 
-### 응답(response) 구조
+#### 4. 응답(response) 구조
 
 `send_message`가 돌려주는 `response`는 여러 겹으로 되어 있습니다.
 
@@ -498,7 +444,7 @@ for content in st.session_state.chat_session.get_history():
 
 말풍선의 이름을 바꿔 주는 부분이 있습니다. 챗봇을 Streamlit은 `assistant`라고 부르고 제미나이는 `model`이라고 부르기 때문입니다. `"assistant" if content.role == "model" else "user"`는 `role`이 `model`이면 `"assistant"`를, 아니면 `"user"`를 고르는 조건 표현식입니다.
 
-**실행 확인**
+#### 5. 실행 확인
 
 ```powershell
 uv run streamlit run examples/03_chatbot/chatbot.py
@@ -518,7 +464,7 @@ uv run streamlit run examples/03_chatbot/chatbot.py
 | `503 UNAVAILABLE` | 구글 서버에 요청이 몰림 | 잠시 기다렸다가 다시 보내기 |
 | `ConnectError` | 인터넷이 끊김 | 인터넷 연결을 확인하고 다시 보내기 |
 
-### 페르소나: 시스템 프롬프트
+### 04 페르소나: 시스템 프롬프트
 
 페르소나는 챗봇의 역할, 성격, 말투입니다. 페르소나는 시스템 프롬프트로 정합니다. 시스템 프롬프트는 대화 전체에 적용되는 지시이고, 사용자 화면에는 보이지 않습니다.
 
@@ -570,7 +516,7 @@ system_instruction="너는 초등학생에게 과학을 알려 주는 로봇 선
 
 05 예제도 같은 `config` 자리에 `system_instruction`을 쓰고, 여기에 도구 목록(`tools`)을 더합니다.
 
-### 함수 호출(function calling)
+### 05 내 감정을 알아주는 챗봇: 함수 호출(function calling)
 
 [05 내 감정을 알아주는 챗봇](examples/05_function_tools/function_tools.py)은 제미나이에게 `change_color` 함수를 도구로 쥐여 줍니다. 제미나이는 함수를 직접 실행하지 않습니다. "이 함수를 이 값으로 불러 달라"고 **요청**하고, 실행은 우리 코드(SDK)가 합니다.
 
@@ -670,7 +616,7 @@ for content in st.session_state.chat_session.get_history():
                     st.json(part.function_response.response)
 ```
 
-- 03·04 예제의 기록에는 `text` 파트만 있었습니다. 05 예제에는 `function_call`과 `function_response` 파트도 있어서, 파트마다 어떤 종류인지 `if`로 확인하고 그립니다. 파트 종류는 위 [응답(response) 구조](#응답response-구조) 그림에 있습니다.
+- 03·04 예제의 기록에는 `text` 파트만 있었습니다. 05 예제에는 `function_call`과 `function_response` 파트도 있어서, 파트마다 어떤 종류인지 `if`로 확인하고 그립니다. 파트 종류는 위 [응답(response) 구조](#4-응답response-구조) 그림에 있습니다.
 - 글을 한 번 보내면 `get_history()`에 Content 4개가 쌓입니다: 사용자 글(`user`) → `function_call`(`model`) → `function_response`(`user`) → 답변 글(`model`).
 - `st.status`는 눌러서 펼치는 상자입니다. 함수 호출 요청과 실행 결과를 이 상자에 담습니다.
 - "함수 실행 완료" 상자는 사용자 말풍선에 나옵니다. `function_response`의 `role`이 `user`이기 때문입니다. 제미나이가 만들지 않은 내용은 모두 `user` 쪽에 놓입니다.
@@ -704,6 +650,60 @@ uv run streamlit run examples/05_function_tools/function_tools.py
 **AI 에이전트**
 
 모델이 상황을 보고 어떤 도구를 쓸지 **스스로 판단**하고, 코드가 그 도구를 **실행**하고, 모델이 결과를 보고 다시 답합니다. 이 흐름이 AI 에이전트의 핵심 원리입니다. 도구가 많아지고 이 과정을 여러 번 되풀이하면 더 복잡한 일을 해내는 에이전트가 됩니다.
+
+## 예제
+
+`examples/` 폴더에 번호 순서대로 들어 있습니다.
+
+| 번호 | 예제 | 배우는 것 |
+|---|---|---|
+| 01 | [counter](examples/01_counter/) | 세션 스테이트 |
+| 02 | [echobot](examples/02_echobot/) | 채팅 화면 (`st.chat_message`, `st.chat_input`) |
+| 03 | [chatbot](examples/03_chatbot/) | 제미나이 API 연동 |
+| 04 | [persona](examples/04_persona/) | 시스템 프롬프트로 페르소나 입히기 |
+| 05 | [function_tools](examples/05_function_tools/) | 함수 도구로 팔레트 색 바꾸기 |
+
+### 확장 예제 (E)
+
+E는 확장(Expand)입니다. 본 예제에 기능을 더한 예제입니다.
+
+| 번호 | 예제 | 바탕 예제 | 배우는 것 |
+|---|---|---|---|
+| E1 | [stream](examples/E1_stream/) | 03 | 스트리밍 응답 (`st.write_stream`) |
+| E2 | [system_prompt](examples/E2_system_prompt/) | 04 | 시스템 프롬프트를 파일로 분리 |
+| E3 | [pixel](examples/E3_pixel/) | 05 | 시리얼 통신으로 네오픽셀 색 바꾸기 (아두이노 필요) |
+
+예제 실행:
+
+```
+uv run streamlit run examples/03_chatbot/chatbot.py
+```
+
+## 폴더 구조
+
+```
+streamlit-chatbot/
+├── app.py              # 첫 Streamlit 앱 (실행 확인용)
+├── examples/           # 수업 예제 (번호 순서대로)
+│   ├── 01_counter/
+│   ├── 02_echobot/
+│   ├── 03_chatbot/
+│   ├── 04_persona/
+│   ├── 05_function_tools/
+│   ├── E1_stream/
+│   ├── E2_system_prompt/
+│   └── E3_pixel/
+├── README.md           # 지금 보는 안내 문서
+├── pyproject.toml      # 프로젝트 정보와 의존성 목록
+├── uv.lock             # 설치할 라이브러리의 정확한 버전
+├── .python-version     # 쓸 파이썬 버전 (3.12)
+├── requirements.txt    # pip용 백업 목록
+├── .vscode/            # VS Code 설정 (가상환경, 추천 확장)
+├── .venv/              # uv sync가 만듦 (저장소에는 없음)
+├── .env.example        # API 키 설정 견본
+├── .env                # 03에서 직접 만듦 (.gitignore에 있어 깃에 안 올라감)
+└── .gitignore          # 깃에 올리지 않을 파일 목록 (.env, .venv 등)
+```
 
 ## 참고 링크
 
