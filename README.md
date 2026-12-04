@@ -4,6 +4,8 @@
 ![Streamlit](https://img.shields.io/badge/Streamlit-FF4B4B?style=flat-square&logo=streamlit&logoColor=white)
 ![Gemini API](https://img.shields.io/badge/Gemini_API-8E75B2?style=flat-square&logo=google&logoColor=white)
 
+내 기분을 말하면 어울리는 색을 골라 주는 챗봇을 Streamlit과 제미나이 API로 만들어요. 화면 하나 띄우는 것부터 시작해 예제를 순서대로 따라가며 완성해요.
+
 ## 🤔 무엇을 만드나요?
 
 - [ ] 에코봇 만들기
