@@ -240,6 +240,81 @@ st.write("카운트:", st.session_state.count)
 
 [02 에코봇](examples/02_echobot/echobot.py)도 같은 방법으로 대화 기록(`messages`)을 저장합니다.
 
+### 에코봇: 메시지 컨테이너
+
+[02 에코봇](examples/02_echobot/echobot.py)은 입력한 말을 그대로 따라 하는 챗봇입니다. 제미나이를 연결하기 전에 채팅 화면부터 만듭니다.
+
+```python
+import streamlit as st
+
+st.title("에코봇")
+
+st.caption("내 말을 따라하는 따라쟁이입니다.")
+
+if "messages" not in st.session_state:
+    st.session_state.messages = []
+
+
+for message in st.session_state.messages:
+    with st.chat_message(message["role"]):
+        st.markdown(message["content"])
+
+
+if prompt := st.chat_input("따라쟁이에게 물어보기"):
+    st.session_state.messages.append({"role": "user", "content": prompt})
+    with st.chat_message("user"):
+        st.markdown(prompt)
+
+    with st.chat_message("assistant"):
+        response = prompt
+        st.markdown(response)
+    st.session_state.messages.append({"role": "assistant", "content": response})
+```
+
+**말풍선: `st.chat_message`**
+
+`st.chat_message`는 말풍선 하나에 해당하는 메시지 컨테이너입니다. `"user"`를 넣으면 사용자 아이콘이, `"assistant"`를 넣으면 챗봇 아이콘이 붙습니다. `with` 블록 안에서 출력한 내용은 그 말풍선 안에 들어갑니다.
+
+**입력창: `st.chat_input`**
+
+`st.chat_input`은 화면 아래에 고정된 입력창입니다. 평소에는 `None`을 돌려줍니다. 글을 입력하고 Enter를 누르면 스크립트가 다시 실행되고, 그 실행에서만 입력한 글을 돌려줍니다.
+
+`if prompt := st.chat_input(...)`의 `:=`는 왈러스 연산자입니다. 입력한 글을 `prompt`에 넣으면서 바로 조건으로 검사합니다. 그래서 입력이 있을 때만 `if` 안쪽이 실행됩니다.
+
+**대화 기록: `messages`**
+
+`st.session_state.messages`는 메시지를 차례대로 담는 리스트입니다. 메시지 하나는 누가 말했는지(`role`)와 내용(`content`)을 담은 사전(dict)입니다.
+
+```python
+[
+    {"role": "user", "content": "안녕"},
+    {"role": "assistant", "content": "안녕"},
+]
+```
+
+재실행되면 화면이 처음부터 다시 그려지므로 앞서 나눈 대화도 화면에서 사라집니다. 그래서 스크립트 앞부분에서 `messages`를 돌면서 지금까지의 대화를 매번 다시 출력합니다.
+
+**실행 흐름**
+
+글을 하나 입력하면 다음 순서로 실행됩니다.
+
+1. `messages`에 저장된 대화를 모두 출력합니다.
+2. `st.chat_input`이 입력한 글을 돌려줍니다.
+3. 입력한 글을 `user` 말풍선에 표시하고 `messages`에 저장합니다.
+4. 같은 글을 `assistant` 말풍선에 답으로 표시하고 `messages`에 저장합니다.
+
+**실행 확인**
+
+```powershell
+uv run streamlit run examples/02_echobot/echobot.py
+```
+
+확인: 입력한 글이 그대로 답으로 나오고, 여러 번 입력해도 앞의 대화가 남아 있으면 됩니다.
+
+**03 챗봇에서 달라지는 점**
+
+03 챗봇에서는 `response = prompt` 자리를 제미나이 호출이 대신합니다. 대화 기록도 `messages` 대신 제미나이 채팅 세션이 저장하므로, 화면에 다시 그릴 때는 `chat_session.get_history()`를 씁니다.
+
 ### 제미나이 SDK
 
 [03 챗봇](examples/03_chatbot/chatbot.py)에서 제미나이 API에 연결합니다.
