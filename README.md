@@ -407,6 +407,21 @@ st.markdown(response.text)
 
 제미나이 모델은 앞에서 나눈 대화를 기억하지 못합니다. 요청을 받을 때마다 그 요청에 들어 있는 글만 보고 답합니다. 대화가 이어지는 것처럼 보이는 이유는 채팅 세션이 `send_message`를 부를 때마다 지금까지의 대화 기록 전체를 새 글과 함께 보내기 때문입니다.
 
+```mermaid
+sequenceDiagram
+    participant U as 사용자
+    participant A as 우리 앱(채팅 세션)
+    participant G as 제미나이
+    U->>A: 내 이름은 OO야
+    A->>G: ① 내 이름은 OO야
+    G-->>A: ② 반가워요, OO 님
+    Note over A: 기록에 ①과 ②를 보관
+    U->>A: 내 이름이 뭐였지?
+    A->>G: ① 내 이름은 OO야<br/>② 반가워요, OO 님<br/>③ 내 이름이 뭐였지?
+    G-->>A: OO 님이에요
+    Note over G: 제미나이는 아무것도 저장하지 않음
+```
+
 - 01 카운터에서 일반 변수가 `count = 0`으로 돌아가던 것과 같은 구조입니다. 그때 `st.session_state`가 값을 기억해 준 것처럼, 여기서는 채팅 세션이 대화를 기억해 줍니다.
 - 대화가 길어질수록 한 번에 보내는 글도 늘어납니다.
 
