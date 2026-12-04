@@ -319,6 +319,12 @@ uv run streamlit run examples/02_echobot/echobot.py
 
 [03 챗봇](examples/03_chatbot/chatbot.py)에서 제미나이 API에 연결합니다.
 
+**제미나이 API란?**
+
+- API: 제미나이 모델은 내 노트북이 아니라 구글 서버에서 실행됩니다. 우리 코드는 인터넷으로 글을 보내고 답을 받습니다. 이렇게 프로그램끼리 주고받는 창구가 API입니다. 그래서 03부터는 인터넷이 연결되어 있어야 합니다.
+- API 키: 누가 보낸 요청인지 알려 주는 비밀번호입니다. 키를 아는 사람은 누구나 내 이름으로 제미나이를 쓸 수 있습니다.
+- SDK: API를 파이썬 함수로 부를 수 있게 해 주는 라이브러리입니다. 이 프로젝트는 `google-genai`를 씁니다.
+
 #### 1. AI Studio에서 키 발급 받기
 
 [Google AI Studio](https://aistudio.google.com/apikey)에서 키를 발급받습니다.
@@ -332,7 +338,15 @@ VS Code에서 `.env` 파일을 만들고 키를 넣습니다.
 3. `여기에_발급받은_API_키를_입력하세요`를 지우고 그 자리에 발급받은 키를 붙여 넣습니다. 따옴표나 띄어쓰기 없이 바로 씁니다. Ctrl + S로 저장합니다.
 4. 키를 넣거나 바꾼 뒤에는 터미널에서 Ctrl + C로 앱을 끄고 다시 실행합니다.
 
-`.env`는 `.gitignore`에 들어 있어서 깃에 올라가지 않습니다. "API 키가 설정되지 않았습니다"가 뜨면 `.env`가 `README.md`와 같은 위치(프로젝트 맨 위)에 있는지 확인합니다.
+키를 코드에 직접 적으면 코드를 공유하거나 깃허브에 올릴 때 키도 함께 새어 나갑니다. 그래서 키는 `.env`에 따로 둡니다. `.env`는 `.gitignore`에 들어 있어서 깃에 올라가지 않습니다.
+
+```powershell
+uv run streamlit run examples/03_chatbot/chatbot.py
+```
+
+확인: "API 키가 설정되지 않았습니다" 없이 화면 아래에 입력창이 보이면 됩니다. 키가 맞는지는 뒤의 실행 확인에서 글을 보내 보면 알 수 있습니다.
+
+"API 키가 설정되지 않았습니다"가 뜨면 `.env`가 `README.md`와 같은 위치(프로젝트 맨 위)에 있는지 확인합니다.
 
 #### 3. API 연동
 
@@ -355,6 +369,19 @@ def get_client():
 client = get_client()
 ```
 
+- `load_dotenv()`는 `.env` 파일의 내용을 환경 변수로 읽어 들입니다. `os.getenv("GEMINI_API_KEY")`는 그중 `GEMINI_API_KEY`의 값을 꺼냅니다.
+- 키가 없으면 `st.error`로 빨간 안내 상자를 보여 주고, `st.stop()`으로 그 아래 코드를 실행하지 않고 멈춥니다.
+
+`st.session_state`와 `@st.cache_resource`는 둘 다 재실행해도 값이 남지만 쓰임이 다릅니다.
+
+| | `st.session_state` | `@st.cache_resource` |
+|---|---|---|
+| 범위 | 브라우저 탭 하나 | 앱 전체 (모든 탭이 같이 씀) |
+| 지워지는 때 | 새로고침하거나 탭을 닫을 때 | 앱을 끌 때 |
+| 넣는 것 | 카운트, 대화 기록 | 클라이언트(연결) |
+
+대화는 탭마다 달라야 하므로 `st.session_state`에 두고, 연결은 모두가 같이 써도 되므로 `@st.cache_resource`에 둡니다.
+
 **대화 기록은 `st.session_state`에**
 
 채팅 세션(`chat_session`)은 지금까지 주고받은 대화를 기억합니다. 이것을 `st.session_state`에 넣어 두면 재실행되어도 대화가 이어집니다. 메시지를 보낼 때는 `send_message`를 씁니다.
@@ -366,6 +393,16 @@ if "chat_session" not in st.session_state:
 response = st.session_state.chat_session.send_message(prompt)
 st.markdown(response.text)
 ```
+
+- `MODEL_NAME`은 어떤 제미나이 모델을 쓸지 정하는 이름입니다. 예제 위쪽에 `MODEL_NAME = "gemini-3.5-flash-lite"`로 적어 두었습니다.
+- "세션"이라는 말이 두 번 나오는데 서로 다른 것입니다. `st.session_state`는 Streamlit이 브라우저 탭마다 따로 주는 저장소이고, `chat_session`은 제미나이와 나누는 대화 한 묶음입니다. 대화 묶음을 저장소에 넣어 둔 것입니다.
+
+**모델은 대화를 기억하지 못한다**
+
+제미나이 모델은 앞에서 나눈 대화를 기억하지 못합니다. 요청을 받을 때마다 그 요청에 들어 있는 글만 보고 답합니다. 대화가 이어지는 것처럼 보이는 이유는 채팅 세션이 `send_message`를 부를 때마다 지금까지의 대화 기록 전체를 새 글과 함께 보내기 때문입니다.
+
+- 01 카운터에서 일반 변수가 `count = 0`으로 돌아가던 것과 같은 구조입니다. 그때 `st.session_state`가 값을 기억해 준 것처럼, 여기서는 채팅 세션이 대화를 기억해 줍니다.
+- 대화가 길어질수록 한 번에 보내는 글도 늘어납니다.
 
 ### 응답(response) 구조
 
@@ -397,6 +434,28 @@ for content in st.session_state.chat_session.get_history():
         for part in content.parts:
             st.markdown(part.text)
 ```
+
+말풍선의 이름을 바꿔 주는 부분이 있습니다. 챗봇을 Streamlit은 `assistant`라고 부르고 제미나이는 `model`이라고 부르기 때문입니다. `"assistant" if content.role == "model" else "user"`는 `role`이 `model`이면 `"assistant"`를, 아니면 `"user"`를 고르는 조건 표현식입니다.
+
+**실행 확인**
+
+```powershell
+uv run streamlit run examples/03_chatbot/chatbot.py
+```
+
+확인: 아무 말이나 걸었을 때 제미나이의 답이 나오면 됩니다. 이어서 "내 이름은 OO야"라고 알려 준 뒤 "내 이름이 뭐였지?"라고 물었을 때 이름을 맞히면 대화가 이어지고 있는 것입니다.
+
+**자주 나는 오류**
+
+글을 보낸 뒤 화면에 빨간 오류 상자가 나오면 첫 줄을 봅니다.
+
+| 증상 | 원인 | 해결 |
+|---|---|---|
+| `UnicodeEncodeError: 'ascii' codec can't encode` | `.env`의 `여기에_발급받은_API_키를_입력하세요`를 지우지 않음 | 안내 문구를 지우고 키만 남긴 뒤 앱을 껐다 다시 실행 |
+| `400 INVALID_ARGUMENT`, `API key not valid` | 키가 틀림 (일부만 복사했거나 다른 글자가 붙음) | 키를 다시 복사해 넣고 앱을 껐다 다시 실행 |
+| `429 RESOURCE_EXHAUSTED` | 정해진 시간 안에 보낼 수 있는 요청 수를 넘음 | 잠시 기다렸다가 다시 보내기 |
+| `503 UNAVAILABLE` | 구글 서버에 요청이 몰림 | 잠시 기다렸다가 다시 보내기 |
+| `ConnectError` | 인터넷이 끊김 | 인터넷 연결을 확인하고 다시 보내기 |
 
 ### 페르소나: 시스템 프롬프트
 
