@@ -2,7 +2,7 @@ import streamlit as st
 import serial
 import json
 
-st.title(":orange[:material/lightbulb:] 네오픽셀")
+st.title("네오픽셀")
 
 
 port = st.text_input("포트", value="COM3")

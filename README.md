@@ -200,7 +200,7 @@ uv run streamlit run app.py
 ```python
 import streamlit as st
 
-st.title(":orange[:material/smart_toy:] Streamlit")
+st.title("Streamlit")
 
 st.text("안녕하세요.")
 
@@ -217,7 +217,7 @@ if st.button("저를 눌러주세요!"):
 ```python
 count = 0
 
-if st.button("더하기", icon=":material/add:"):
+if st.button("더하기"):
     count += 1
 
 st.write("카운트:", count)
@@ -233,7 +233,7 @@ st.write("카운트:", count)
 if "count" not in st.session_state:
     st.session_state.count = 0
 
-if st.button("더하기", icon=":material/add:"):
+if st.button("더하기"):
     st.session_state.count += 1
 
 st.write("카운트:", st.session_state.count)
@@ -269,7 +269,7 @@ def get_client():
     api_key = os.getenv("GEMINI_API_KEY")
 
     if not api_key:
-        st.error("API 키가 설정되지 않았습니다.", icon=":material/key:")
+        st.error("API 키가 설정되지 않았습니다.")
         st.stop()
 
     return genai.Client(api_key=api_key)

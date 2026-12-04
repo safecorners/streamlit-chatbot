@@ -1,6 +1,6 @@
 import streamlit as st
 
-st.title(":orange[:material/smart_toy:] Streamlit")
+st.title("Streamlit")
 
 st.text("안녕하세요.")
 

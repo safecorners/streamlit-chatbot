@@ -1,6 +1,6 @@
 import streamlit as st
 
-st.title(":orange[:material/smart_toy:] 에코봇")
+st.title("에코봇")
 
 st.caption("내 말을 따라하는 따라쟁이입니다.")
 
