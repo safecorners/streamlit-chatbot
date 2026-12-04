@@ -5,7 +5,7 @@ from google.genai import types
 import os
 from dotenv import load_dotenv
 
-st.title(":orange[:material/pets:] 고양이 챗봇")
+st.title("고양이 챗봇")
 
 st.caption("복잡한 시스템 프롬프트를 별도의 파일로 분리해 관리합니다.")
 
@@ -17,7 +17,7 @@ def get_client():
     api_key = os.getenv("GEMINI_API_KEY")
 
     if not api_key:
-        st.error("API 키가 설정되지 않았습니다.", icon=":material/key:")
+        st.error("API 키가 설정되지 않았습니다.")
         st.stop()
 
     return genai.Client(api_key=api_key)
@@ -62,6 +62,6 @@ if prompt := st.chat_input("챗봇에게 물어보기"):
 
 
 with st.sidebar:
-    if st.button(":material/refresh: 프롬프트 초기화"):
+    if st.button("프롬프트 초기화"):
         st.session_state.pop("chat_session", None)
         st.rerun()

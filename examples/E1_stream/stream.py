@@ -4,7 +4,7 @@ from google import genai
 import os
 from dotenv import load_dotenv
 
-st.title(":orange[:material/smart_toy:] 제미나이 챗봇")
+st.title("제미나이 챗봇")
 
 st.caption("제미나이 API를 사용한 챗봇입니다. 반응 속도를 개선했습니다.")
 
@@ -16,7 +16,7 @@ def get_client():
     api_key = os.getenv("GEMINI_API_KEY")
 
     if not api_key:
-        st.error("API 키가 설정되지 않았습니다.", icon=":material/key:")
+        st.error("API 키가 설정되지 않았습니다.")
         st.stop()
 
     return genai.Client(api_key=api_key)
