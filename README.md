@@ -47,7 +47,7 @@ E는 확장(Expand)입니다. 본 예제에 기능을 더한 예제입니다.
 예제는 [개발 환경 설정](#개발-환경-설정-how-to-run)을 마친 뒤 아래처럼 실행합니다.
 
 ```
-uv run streamlit run examples/03_chatbot/chatbot.py
+uv run streamlit run examples/02_echobot/echobot.py
 ```
 
 ## 폴더 구조
