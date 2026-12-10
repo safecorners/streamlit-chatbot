@@ -3,6 +3,9 @@ docs/lessons
 # Environment variables
 .env
 
+# Node packages (slide build scripts)
+node_modules/
+
 # Python-generated files
 __pycache__/
 *.py[oc]

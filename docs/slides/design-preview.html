@@ -1,0 +1,1448 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Streamlit Slide Design System — 16:9 Showcase</title>
+    <style>
+      @font-face {
+        font-family: "Pretendard";
+        src: local("Pretendard Regular"), local("Pretendard-Regular"),
+          url("deck/assets/fonts/Pretendard-Regular.otf") format("opentype");
+        font-weight: 400;
+        font-display: swap;
+      }
+      @font-face {
+        font-family: "Pretendard";
+        src: local("Pretendard Medium"), local("Pretendard-Medium"),
+          url("deck/assets/fonts/Pretendard-Regular.otf") format("opentype");
+        font-weight: 500;
+        font-display: swap;
+      }
+      @font-face {
+        font-family: "Pretendard";
+        src: local("Pretendard SemiBold"), local("Pretendard-SemiBold"),
+          url("deck/assets/fonts/Pretendard-SemiBold.otf") format("opentype");
+        font-weight: 600;
+        font-display: swap;
+      }
+      @font-face {
+        font-family: "Pretendard";
+        src: local("Pretendard Bold"), local("Pretendard-Bold"),
+          url("deck/assets/fonts/Pretendard-Bold.otf") format("opentype");
+        font-weight: 700;
+        font-display: swap;
+      }
+      @font-face {
+        font-family: "JetBrains Mono";
+        src: local("JetBrains Mono"), url("deck/assets/fonts/JetBrainsMono-400.woff2") format("woff2");
+        font-weight: 400;
+        font-display: swap;
+      }
+      @font-face {
+        font-family: "JetBrains Mono";
+        src: local("JetBrains Mono Bold"), url("deck/assets/fonts/JetBrainsMono-700.woff2") format("woff2");
+        font-weight: 700;
+        font-display: swap;
+      }
+
+      /* ═══════════════════════════════════════════════════════════════
+         DESIGN SYSTEM TOKENS (1280 × 720 base coordinate grid)
+         HTML 1920×1080 = ×1.5 | PowerPoint pt = ×0.75, inch = ÷96
+         ═══════════════════════════════════════════════════════════════ */
+      :root {
+        /* Brand & Accent (Cover & Content Slides) */
+        --brand-red: #ff4b4b;
+        --brand-crimson: #c53948;
+        --brand-crimson-active: #ad2f3d;
+        --kicker-red: #9e303b;
+        --kicker-rose: #f2919a;
+        --cloud-blue: #1c83e1;
+        --deploy-green: #079464;
+
+        /* Section Opener 6-Color Solid Palette (from streamlit.io/cloud) */
+        --sec-violet: #b27eff;
+        --sec-cyan: #24d4ff;
+        --sec-gold: #dea816;
+        --sec-orange: #ff8700;
+        --sec-green: #3dd56d;
+        --sec-coral: #ff6c6c;
+
+        /* Light Surfaces */
+        --canvas: #ffffff;
+        --surface: #f8f8f7;
+        --surface-soft: #f5f4f2;
+        --app-chrome: #f0f2f6;
+        --hairline: #e8e5e2;
+        --border-strong: #dcd8d4;
+
+        /* Dark & Code Surfaces */
+        --dark-canvas: #0e1117;
+        --code-bg: #262730;
+        --code-bar: #171614;
+        --dark-ring: #3a3834;
+
+        /* Text */
+        --ink: #171614;
+        --heading-ink: #2f2d2b;
+        --slate: #686255;
+        --steel: #808495;
+        --stone: #a9a5a0;
+        --on-dark: #ffffff;
+        --on-dark-muted: #a3a8b8;
+
+        /* Semantic Tints (from streamlit.io) */
+        --tint-red-bg: #fff1f2;
+        --tint-red-text: #9e303b;
+        --tint-blue-bg: #edf5ff;
+        --tint-blue-text: #244fb4;
+        --tint-green-bg: #f1fbf6;
+        --tint-green-text: #0c5a44;
+        --tint-violet-bg: #f8f2ff;
+        --tint-violet-text: #6f33b8;
+        --tint-orange-bg: #fff6ed;
+        --tint-orange-text: #9b4519;
+        --tint-yellow-bg: #fffae5;
+        --tint-yellow-text: #956b0f;
+
+        /* Dark Syntax (from streamlit.io/playground & /cloud) */
+        --syn-kw: #60b4ff;
+        --syn-str: #a6dcff;
+        --syn-num: #7defa1;
+        --syn-focus: #ffff59;
+        --syn-cli: #5ce488;
+
+        /* Radius & Elevation */
+        --r-xs: 4px;
+        --r-sm: 6px;
+        --r-md: 8px;
+        --r-lg: 12px;
+        --r-xl: 16px;
+        --r-xxl: 24px;
+        --r-full: 9999px;
+        --shadow-window: 0 1px 2px rgba(23, 22, 20, 0.04), 0 16px 40px -12px rgba(23, 22, 20, 0.16);
+
+        --font-sans: "Pretendard Variable", "Pretendard", -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+        --font-mono: "JetBrains Mono", "Source Code Pro", ui-monospace, SFMono-Regular, Consolas, monospace;
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      html,
+      body {
+        background: #ebe9e5;
+        color: var(--ink);
+        font-family: var(--font-sans);
+        -webkit-font-smoothing: antialiased;
+        word-break: keep-all;
+      }
+
+      .svg-defs {
+        position: absolute;
+        width: 0;
+        height: 0;
+        overflow: hidden;
+      }
+
+      /* ───────── Showcase Top Control Bar ───────── */
+      .viewer-bar {
+        position: fixed;
+        top: 14px;
+        right: 20px;
+        z-index: 100;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 6px 10px;
+        background: rgba(23, 22, 20, 0.86);
+        backdrop-filter: blur(8px);
+        color: var(--on-dark);
+        border-radius: var(--r-full);
+        font-size: 13px;
+        font-weight: 500;
+        box-shadow: 0 4px 16px rgba(0, 0, 0, 0.16);
+      }
+      .viewer-bar button {
+        appearance: none;
+        border: 1px solid rgba(255, 255, 255, 0.18);
+        background: transparent;
+        color: var(--on-dark);
+        font-family: var(--font-sans);
+        font-size: 12px;
+        font-weight: 600;
+        padding: 4px 10px;
+        border-radius: var(--r-full);
+        cursor: pointer;
+      }
+      .viewer-bar button.is-active,
+      .viewer-bar button:hover {
+        background: var(--brand-crimson);
+        border-color: var(--brand-crimson);
+      }
+      .viewer-bar .counter {
+        padding: 0 6px;
+        font-variant-numeric: tabular-nums;
+        color: var(--on-dark-muted);
+      }
+
+      body.mode-deck {
+        height: 100vh;
+        overflow: hidden;
+        background: #1e1d1b;
+      }
+      body.mode-deck .stage-wrap {
+        position: fixed;
+        inset: 0;
+        display: grid;
+        place-items: center;
+      }
+      body.mode-deck .slide-frame {
+        display: none;
+      }
+      body.mode-deck .slide-frame.is-current {
+        display: block;
+        transform: scale(var(--deck-scale, 1));
+        transform-origin: center center;
+        box-shadow: 0 28px 70px rgba(0, 0, 0, 0.45);
+      }
+
+      body.mode-grid .stage-wrap {
+        max-width: 1360px;
+        margin: 0 auto;
+        padding: 64px 32px 72px;
+        display: flex;
+        flex-direction: column;
+        gap: 40px;
+        align-items: center;
+      }
+      body.mode-grid .slide-frame {
+        position: relative;
+        box-shadow: var(--shadow-window);
+        border-radius: 6px;
+        overflow: hidden;
+      }
+      body.mode-grid .counter,
+      body.mode-grid .nav-btn {
+        display: none;
+      }
+
+      /* ═══════════════════════════════════════════════════════════════
+         FIXED 16:9 SLIDE CANVAS (1280 × 720 px)
+         ═══════════════════════════════════════════════════════════════ */
+      .slide {
+        position: relative;
+        width: 1280px;
+        height: 720px;
+        background: var(--canvas);
+        color: var(--ink);
+        overflow: hidden;
+      }
+
+      /* Slide Master */
+      .slide-header {
+        position: absolute;
+        inset: 0 0 auto 0;
+        pointer-events: none;
+      }
+      .kicker {
+        position: absolute;
+        left: 64px;
+        top: 52px;
+        display: inline-flex;
+        align-items: center;
+        gap: 9px;
+        font-size: 15px;
+        font-weight: 600;
+        line-height: 1.3;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: var(--kicker-red);
+      }
+      .kicker::before {
+        content: "";
+        width: 8px;
+        height: 8px;
+        border-radius: var(--r-full);
+        background: var(--brand-red);
+        flex-shrink: 0;
+      }
+      .slide-title {
+        position: absolute;
+        left: 64px;
+        top: 80px;
+        right: 64px;
+        font-size: 42px;
+        font-weight: 600;
+        line-height: 1.16;
+        letter-spacing: -0.025em;
+        color: var(--ink);
+      }
+      .slide-subtitle {
+        position: absolute;
+        left: 64px;
+        top: 136px;
+        max-width: 980px;
+        font-size: 22px;
+        font-weight: 500;
+        line-height: 1.42;
+        letter-spacing: -0.01em;
+        color: var(--slate);
+      }
+      .body-zone {
+        position: absolute;
+        left: 64px;
+        top: 196px;
+        width: 1152px;
+        height: 468px;
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+      }
+
+      .slide-footer {
+        position: absolute;
+        left: 64px;
+        right: 64px;
+        top: 678px;
+        height: 22px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+      .footer-left {
+        display: inline-flex;
+        align-items: center;
+        gap: 12px;
+      }
+      .crown-mark {
+        height: 20px;
+        width: auto;
+        display: block;
+      }
+      .footer-deck-name,
+      .page-num {
+        font-size: 14px;
+        font-weight: 500;
+        letter-spacing: 0.02em;
+        color: var(--stone);
+        font-variant-numeric: tabular-nums;
+      }
+
+      /* ───────── Core Components ───────── */
+      code.inline {
+        font-family: var(--font-mono);
+        font-size: 0.88em;
+        font-weight: 500;
+        padding: 2px 7px;
+        border-radius: var(--r-xs);
+        background: var(--surface-soft);
+        border: 1px solid var(--hairline);
+        color: var(--heading-ink);
+      }
+
+      .btn-primary,
+      .btn-cloud,
+      .btn-secondary {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 18px;
+        font-weight: 600;
+        line-height: 1.4;
+        padding: 10px 22px;
+      }
+      .btn-primary {
+        background: var(--brand-crimson);
+        color: var(--on-dark);
+        border-radius: var(--r-md);
+      }
+      .btn-cloud {
+        background: var(--cloud-blue);
+        color: var(--on-dark);
+        border-radius: var(--r-sm);
+      }
+      .btn-secondary {
+        background: var(--canvas);
+        color: var(--ink);
+        border: 1px solid var(--border-strong);
+        border-radius: var(--r-md);
+      }
+
+      .tag,
+      .chip,
+      .badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        font-size: 15px;
+        font-weight: 600;
+        line-height: 1.35;
+        border-radius: var(--r-full);
+      }
+      .tag {
+        padding: 5px 12px;
+        background: var(--surface-soft);
+        border: 1px solid var(--hairline);
+        color: var(--slate);
+      }
+      .chip {
+        padding: 6px 14px;
+        background: var(--surface);
+        color: var(--slate);
+      }
+      .chip.is-active {
+        background: var(--tint-red-bg);
+        color: var(--kicker-red);
+        border: 1px solid rgba(197, 57, 72, 0.22);
+      }
+      .badge {
+        padding: 4px 12px;
+      }
+      .badge-red {
+        background: var(--tint-red-bg);
+        color: var(--tint-red-text);
+      }
+      .badge-blue {
+        background: var(--tint-blue-bg);
+        color: var(--tint-blue-text);
+      }
+      .badge-green {
+        background: var(--tint-green-bg);
+        color: var(--tint-green-text);
+      }
+      .badge-violet {
+        background: var(--tint-violet-bg);
+        color: var(--tint-violet-text);
+      }
+      .badge-orange {
+        background: var(--tint-orange-bg);
+        color: var(--tint-orange-text);
+      }
+      .badge-yellow {
+        background: var(--tint-yellow-bg);
+        color: var(--tint-yellow-text);
+      }
+
+      .card-base {
+        background: var(--canvas);
+        border: 1px solid var(--hairline);
+        border-radius: var(--r-xl);
+        padding: 24px;
+        display: flex;
+        flex-direction: column;
+      }
+      .card-surface {
+        background: var(--surface);
+        border: 1px solid var(--hairline);
+        border-radius: var(--r-xl);
+        padding: 24px;
+        display: flex;
+        flex-direction: column;
+      }
+      .card-title {
+        font-size: 24px;
+        font-weight: 600;
+        line-height: 1.3;
+        letter-spacing: -0.015em;
+        color: var(--heading-ink);
+      }
+      .body-md {
+        font-size: 20px;
+        font-weight: 400;
+        line-height: 1.5;
+        color: var(--slate);
+      }
+      .body-md strong {
+        font-weight: 700;
+        color: var(--ink);
+      }
+
+      .icon-box {
+        width: 40px;
+        height: 40px;
+        border-radius: var(--r-lg);
+        display: inline-grid;
+        place-items: center;
+        font-size: 18px;
+        font-weight: 700;
+        flex-shrink: 0;
+      }
+
+      .callout-strip {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        padding: 14px 20px;
+        border-radius: var(--r-lg);
+        background: var(--tint-red-bg);
+        border-left: 4px solid var(--brand-crimson);
+        font-size: 20px;
+        font-weight: 600;
+        color: var(--ink);
+      }
+
+      /* ───────── Playground Split, Terminal, Table, Stats ───────── */
+      .playground-split {
+        flex: 1;
+        min-height: 0;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 24px;
+      }
+      .code-editor-card {
+        background: var(--code-bg);
+        border-radius: var(--r-xl);
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+      }
+      .window-bar {
+        height: 38px;
+        padding: 0 16px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-shrink: 0;
+      }
+      .code-editor-card .window-bar {
+        background: var(--code-bar);
+      }
+      .dots {
+        display: inline-flex;
+        gap: 6px;
+      }
+      .dots i {
+        width: 8px;
+        height: 8px;
+        border-radius: var(--r-full);
+        background: #4a4742;
+      }
+      .app-preview-frame .dots i {
+        background: var(--border-strong);
+      }
+      .file-tab {
+        font-family: var(--font-mono);
+        font-size: 14px;
+        font-weight: 600;
+        color: var(--on-dark-muted);
+      }
+      .code-body {
+        padding: 18px 20px;
+        font-family: var(--font-mono);
+        font-size: 18px;
+        line-height: 1.52;
+        color: var(--on-dark);
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+      }
+      .code-line {
+        display: grid;
+        grid-template-columns: 26px 1fr;
+        gap: 12px;
+        padding: 1px 8px;
+        margin: 0 -8px;
+        border-left: 3px solid transparent;
+      }
+      .code-line.is-focus {
+        background: rgba(255, 255, 89, 0.12);
+        border-left-color: var(--syn-focus);
+      }
+      .ln {
+        color: var(--stone);
+        text-align: right;
+        user-select: none;
+      }
+      .kw {
+        color: var(--syn-kw);
+      }
+      .str {
+        color: var(--syn-str);
+      }
+      .num {
+        color: var(--syn-num);
+      }
+
+      .app-preview-frame {
+        background: var(--canvas);
+        border: 1px solid var(--border-strong);
+        border-radius: var(--r-xl);
+        box-shadow: var(--shadow-window);
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+      }
+      .app-preview-frame .window-bar {
+        background: var(--surface);
+        border-bottom: 1px solid var(--hairline);
+      }
+      .url-pill {
+        font-family: var(--font-mono);
+        font-size: 13px;
+        padding: 3px 12px;
+        border-radius: var(--r-full);
+        background: var(--canvas);
+        border: 1px solid var(--hairline);
+        color: var(--slate);
+      }
+      .app-viewport {
+        flex: 1;
+        display: grid;
+        grid-template-columns: 152px 1fr;
+        min-height: 0;
+      }
+      .app-sidebar {
+        background: var(--app-chrome);
+        border-right: 1px solid var(--hairline);
+        padding: 18px 16px;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+      .app-main {
+        padding: 22px 24px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+      }
+
+      .terminal-card {
+        background: var(--dark-canvas);
+        border: 1px solid var(--dark-ring);
+        border-radius: var(--r-xl);
+        padding: 18px 24px;
+        font-family: var(--font-mono);
+        font-size: 18px;
+        line-height: 1.55;
+        color: var(--on-dark);
+      }
+      .terminal-card .prompt {
+        color: var(--on-dark-muted);
+        margin-right: 10px;
+      }
+      .terminal-card .cmd {
+        color: var(--syn-cli);
+        font-weight: 700;
+      }
+      .terminal-card .out {
+        color: var(--on-dark-muted);
+      }
+
+      .data-table {
+        width: 100%;
+        border-collapse: separate;
+        border-spacing: 0;
+        border: 1px solid var(--hairline);
+        border-radius: var(--r-md);
+        overflow: hidden;
+        background: var(--canvas);
+      }
+      .data-table th {
+        background: var(--app-chrome);
+        color: var(--heading-ink);
+        font-size: 18px;
+        font-weight: 600;
+        text-align: left;
+        padding: 12px 18px;
+        border-bottom: 1px solid var(--border-strong);
+      }
+      .data-table td {
+        font-size: 18px;
+        color: var(--ink);
+        padding: 13px 18px;
+        border-bottom: 1px solid var(--hairline);
+      }
+      .data-table tr:last-child td {
+        border-bottom: none;
+      }
+      .data-table tr:nth-child(even) td {
+        background: var(--surface);
+      }
+
+      .stat-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 24px;
+        flex: 1;
+      }
+      .stat-number {
+        font-size: 50px;
+        font-weight: 700;
+        line-height: 1.08;
+        letter-spacing: -0.03em;
+        color: var(--ink);
+      }
+      .stat-number.is-lead {
+        color: var(--brand-crimson);
+      }
+
+      /* ───────── Cover, 6-Color Solid Section Opener & Dark Quote ───────── */
+      .slide.cover {
+        background: linear-gradient(180deg, var(--surface) 0%, var(--canvas) 62%);
+        padding: 60px 64px;
+        display: grid;
+        grid-template-columns: 640px 1fr;
+        gap: 40px;
+        align-items: center;
+      }
+      .brand-lockup {
+        display: inline-flex;
+        align-items: center;
+        gap: 11px;
+        margin-bottom: 24px;
+      }
+      .brand-lockup svg {
+        height: 28px;
+        width: auto;
+      }
+      .brand-lockup span {
+        font-size: 26px;
+        font-weight: 600;
+        letter-spacing: -0.03em;
+        color: var(--ink);
+      }
+      .cover-display {
+        font-size: 58px;
+        font-weight: 700;
+        line-height: 1.09;
+        letter-spacing: -0.035em;
+        color: var(--ink);
+        margin-bottom: 18px;
+      }
+      .cover-display em {
+        font-style: normal;
+        color: var(--brand-crimson);
+      }
+
+      .display-lg {
+        font-size: 50px;
+        font-weight: 700;
+        line-height: 1.12;
+        letter-spacing: -0.03em;
+      }
+      .heading-md {
+        font-size: 38px;
+        font-weight: 600;
+        line-height: 1.34;
+        letter-spacing: -0.02em;
+      }
+
+      /* Finalized Section Opener Panel (6 Solid Cloud Accents) */
+      .section-panel-accent {
+        position: absolute;
+        inset: 32px;
+        border-radius: var(--r-xxl);
+        padding: 52px 56px;
+        background: var(--op-bg, var(--sec-violet));
+        color: var(--ink);
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+      }
+      .section-panel-accent .op-kicker {
+        font-size: 16px;
+        font-weight: 700;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: rgba(23, 22, 20, 0.78);
+      }
+      .section-panel-accent .op-num {
+        font-size: 86px;
+        font-weight: 700;
+        line-height: 1;
+        letter-spacing: -0.04em;
+        color: rgba(255, 255, 255, 0.56);
+        margin-bottom: 12px;
+      }
+      .section-panel-accent .op-desc {
+        font-size: 22px;
+        font-weight: 500;
+        line-height: 1.45;
+        color: rgba(23, 22, 20, 0.84);
+      }
+      .section-panel-accent .op-code {
+        font-family: var(--font-mono);
+        background: rgba(255, 255, 255, 0.36);
+        color: var(--ink);
+        padding: 2px 8px;
+        border-radius: 5px;
+      }
+
+      /* 6-Chapter Solid Opener Palette Grid */
+      .opener-palette-grid {
+        flex: 1;
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        grid-template-rows: repeat(2, 1fr);
+        gap: 20px;
+      }
+      .mini-opener {
+        border-radius: 18px;
+        padding: 20px 22px;
+        background: var(--op-bg);
+        color: var(--ink);
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+      }
+      .mini-opener .m-top {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-size: 13px;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        opacity: 0.76;
+      }
+      .mini-opener .m-num {
+        font-size: 40px;
+        font-weight: 700;
+        line-height: 1;
+        letter-spacing: -0.04em;
+        color: rgba(255, 255, 255, 0.6);
+        margin-bottom: 6px;
+      }
+      .mini-opener .m-title {
+        font-size: 21px;
+        font-weight: 700;
+        line-height: 1.24;
+        letter-spacing: -0.02em;
+      }
+      .mini-opener .m-foot {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-family: var(--font-mono);
+        font-size: 13px;
+        opacity: 0.76;
+      }
+
+      .accent-panel-dark {
+        position: absolute;
+        inset: 32px;
+        border-radius: var(--r-xxl);
+        padding: 52px 56px;
+        background: var(--dark-canvas);
+        border: 1px solid var(--dark-ring);
+        color: var(--on-dark);
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+      }
+    </style>
+  </head>
+  <body class="mode-grid">
+    <!-- Official Streamlit Origami Crown SVG Definitions (Color, Monochrome, Reverse) -->
+    <svg class="svg-defs" aria-hidden="true">
+      <symbol id="streamlit-crown-color" viewBox="0 0 301 165">
+        <path d="m150.731 101.547-52.592-27.8-91.292-48.25c-.084-.083-.25-.083-.334-.083-3.333-1.584-6.75 1.75-5.5 5.083L47.53 149.139l.008.025c.05.117.092.233.142.35 1.909 4.425 6.075 7.158 10.609 8.233.383.084.657.159 1.117.251.459.102 1.1.241 1.65.283.09.008.174.008.266.016h.067c.066.009.133.009.2.017h.091c.059.008.125.008.184.008h.108c.067.009.133.009.2.009a817.728 817.728 0 0 0 177.259 0c.708 0 1.4-.034 2.066-.1l.634-.075c.025-.009.058-.009.083-.017.142-.017.283-.042.425-.067.208-.025.417-.066.625-.108.417-.092.606-.158 1.172-.353.565-.194 1.504-.534 2.091-.817.588-.283.995-.555 1.487-.863a26.566 26.566 0 0 0 1.774-1.216c.253-.194.426-.318.609-.493l-.1-.058-99.566-52.617Z" fill="#FF4B4B" />
+        <path d="M294.766 25.498h-.083l-91.326 48.25 50.767 75.609 46.4-118.859v-.167c1.167-3.5-2.416-6.666-5.758-4.833" fill="#7D353B" />
+        <path d="M155.598 2.556c-2.334-3.409-7.417-3.409-9.667 0L98.139 73.748l52.592 27.8 99.667 52.674c.626-.613 1.128-1.21 1.658-1.841a20.98 20.98 0 0 0 2.067-3.025l-50.767-75.608-47.758-71.192Z" fill="#BD4043" />
+      </symbol>
+      <symbol id="streamlit-crown-mono" viewBox="0 0 301 165">
+        <path d="m150.731 101.547-52.592-27.8-91.292-48.25c-.084-.083-.25-.083-.334-.083-3.333-1.584-6.75 1.75-5.5 5.083L47.53 149.139l.008.025c.05.117.092.233.142.35 1.909 4.425 6.075 7.158 10.609 8.233.383.084.657.159 1.117.251.459.102 1.1.241 1.65.283.09.008.174.008.266.016h.067c.066.009.133.009.2.017h.091c.059.008.125.008.184.008h.108c.067.009.133.009.2.009a817.728 817.728 0 0 0 177.259 0c.708 0 1.4-.034 2.066-.1l.634-.075c.025-.009.058-.009.083-.017.142-.017.283-.042.425-.067.208-.025.417-.066.625-.108.417-.092.606-.158 1.172-.353.565-.194 1.504-.534 2.091-.817.588-.283.995-.555 1.487-.863a26.566 26.566 0 0 0 1.774-1.216c.253-.194.426-.318.609-.493l-.1-.058-99.566-52.617Z" fill="#171614" />
+        <path d="M294.766 25.498h-.083l-91.326 48.25 50.767 75.609 46.4-118.859v-.167c1.167-3.5-2.416-6.666-5.758-4.833" fill="rgba(23,22,20,0.54)" />
+        <path d="M155.598 2.556c-2.334-3.409-7.417-3.409-9.667 0L98.139 73.748l52.592 27.8 99.667 52.674c.626-.613 1.128-1.21 1.658-1.841a20.98 20.98 0 0 0 2.067-3.025l-50.767-75.608-47.758-71.192Z" fill="rgba(23,22,20,0.76)" />
+      </symbol>
+      <symbol id="streamlit-crown-reverse" viewBox="0 0 301 165">
+        <path d="m150.731 101.547-52.592-27.8-91.292-48.25c-.084-.083-.25-.083-.334-.083-3.333-1.584-6.75 1.75-5.5 5.083L47.53 149.139l.008.025c.05.117.092.233.142.35 1.909 4.425 6.075 7.158 10.609 8.233.383.084.657.159 1.117.251.459.102 1.1.241 1.65.283.09.008.174.008.266.016h.067c.066.009.133.009.2.017h.091c.059.008.125.008.184.008h.108c.067.009.133.009.2.009a817.728 817.728 0 0 0 177.259 0c.708 0 1.4-.034 2.066-.1l.634-.075c.025-.009.058-.009.083-.017.142-.017.283-.042.425-.067.208-.025.417-.066.625-.108.417-.092.606-.158 1.172-.353.565-.194 1.504-.534 2.091-.817.588-.283.995-.555 1.487-.863a26.566 26.566 0 0 0 1.774-1.216c.253-.194.426-.318.609-.493l-.1-.058-99.566-52.617Z" fill="#FFFFFF" />
+        <path d="M294.766 25.498h-.083l-91.326 48.25 50.767 75.609 46.4-118.859v-.167c1.167-3.5-2.416-6.666-5.758-4.833" fill="rgba(255,255,255,0.64)" />
+        <path d="M155.598 2.556c-2.334-3.409-7.417-3.409-9.667 0L98.139 73.748l52.592 27.8 99.667 52.674c.626-.613 1.128-1.21 1.658-1.841a20.98 20.98 0 0 0 2.067-3.025l-50.767-75.608-47.758-71.192Z" fill="rgba(255,255,255,0.82)" />
+      </symbol>
+    </svg>
+
+    <nav class="viewer-bar" aria-label="보기 방식 전환">
+      <button type="button" id="btn-grid" class="is-active">전체 그리드</button>
+      <button type="button" id="btn-deck">발표 모드 (←/→)</button>
+      <button type="button" class="nav-btn" id="btn-prev">←</button>
+      <span class="counter" id="slide-counter">01 / 08</span>
+      <button type="button" class="nav-btn" id="btn-next">→</button>
+    </nav>
+
+    <main class="stage-wrap" id="stage">
+      <!-- ═══════════════════════════════════════════════════════════
+           01. COVER SLIDE (cover-slide)
+           ═══════════════════════════════════════════════════════════ -->
+      <div class="slide-frame is-current">
+        <section class="slide cover">
+          <div>
+            <div class="brand-lockup">
+              <svg viewBox="0 0 301 165"><use href="#streamlit-crown-color"></use></svg>
+              <span>Streamlit</span>
+            </div>
+            <div style="margin-bottom: 14px">
+              <span class="badge badge-red">PRESENTATION DESIGN SYSTEM · 16:9</span>
+            </div>
+            <h1 class="cover-display">
+              파이썬 함수가<br /><em>인터랙티브 화면</em>이 되는 순간
+            </h1>
+            <p class="body-md" style="font-size: 22px; margin-bottom: 28px; max-width: 560px">
+              <code>streamlit.io</code> · <code>/playground</code> · <code>/cloud</code>에서 추출한
+              PPT 및 HTML 슬라이드 통합 디자인 시스템 쇼케이스
+            </p>
+            <div style="display: flex; gap: 12px; align-items: center; flex-wrap: wrap">
+              <span class="btn-primary">실습 시작하기 →</span>
+              <span class="btn-secondary">디자인 토큰 보기</span>
+              <span class="tag">Pretendard + JetBrains Mono</span>
+            </div>
+          </div>
+
+          <div class="app-preview-frame" style="height: 452px">
+            <div class="window-bar">
+              <span class="dots"><i></i><i></i><i></i></span>
+              <span class="url-pill">localhost:8501</span>
+            </div>
+            <div class="app-viewport">
+              <div class="app-sidebar">
+                <div style="font-size: 14px; font-weight: 600; color: var(--slate)">감정 팔레트</div>
+                <div style="height: 72px; border-radius: var(--r-lg); background: #87ceeb; border: 1px solid rgba(0,0,0,0.08)"></div>
+                <span class="badge badge-blue" style="align-self: flex-start">#87CEEB</span>
+                <div style="margin-top: auto; font-size: 14px; color: var(--steel)">tools=[change_color]</div>
+              </div>
+              <div class="app-main">
+                <div style="display: flex; flex-direction: column; gap: 14px">
+                  <div style="font-size: 22px; font-weight: 700; color: var(--ink)">내 감정을 알아주는 AI 챗봇</div>
+                  <div style="align-self: flex-end; background: var(--surface-soft); border: 1px solid var(--hairline); padding: 10px 14px; border-radius: 14px; font-size: 17px">
+                    오늘 발표 준비가 잘 끝나서 기분이 상쾌해!
+                  </div>
+                  <div style="background: var(--tint-blue-bg); color: var(--tint-blue-text); padding: 12px 14px; border-radius: 14px; font-size: 17px; line-height: 1.45">
+                    맑은 하늘빛(<strong>#87CEEB</strong>)으로 사이드바 조명을 바꿨어요. 멋진 발표 응원합니다!
+                  </div>
+                </div>
+                <div style="padding: 10px 14px; border-radius: var(--r-full); border: 1px solid var(--border-strong); font-size: 15px; color: var(--steel)">
+                  메시지를 입력하세요...
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- ═══════════════════════════════════════════════════════════
+           02. SECTION OPENER (section-opener / section-panel-accent)
+           ═══════════════════════════════════════════════════════════ -->
+      <div class="slide-frame">
+        <section class="slide">
+          <div class="section-panel-accent" style="--op-bg: var(--sec-violet)">
+            <div style="display: flex; justify-content: space-between; align-items: center">
+              <span class="op-kicker">PART 01 · REACTIVE EXECUTION &amp; STATE</span>
+              <span style="font-family: var(--font-mono); font-size: 20px; font-weight: 700; opacity: 0.78">01 / 06</span>
+            </div>
+
+            <div style="max-width: 920px">
+              <div class="op-num">01</div>
+              <h1 class="display-lg" style="margin-bottom: 18px">
+                Streamlit은 매번 첫 줄부터 다시 그립니다.<br />남겨 둘 값만 세션 상태에 담습니다.
+              </h1>
+              <p class="op-desc">
+                일반 파이썬 변수와 <code class="op-code">st.session_state</code>의 결정적 차이를 코드와 화면으로 확인합니다.
+              </p>
+            </div>
+
+            <div style="display: flex; justify-content: space-between; align-items: center">
+              <svg class="crown-mark" style="height: 22px" viewBox="0 0 301 165">
+                <use href="#streamlit-crown-mono"></use>
+              </svg>
+              <span style="font-size: 14px; font-weight: 600; opacity: 0.72">02 / 08</span>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- ═══════════════════════════════════════════════════════════
+           03. SECTION OPENER 6-COLOR SYSTEM OVERVIEW
+           ═══════════════════════════════════════════════════════════ -->
+      <div class="slide-frame">
+        <section class="slide">
+          <header class="slide-header">
+            <div class="kicker">SECTION OPENER · 6-COLOR CHAPTER PALETTE</div>
+            <h1 class="slide-title">챕터 번호에 따라 6가지 솔리드 오프너 패널이 순환됩니다</h1>
+            <p class="slide-subtitle">
+              <code class="inline">streamlit.io/cloud</code>에서 추출한 6색 솔리드 면 위에 <code class="inline">#171614</code> 잉크 텍스트와 모노크롬 크라운 마크를 통일합니다.
+            </p>
+          </header>
+
+          <div class="body-zone">
+            <div class="opener-palette-grid">
+              <div class="mini-opener" style="--op-bg: var(--sec-violet)">
+                <div class="m-top"><span>PART 01 · VIOLET</span><span>#B27EFF</span></div>
+                <div>
+                  <div class="m-num">01</div>
+                  <div class="m-title">재실행과 세션 상태 원리</div>
+                </div>
+                <div class="m-foot"><span>{colors.sec-violet}</span><span>01 / 06</span></div>
+              </div>
+
+              <div class="mini-opener" style="--op-bg: var(--sec-cyan)">
+                <div class="m-top"><span>PART 02 · CYAN</span><span>#24D4FF</span></div>
+                <div>
+                  <div class="m-num">02</div>
+                  <div class="m-title">채팅 화면과 에코봇 루프</div>
+                </div>
+                <div class="m-foot"><span>{colors.sec-cyan}</span><span>02 / 06</span></div>
+              </div>
+
+              <div class="mini-opener" style="--op-bg: var(--sec-gold)">
+                <div class="m-top"><span>PART 03 · GOLD</span><span>#DEA816</span></div>
+                <div>
+                  <div class="m-num">03</div>
+                  <div class="m-title">실시간 상태 갱신과 캐시</div>
+                </div>
+                <div class="m-foot"><span>{colors.sec-gold}</span><span>03 / 06</span></div>
+              </div>
+
+              <div class="mini-opener" style="--op-bg: var(--sec-orange)">
+                <div class="m-top"><span>PART 04 · ORANGE</span><span>#FF8700</span></div>
+                <div>
+                  <div class="m-num">04</div>
+                  <div class="m-title">Gemini API와 데이터 연결</div>
+                </div>
+                <div class="m-foot"><span>{colors.sec-orange}</span><span>04 / 06</span></div>
+              </div>
+
+              <div class="mini-opener" style="--op-bg: var(--sec-green)">
+                <div class="m-top"><span>PART 05 · GREEN</span><span>#3DD56D</span></div>
+                <div>
+                  <div class="m-num">05</div>
+                  <div class="m-title">환경 변수(.env) 보안 분리</div>
+                </div>
+                <div class="m-foot"><span>{colors.sec-green}</span><span>05 / 06</span></div>
+              </div>
+
+              <div class="mini-opener" style="--op-bg: var(--sec-coral)">
+                <div class="m-top"><span>PART 06 · CORAL</span><span>#FF6C6C</span></div>
+                <div>
+                  <div class="m-num">06</div>
+                  <div class="m-title">페르소나와 도구 호출 에이전트</div>
+                </div>
+                <div class="m-foot"><span>{colors.sec-coral}</span><span>06 / 06</span></div>
+              </div>
+            </div>
+          </div>
+
+          <footer class="slide-footer">
+            <div class="footer-left">
+              <svg class="crown-mark" viewBox="0 0 301 165"><use href="#streamlit-crown-color"></use></svg>
+              <span class="footer-deck-name">Streamlit Design System</span>
+            </div>
+            <span class="page-num">03 / 08</span>
+          </footer>
+        </section>
+      </div>
+
+      <!-- ═══════════════════════════════════════════════════════════
+           04. PLAYGROUND SPLIT SLIDE (playground-slide)
+           ═══════════════════════════════════════════════════════════ -->
+      <div class="slide-frame">
+        <section class="slide">
+          <header class="slide-header">
+            <div class="kicker">LIVE CODING · SESSION STATE</div>
+            <h1 class="slide-title">조건문 한 줄로 재실행 초기화를 막습니다</h1>
+            <p class="slide-subtitle">
+              처음 실행될 때만 0을 넣고, 버튼을 눌러 재실행될 때는 기존 <code class="inline">st.session_state.count</code> 값을 그대로 이어받습니다.
+            </p>
+          </header>
+
+          <div class="body-zone">
+            <div class="playground-split">
+              <div class="code-editor-card">
+                <div class="window-bar">
+                  <div style="display: flex; align-items: center; gap: 12px">
+                    <span class="dots"><i></i><i></i><i></i></span>
+                    <span class="file-tab">app.py</span>
+                  </div>
+                  <span class="chip is-active" style="padding: 2px 10px; font-size: 13px">Always rerun</span>
+                </div>
+                <div class="code-body">
+                  <div class="code-line"><span class="ln">1</span><span><span class="kw">import</span> streamlit <span class="kw">as</span> st</span></div>
+                  <div class="code-line"><span class="ln">2</span><span></span></div>
+                  <div class="code-line"><span class="ln">3</span><span>st.title(<span class="str">"카운터 예제"</span>)</span></div>
+                  <div class="code-line is-focus"><span class="ln">4</span><span><span class="kw">if</span> <span class="str">"count"</span> <span class="kw">not in</span> st.session_state:</span></div>
+                  <div class="code-line is-focus"><span class="ln">5</span><span>    st.session_state.count = <span class="num">0</span></span></div>
+                  <div class="code-line"><span class="ln">6</span><span></span></div>
+                  <div class="code-line"><span class="ln">7</span><span><span class="kw">if</span> st.button(<span class="str">"더하기 +1"</span>):</span></div>
+                  <div class="code-line"><span class="ln">8</span><span>    st.session_state.count += <span class="num">1</span></span></div>
+                  <div class="code-line"><span class="ln">9</span><span>st.metric(<span class="str">"현재 카운트"</span>, st.session_state.count)</span></div>
+                </div>
+              </div>
+
+              <div class="app-preview-frame">
+                <div class="window-bar">
+                  <span class="dots"><i></i><i></i><i></i></span>
+                  <span class="url-pill">localhost:8501</span>
+                </div>
+                <div style="flex: 1; padding: 28px 32px; display: flex; flex-direction: column; justify-content: space-between">
+                  <div>
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px">
+                      <span style="font-size: 28px; font-weight: 700; color: var(--ink)">카운터 예제</span>
+                      <span class="badge badge-green">세션 유지됨</span>
+                    </div>
+                    <div style="display: inline-block; padding: 9px 18px; border-radius: var(--r-md); border: 1px solid var(--border-strong); font-size: 18px; font-weight: 600; margin-bottom: 22px">
+                      더하기 +1
+                    </div>
+                    <div class="card-surface" style="padding: 18px 22px">
+                      <div style="font-size: 16px; font-weight: 600; color: var(--slate); margin-bottom: 4px">현재 카운트</div>
+                      <div style="font-size: 46px; font-weight: 700; color: var(--brand-crimson); line-height: 1.1">3</div>
+                    </div>
+                  </div>
+                  <div style="font-size: 18px; color: var(--slate)">
+                    버튼을 세 번 누르면 4·5행을 건너뛰어 숫자가 <strong style="color: var(--ink)">1 → 2 → 3</strong>으로 누적됩니다.
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="callout-strip">
+              <span class="badge badge-red">핵심 규칙</span>
+              <span>재실행되어도 남길 값은 반드시 <code class="inline">if "키" not in st.session_state:</code> 블록 안에서 한 번만 초기화합니다.</span>
+            </div>
+          </div>
+
+          <footer class="slide-footer">
+            <div class="footer-left">
+              <svg class="crown-mark" viewBox="0 0 301 165"><use href="#streamlit-crown-color"></use></svg>
+              <span class="footer-deck-name">Streamlit Design System</span>
+            </div>
+            <span class="page-num">04 / 08</span>
+          </footer>
+        </section>
+      </div>
+
+      <!-- ═══════════════════════════════════════════════════════════
+           05. WORKFLOW & TERMINAL SLIDE (workflow-slide)
+           ═══════════════════════════════════════════════════════════ -->
+      <div class="slide-frame">
+        <section class="slide">
+          <header class="slide-header">
+            <div class="kicker">CLOUD &amp; ENVIRONMENT · 3 STEPS</div>
+            <h1 class="slide-title">어느 노트북에서든 명령 세 줄로 똑같은 실행 환경을 맞춥니다</h1>
+            <p class="slide-subtitle">
+              <code class="inline">streamlit.io/cloud</code>의 단계형 워크플로 카드와 다크 터미널 블록을 조합해 절차와 실제 입력 명령을 한 화면에 제시합니다.
+            </p>
+          </header>
+
+          <div class="body-zone">
+            <div style="flex: 1; display: grid; grid-template-columns: 1fr 28px 1fr 28px 1fr; gap: 12px; align-items: stretch">
+              <div class="card-base" style="justify-content: space-between">
+                <div>
+                  <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px">
+                    <span class="icon-box" style="background: var(--tint-blue-bg); color: var(--tint-blue-text)">01</span>
+                    <span class="badge badge-blue">Python 3.12</span>
+                  </div>
+                  <h2 class="card-title" style="margin-bottom: 10px">파이썬 버전 고정 설치</h2>
+                  <p class="body-md">시스템 파이썬을 건드리지 않고 프로젝트 전용 3.12 런타임을 내려받습니다.</p>
+                </div>
+                <div style="padding-top: 14px; border-top: 1px solid var(--hairline)">
+                  <code class="inline">.python-version</code>
+                </div>
+              </div>
+
+              <div style="display: grid; place-items: center; font-size: 24px; font-weight: 700; color: var(--steel)">→</div>
+
+              <div class="card-base" style="justify-content: space-between">
+                <div>
+                  <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px">
+                    <span class="icon-box" style="background: var(--tint-violet-bg); color: var(--tint-violet-text)">02</span>
+                    <span class="badge badge-violet">가상환경 동기화</span>
+                  </div>
+                  <h2 class="card-title" style="margin-bottom: 10px">패키지 일괄 설치</h2>
+                  <p class="body-md">잠금 파일 기준으로 Streamlit과 GenAI SDK 버전을 오차 없이 맞춥니다.</p>
+                </div>
+                <div style="padding-top: 14px; border-top: 1px solid var(--hairline); display: flex; gap: 8px">
+                  <code class="inline">pyproject.toml</code>
+                  <code class="inline">.venv</code>
+                </div>
+              </div>
+
+              <div style="display: grid; place-items: center; font-size: 24px; font-weight: 700; color: var(--steel)">→</div>
+
+              <div class="card-base" style="justify-content: space-between">
+                <div>
+                  <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px">
+                    <span class="icon-box" style="background: var(--tint-green-bg); color: var(--tint-green-text)">03</span>
+                    <span class="badge badge-green">로컬 서버 기동</span>
+                  </div>
+                  <h2 class="card-title" style="margin-bottom: 10px">브라우저 자동 실행</h2>
+                  <p class="body-md">가상환경 안에서 웹 서버가 열리고 저장할 때마다 화면이 즉시 갱신됩니다.</p>
+                </div>
+                <div style="padding-top: 14px; border-top: 1px solid var(--hairline)">
+                  <code class="inline">localhost:8501</code>
+                </div>
+              </div>
+            </div>
+
+            <div class="terminal-card">
+              <div><span class="prompt">$</span><span class="cmd">uv python install 3.12 &amp;&amp; uv sync</span></div>
+              <div><span class="prompt">$</span><span class="cmd">uv run streamlit run app.py</span></div>
+              <div class="out" style="margin-top: 4px">  You can now view your Streamlit app in your browser → Local URL: http://localhost:8501</div>
+            </div>
+          </div>
+
+          <footer class="slide-footer">
+            <div class="footer-left">
+              <svg class="crown-mark" viewBox="0 0 301 165"><use href="#streamlit-crown-color"></use></svg>
+              <span class="footer-deck-name">Streamlit Design System</span>
+            </div>
+            <span class="page-num">05 / 08</span>
+          </footer>
+        </section>
+      </div>
+
+      <!-- ═══════════════════════════════════════════════════════════
+           06. CONTENT SLIDE: DATA TABLE + STAT ROW (content-slide)
+           ═══════════════════════════════════════════════════════════ -->
+      <div class="slide-frame">
+        <section class="slide">
+          <header class="slide-header">
+            <div class="kicker">ARCHITECTURE · SCOPE COMPARISON</div>
+            <h1 class="slide-title">연결은 앱 전체에 하나만, 대화는 브라우저 탭마다 따로 유지합니다</h1>
+            <p class="slide-subtitle">
+              비교 표(<code class="inline">data-table</code>)와 하단 핵심 지표 행(<code class="inline">stat-row</code>)을 배치해 본문 하단 마진까지 밀도 있게 정돈한 표준 슬라이드입니다.
+            </p>
+          </header>
+
+          <div class="body-zone">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th style="width: 26%">저장 방식</th>
+                  <th style="width: 24%">유지 범위</th>
+                  <th style="width: 32%">추천 저장 대상</th>
+                  <th style="width: 18%">재실행 시 상태</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><code class="inline">일반 파이썬 변수</code></td>
+                  <td>현재 실행 1회</td>
+                  <td>임시 계산값, 화면 출력용 문자열</td>
+                  <td><span class="badge badge-red">매번 초기화</span></td>
+                </tr>
+                <tr>
+                  <td><code class="inline">st.session_state</code></td>
+                  <td>브라우저 탭(사용자)별 독립</td>
+                  <td>채팅 메시지 목록, <code class="inline">chat_session</code></td>
+                  <td><span class="badge badge-blue">탭별 보존</span></td>
+                </tr>
+                <tr>
+                  <td><code class="inline">@st.cache_resource</code></td>
+                  <td>실행 중인 서버 전체 공유</td>
+                  <td>Gemini API <code class="inline">genai.Client()</code> 객체</td>
+                  <td><span class="badge badge-green">전역 재사용</span></td>
+                </tr>
+              </tbody>
+            </table>
+
+            <div class="stat-grid">
+              <div class="card-base" style="justify-content: space-between">
+                <div class="stat-number is-lead">1회</div>
+                <div>
+                  <div style="font-size: 20px; font-weight: 600; color: var(--heading-ink)">API 클라이언트 생성</div>
+                  <div style="font-size: 18px; color: var(--slate)">서버가 켜진 동안 모든 탭이 공유</div>
+                </div>
+              </div>
+              <div class="card-base" style="justify-content: space-between">
+                <div class="stat-number">N개</div>
+                <div>
+                  <div style="font-size: 20px; font-weight: 600; color: var(--heading-ink)">독립 채팅 세션</div>
+                  <div style="font-size: 18px; color: var(--slate)">열린 브라우저 탭마다 별도 기억 유지</div>
+                </div>
+              </div>
+              <div class="card-base" style="justify-content: space-between">
+                <div class="stat-number">0건</div>
+                <div>
+                  <div style="font-size: 20px; font-weight: 600; color: var(--heading-ink)">코드 내 API 키 노출</div>
+                  <div style="font-size: 18px; color: var(--slate)"><code class="inline">.env</code> 분리로 Git 유출 원천 차단</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <footer class="slide-footer">
+            <div class="footer-left">
+              <svg class="crown-mark" viewBox="0 0 301 165"><use href="#streamlit-crown-color"></use></svg>
+              <span class="footer-deck-name">Streamlit Design System</span>
+            </div>
+            <span class="page-num">06 / 08</span>
+          </footer>
+        </section>
+      </div>
+
+      <!-- ═══════════════════════════════════════════════════════════
+           07. QUOTE SLIDE (quote-slide / accent-card-dark)
+           ═══════════════════════════════════════════════════════════ -->
+      <div class="slide-frame">
+        <section class="slide">
+          <div class="accent-panel-dark">
+            <div style="display: flex; align-items: center; gap: 10px">
+              <span style="width: 8px; height: 8px; border-radius: 999px; background: var(--brand-red)"></span>
+              <span style="font-size: 15px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--kicker-rose)">
+                AGENT ARCHITECTURE · CORE TAKEAWAY
+              </span>
+            </div>
+
+            <div style="max-width: 980px">
+              <p class="heading-md" style="margin-bottom: 28px">
+                “모델은 내 파이썬 함수를 직접 실행하지 못합니다.<br />
+                어떤 도구를 부를지 <span style="color: var(--kicker-rose)">판단은 모델</span>이 맡고,<br />
+                실제 실행은 <span style="font-family: var(--font-mono); color: var(--syn-cli)">change_color()</span> 코드가 수행합니다.”
+              </p>
+              <div style="display: flex; gap: 14px; flex-wrap: wrap">
+                <span style="padding: 8px 16px; border-radius: var(--r-full); border: 1px solid var(--dark-ring); color: var(--on-dark-muted); font-size: 17px">
+                  ① 함수 이름 = 도구 식별자
+                </span>
+                <span style="padding: 8px 16px; border-radius: var(--r-full); border: 1px solid var(--dark-ring); color: var(--on-dark-muted); font-size: 17px">
+                  ② 타입 힌트 = 입력 스키마
+                </span>
+                <span style="padding: 8px 16px; border-radius: var(--r-full); border: 1px solid var(--dark-ring); color: var(--on-dark-muted); font-size: 17px">
+                  ③ Docstring = 모델용 사용 설명서
+                </span>
+              </div>
+            </div>
+
+            <div style="display: flex; justify-content: space-between; align-items: center">
+              <svg class="crown-mark" style="height: 22px" viewBox="0 0 301 165">
+                <use href="#streamlit-crown-reverse"></use>
+              </svg>
+              <span style="font-size: 14px; font-weight: 500; color: var(--on-dark-muted)">07 / 08</span>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- ═══════════════════════════════════════════════════════════
+           08. DESIGN TOKENS QUICK SPEC SLIDE
+           ═══════════════════════════════════════════════════════════ -->
+      <div class="slide-frame">
+        <section class="slide">
+          <header class="slide-header">
+            <div class="kicker">DESIGN TOKENS · QUICK SPEC</div>
+            <h1 class="slide-title">핵심 컬러 팔레트 및 컴포넌트 토큰 요약</h1>
+            <p class="slide-subtitle">
+              본문은 시그니처 레드/크림슨 단일 축을 유지하고, 섹션 오프너에만 Cloud 6색 솔리드 패널을 적용합니다.
+            </p>
+          </header>
+
+          <div class="body-zone" style="gap: 18px">
+            <div class="card-base" style="padding: 20px 24px; gap: 14px">
+              <div style="display: flex; justify-content: space-between; align-items: center">
+                <span style="font-size: 20px; font-weight: 600; color: var(--heading-ink)">Core Accent · Dark Surface · Section Opener 6 Colors</span>
+                <span style="font-size: 16px; color: var(--slate)">1280×720 기준 (1080p ×1.5 / PPT pt ×0.75)</span>
+              </div>
+              <div style="display: grid; grid-template-columns: repeat(8, 1fr); gap: 12px">
+                <div><div style="height: 44px; border-radius: 10px; background: #c53948"></div><div style="font-size: 14px; font-weight: 600; margin-top: 6px">Crimson</div><div style="font-family: var(--font-mono); font-size: 13px; color: var(--slate)">#C53948</div></div>
+                <div><div style="height: 44px; border-radius: 10px; background: #0e1117"></div><div style="font-size: 14px; font-weight: 600; margin-top: 6px">Dark / Code</div><div style="font-family: var(--font-mono); font-size: 13px; color: var(--slate)">#0E1117</div></div>
+                <div><div style="height: 44px; border-radius: 10px; background: #b27eff"></div><div style="font-size: 14px; font-weight: 600; margin-top: 6px">Sec 01</div><div style="font-family: var(--font-mono); font-size: 13px; color: var(--slate)">#B27EFF</div></div>
+                <div><div style="height: 44px; border-radius: 10px; background: #24d4ff"></div><div style="font-size: 14px; font-weight: 600; margin-top: 6px">Sec 02</div><div style="font-family: var(--font-mono); font-size: 13px; color: var(--slate)">#24D4FF</div></div>
+                <div><div style="height: 44px; border-radius: 10px; background: #dea816"></div><div style="font-size: 14px; font-weight: 600; margin-top: 6px">Sec 03</div><div style="font-family: var(--font-mono); font-size: 13px; color: var(--slate)">#DEA816</div></div>
+                <div><div style="height: 44px; border-radius: 10px; background: #ff8700"></div><div style="font-size: 14px; font-weight: 600; margin-top: 6px">Sec 04</div><div style="font-family: var(--font-mono); font-size: 13px; color: var(--slate)">#FF8700</div></div>
+                <div><div style="height: 44px; border-radius: 10px; background: #3dd56d"></div><div style="font-size: 14px; font-weight: 600; margin-top: 6px">Sec 05</div><div style="font-family: var(--font-mono); font-size: 13px; color: var(--slate)">#3DD56D</div></div>
+                <div><div style="height: 44px; border-radius: 10px; background: #ff6c6c"></div><div style="font-size: 14px; font-weight: 600; margin-top: 6px">Sec 06</div><div style="font-family: var(--font-mono); font-size: 13px; color: var(--slate)">#FF6C6C</div></div>
+              </div>
+            </div>
+
+            <div style="flex: 1; display: grid; grid-template-columns: 7fr 5fr; gap: 24px">
+              <div class="card-base" style="justify-content: space-between; padding: 20px 24px">
+                <div style="font-size: 20px; font-weight: 600; color: var(--heading-ink)">Buttons · Selector Chips · Semantic Badges</div>
+                <div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap">
+                  <span class="btn-primary">Primary CTA</span>
+                  <span class="btn-cloud">Cloud CTA</span>
+                  <span class="btn-secondary">Secondary</span>
+                  <span class="chip is-active">Active Chip</span>
+                </div>
+                <div style="display: flex; gap: 8px; flex-wrap: wrap">
+                  <span class="badge badge-red">Tint Red</span>
+                  <span class="badge badge-blue">Tint Blue</span>
+                  <span class="badge badge-green">Tint Green</span>
+                  <span class="badge badge-violet">Tint Violet</span>
+                  <span class="badge badge-orange">Tint Orange</span>
+                  <span class="badge badge-yellow">Tint Yellow</span>
+                </div>
+              </div>
+
+              <div class="card-surface" style="justify-content: space-between; padding: 20px 24px">
+                <div style="font-size: 20px; font-weight: 600; color: var(--heading-ink)">강의실 가독성 기준선</div>
+                <div style="font-size: 18px; line-height: 1.62; color: var(--slate)">
+                  • 슬라이드 제목: <strong style="color: var(--ink)">42px</strong> (1080p 63px / 32pt)<br />
+                  • 부제·강조 본문: <strong style="color: var(--ink)">22px</strong> (1080p 33px / 16.5pt)<br />
+                  • 기본 카드 본문: <strong style="color: var(--ink)">20px</strong> (1080p 30px / 15pt)<br />
+                  • 표·코드 하한선: <strong style="color: var(--ink)">18px</strong> (1080p 27px / 13.5pt)
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <footer class="slide-footer">
+            <div class="footer-left">
+              <svg class="crown-mark" viewBox="0 0 301 165"><use href="#streamlit-crown-color"></use></svg>
+              <span class="footer-deck-name">Streamlit Design System</span>
+            </div>
+            <span class="page-num">08 / 08</span>
+          </footer>
+        </section>
+      </div>
+    </main>
+
+    <script>
+      (function () {
+        const body = document.body;
+        const frames = Array.from(document.querySelectorAll(".slide-frame"));
+        const btnGrid = document.getElementById("btn-grid");
+        const btnDeck = document.getElementById("btn-deck");
+        const btnPrev = document.getElementById("btn-prev");
+        const btnNext = document.getElementById("btn-next");
+        const counter = document.getElementById("slide-counter");
+        let idx = 0;
+
+        function updateScale() {
+          const scale = Math.min((window.innerWidth - 48) / 1280, (window.innerHeight - 64) / 720);
+          document.documentElement.style.setProperty("--deck-scale", String(Math.max(0.25, scale)));
+        }
+
+        function showSlide(nextIdx) {
+          idx = (nextIdx + frames.length) % frames.length;
+          frames.forEach((el, i) => el.classList.toggle("is-current", i === idx));
+          counter.textContent = String(idx + 1).padStart(2, "0") + " / " + String(frames.length).padStart(2, "0");
+        }
+
+        function setMode(mode) {
+          const isDeck = mode === "deck";
+          body.classList.toggle("mode-deck", isDeck);
+          body.classList.toggle("mode-grid", !isDeck);
+          btnDeck.classList.toggle("is-active", isDeck);
+          btnGrid.classList.toggle("is-active", !isDeck);
+          if (isDeck) {
+            updateScale();
+            showSlide(idx);
+          }
+        }
+
+        btnGrid.addEventListener("click", () => setMode("grid"));
+        btnDeck.addEventListener("click", () => setMode("deck"));
+        btnPrev.addEventListener("click", () => showSlide(idx - 1));
+        btnNext.addEventListener("click", () => showSlide(idx + 1));
+
+        window.addEventListener("resize", updateScale);
+        window.addEventListener("keydown", (e) => {
+          if (!body.classList.contains("mode-deck")) return;
+          if (e.key === "ArrowRight" || e.key === "PageDown" || e.key === " ") {
+            e.preventDefault();
+            showSlide(idx + 1);
+          } else if (e.key === "ArrowLeft" || e.key === "PageUp") {
+            e.preventDefault();
+            showSlide(idx - 1);
+          } else if (e.key === "Escape") {
+            setMode("grid");
+          }
+        });
+
+        updateScale();
+      })();
+    </script>
+  </body>
+</html>

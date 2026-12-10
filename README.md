@@ -96,22 +96,22 @@ streamlit-chatbot/
 
 1. [GitHub 저장소](https://github.com/safecorners/streamlit-chatbot)에서 초록색 **Code** 버튼을 누르고 **Download ZIP**을 누릅니다.
 2. 받은 `streamlit-chatbot-main.zip`을 마우스 오른쪽 버튼으로 누르고 **모두 압축 풀기**를 고릅니다.
-3. 압축 풀기 창에서 대상 폴더를 `C:\Users\내이름`으로 바꾸고 **압축 풀기**를 누릅니다. `C:\Users\내이름\streamlit-chatbot-main` 폴더가 생깁니다.
+3. 압축 풀기 창에서 대상 폴더를 `C:\projects`로 바꾸고 **압축 풀기**를 누릅니다. `C:\projects\streamlit-chatbot-main` 폴더가 생깁니다.
 
 - 대상 폴더를 바꾸지 않고 풀면 `streamlit-chatbot-main` 폴더 안에 같은 이름의 폴더가 하나 더 생깁니다. 이때는 `README.md`와 `pyproject.toml`이 보이는 안쪽 폴더를 엽니다.
+- 사용자 폴더(`C:\Users\내이름`) 대신 `C:\projects`에 둡니다. 사용자 이름이 한글이거나 공백이 들어 있으면 경로를 제대로 읽지 못하는 도구가 있습니다.
 - 바탕화면이나 문서 폴더에는 두지 않습니다. 이 폴더들은 OneDrive와 동기화되는 경우가 많은데, 가상환경(`.venv`)의 파일 수천 개를 동기화하느라 느려지거나 파일이 잠겨 설치가 실패할 수 있습니다.
 
 <details>
 <summary>Git이 설치되어 있다면: git clone으로 받기</summary>
 
-VS Code를 열고 상단 메뉴에서 [터미널(Terminal)] → [새 터미널(New Terminal)]을 눌러 입력합니다. 아직 폴더를 열지 않았으니 `cd ~`로 내 사용자 폴더로 먼저 이동합니다.
+VS Code를 열고 상단 메뉴에서 [터미널(Terminal)] → [새 터미널(New Terminal)]을 눌러 입력합니다. 받을 폴더를 끝에 적으면 `C:\projects` 폴더가 없어도 함께 만들어집니다.
 
 ```powershell
-cd ~
-git clone https://github.com/safecorners/streamlit-chatbot.git
+git clone https://github.com/safecorners/streamlit-chatbot.git C:\projects\streamlit-chatbot
 ```
 
-`C:\Users\내이름\streamlit-chatbot` 폴더가 생깁니다. 저장소 내용이 바뀌면 이 폴더에서 `git pull`로 새 내용을 받을 수 있습니다.
+`C:\projects\streamlit-chatbot` 폴더가 생깁니다. 저장소 내용이 바뀌면 이 폴더에서 `git pull`로 새 내용을 받을 수 있습니다.
 
 </details>
 
