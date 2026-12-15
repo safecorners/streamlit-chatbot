@@ -3,10 +3,7 @@
   "private": true,
   "description": "강의 슬라이드(pptx) 생성 스크립트",
   "scripts": {
-    "lesson1": "node build_lesson1.js",
-    "lesson2": "node build_lesson2.js",
-    "lesson3": "node build_lesson3.js",
-    "all": "node build_lesson1.js && node build_lesson2.js && node build_lesson3.js"
+    "build": "node build.js"
   },
   "dependencies": {
     "pptxgenjs": "^3.12.0"

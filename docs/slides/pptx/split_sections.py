@@ -1,9 +1,9 @@
-"""차시 pptx를 구간(섹션)별 pptx로 나눈다. 검증을 구간 단위로 하려고 쓴다.
+"""덱 pptx를 구간(섹션)별 pptx로 나눈다. 검증을 구간 단위로 하려고 쓴다.
 
-    python3 split_sections.py ../deck/lesson2.pptx [출력 폴더]
+    python3 split_sections.py ../deck/streamlit-chatbot.pptx [출력 폴더]
 
-출력 기본값은 ../deck/sections/<차시 파일 이름>/ 이고, 파일 이름은
-"2-1 메시지 컨테이너와 에코봇 구현.pptx"처럼 구간 이름이다(배정 시간은 뺌).
+출력 기본값은 ../deck/sections/<덱 파일 이름>/ 이고, 파일 이름은
+"4 에코봇.pptx"처럼 구간 이름이다(배정 시간은 뺌).
 전체 덱과 페이지 번호가 같도록 각 파일의 첫 슬라이드 번호(firstSlideNum)를 맞춘다.
 원본 덱은 건드리지 않는다. 빌드 스크립트(lib.js save)가 저장 뒤에 이 스크립트를 부른다.
 """
