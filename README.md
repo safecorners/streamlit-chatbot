@@ -90,72 +90,43 @@ streamlit-chatbot/
 
 아래 설명의 메뉴 이름은 한글(영어)로 함께 적었습니다. 영어 화면 그대로 따라가도 됩니다.
 
-### 2. 프로젝트 내려받기
+### 2. Git 설치
 
-아래 세 방법 중 하나로 받습니다. 잘 모르겠으면 **방법 1**을 씁니다.
+Git은 코드가 바뀐 내용을 기록하는 프로그램입니다. 여기서는 GitHub에 있는 프로젝트를 내 컴퓨터로 받아 올 때 씁니다.
 
-| 방법 | 필요한 것 | 이럴 때 고릅니다 |
-|---|---|---|
-| 1. 원본 저장소 복제 | Git | 기본 방법 |
-| 2. 포크 후 복제 | Git, GitHub 계정 | 내가 고친 코드를 내 GitHub에 올리고 싶을 때 |
-| 3. ZIP으로 받기 | 없음 | Git을 설치할 수 없을 때 |
+1. [Git 내려받기](https://git-scm.com/install/windows)에서 **Git for Windows/x64 Setup**을 눌러 설치 파일을 받습니다.
+2. 받은 파일을 실행하고, 선택 사항은 그대로 둔 채 끝까지 진행합니다.
+3. 설치가 끝나면 **VS Code를 완전히 껐다 다시 켭니다.** 다시 켜지 않으면 VS Code가 Git을 찾지 못합니다.
 
-어느 방법이든 `C:\projects` 아래에 둡니다.
+확인: VS Code 왼쪽 [소스 제어(Source Control)]를 눌렀을 때 [리포지토리 복제(Clone Repository)] 단추가 보이면 됩니다.
 
-- 사용자 폴더(`C:\Users\내이름`) 대신 `C:\projects`에 둡니다. 사용자 이름이 한글이거나 공백이 들어 있으면 경로를 제대로 읽지 못하는 도구가 있습니다.
-- 바탕화면이나 문서 폴더에는 두지 않습니다. 이 폴더들은 OneDrive와 동기화되는 경우가 많은데, 가상환경(`.venv`)의 파일 수천 개를 동기화하느라 느려지거나 파일이 잠겨 설치가 실패할 수 있습니다.
+### 3. 프로젝트 복제
 
-**방법 1. 원본 저장소 복제**
+원본 저장소를 VS Code에서 그대로 복제합니다. GitHub 계정은 필요 없습니다.
 
-1. VS Code에서 Ctrl + Shift + P를 누르고 `Git: Clone`을 입력해 고릅니다. 한국어 화면이면 "Git: 복제"로 나옵니다.
-2. Git이 설치되어 있지 않으면 Git을 설치하라는 안내가 나옵니다. 안내를 따라 Git을 내려받아 설치하고, 선택 사항은 그대로 둔 채 끝까지 진행합니다. 설치가 끝나면 **VS Code를 완전히 껐다 다시 켜고** 1부터 다시 합니다.
-3. 저장소 주소 `https://github.com/safecorners/streamlit-chatbot.git`을 붙여 넣고 Enter를 누릅니다.
-4. 저장할 위치를 고르는 창이 열리면 `C:\`로 가서 `projects` 폴더를 만들거나 고르고, [리포지토리 대상으로 선택(Select as Repository Destination)]을 누릅니다. `C:\projects\streamlit-chatbot` 폴더가 생깁니다.
-5. 복제가 끝나고 열겠느냐고 물으면 [열기(Open)]를 누릅니다.
+1. VS Code 왼쪽 [소스 제어(Source Control)]에서 [리포지토리 복제(Clone Repository)]를 누릅니다.
+2. 위쪽 입력창에 아래 저장소 주소를 붙여 넣고 Enter를 누릅니다.
 
-저장소 내용이 바뀌면 VS Code 왼쪽 [소스 제어(Source Control)]에서 끌어오기(Pull)를 하면 새 내용을 받습니다.
+   ```
+   https://github.com/safecorners/streamlit-chatbot.git
+   ```
 
-<details>
-<summary>터미널로 받기</summary>
-
-Git이 설치되어 있다면 VS Code 상단 메뉴에서 [터미널(Terminal)] → [새 터미널(New Terminal)]을 눌러 입력해도 됩니다. 받을 폴더를 끝에 적으면 `C:\projects` 폴더가 없어도 함께 만들어집니다.
-
-```powershell
-git clone https://github.com/safecorners/streamlit-chatbot.git C:\projects\streamlit-chatbot
-```
-
-</details>
-
-**방법 2. 포크 후 복제**
-
-1. GitHub에 로그인하고 [GitHub 저장소](https://github.com/safecorners/streamlit-chatbot) 오른쪽 위의 **Fork**를 누른 뒤 **Create fork**를 누릅니다. 내 계정에 `streamlit-chatbot` 저장소가 생깁니다.
-2. 내 저장소 페이지에서 초록색 **Code** 버튼을 누르고 주소를 복사합니다.
-3. 방법 1을 그대로 따라 하되, 3에서 원본 주소 대신 복사한 내 저장소 주소를 붙여 넣습니다.
-
-- 원본 저장소 내용이 바뀌면 내 저장소 페이지에서 **Sync fork** → **Update branch**를 누른 뒤, VS Code에서 끌어오기(Pull)를 합니다.
-- 고친 코드를 처음 커밋할 때는 이름과 이메일을 한 번 정해야 합니다. 터미널에 `git config --global user.name "내 이름"`과 `git config --global user.email "내 이메일"`을 입력합니다.
-- API 키를 넣는 `.env` 파일은 `.gitignore`에 들어 있어서 커밋해도 GitHub에 올라가지 않습니다.
-
-**방법 3. ZIP으로 받기**
-
-1. [GitHub 저장소](https://github.com/safecorners/streamlit-chatbot)에서 초록색 **Code** 버튼을 누르고 **Download ZIP**을 누릅니다.
-2. 받은 `streamlit-chatbot-main.zip`을 마우스 오른쪽 버튼으로 누르고 **모두 압축 풀기**를 고릅니다.
-3. 압축 풀기 창에서 대상 폴더를 `C:\projects`로 바꾸고 **압축 풀기**를 누릅니다. `C:\projects\streamlit-chatbot-main` 폴더가 생깁니다.
-
-- 대상 폴더를 바꾸지 않고 풀면 `streamlit-chatbot-main` 폴더 안에 같은 이름의 폴더가 하나 더 생깁니다. 이때는 `README.md`와 `pyproject.toml`이 보이는 안쪽 폴더를 엽니다.
-
-**VS Code로 열기**
-
-방법 1·2는 복제가 끝나면 바로 열립니다. 방법 3은 VS Code에서 [파일(File)] → [폴더 열기(Open Folder)]로 내려받은 프로젝트 폴더를 엽니다.
-
-- 폴더를 처음 열면 이 폴더의 작성자를 신뢰하는지 묻습니다. 신뢰한다(Yes, I trust the authors)를 고릅니다. 묻는 창 대신 위쪽에 제한 모드(Restricted Mode) 띠가 보이면 띠에서 폴더를 신뢰하도록 바꿉니다. 신뢰하지 않으면 터미널이 열리지 않거나 Python 확장이 꺼집니다.
-- 권장 확장을 설치하겠느냐는 알림이 나오면 설치합니다. Python 확장이 설치됩니다.
-
-단축키 Ctrl + `를 누르거나 상단 메뉴에서 [터미널(Terminal)] → [새 터미널(New Terminal)]을 눌러 터미널을 엽니다. 아래 명령은 모두 이 터미널에 입력합니다.
+3. 저장할 위치를 고르는 창이 열리면 `C:\`로 가서 `projects` 폴더를 만들거나 고르고, [리포지토리 대상으로 선택(Select as Repository Destination)]을 누릅니다. `C:\projects\streamlit-chatbot` 폴더가 생깁니다.
+4. 복제가 끝나고 열겠느냐고 물으면 [열기(Open)]를 누릅니다. 알림을 놓쳤으면 [파일(File)] → [폴더 열기(Open Folder)]로 `C:\projects\streamlit-chatbot` 폴더를 엽니다.
+5. 이 폴더의 작성자를 신뢰하는지 물으면 신뢰한다(Yes, I trust the authors)를 고릅니다. 묻는 창 대신 위쪽에 제한 모드(Restricted Mode) 띠가 보이면 띠에서 폴더를 신뢰하도록 바꿉니다. 신뢰하지 않으면 터미널이 열리지 않거나 Python 확장이 꺼집니다.
+6. 권장 확장을 설치하겠느냐는 알림이 나오면 설치합니다. Python 확장이 설치됩니다.
+7. 단축키 Ctrl + `를 누르거나 상단 메뉴에서 [터미널(Terminal)] → [새 터미널(New Terminal)]을 눌러 터미널을 엽니다. 아래 명령은 모두 이 터미널에 입력합니다.
 
 확인: VS Code 왼쪽 탐색기(Explorer)에 `README.md`와 `pyproject.toml`이 바로 보이면 됩니다.
 
-### 3. 파이썬과 uv 설치
+`C:\projects`에 두는 까닭은 다음과 같습니다.
+
+- 사용자 폴더(`C:\Users\내이름`)에 두면, 사용자 이름이 한글이거나 공백이 들어 있을 때 경로를 제대로 읽지 못하는 도구가 있습니다.
+- 바탕화면이나 문서 폴더는 OneDrive와 동기화되는 경우가 많습니다. 가상환경(`.venv`)의 파일 수천 개를 동기화하느라 느려지거나 파일이 잠겨 설치가 실패할 수 있습니다.
+
+저장소 내용이 바뀌면 VS Code 왼쪽 [소스 제어(Source Control)]에서 끌어오기(Pull)를 하면 새 내용을 받습니다.
+
+### 4. 파이썬과 uv 설치
 
 **uv란?**
 
@@ -189,7 +160,7 @@ uv python install
 
 확인: `Installed Python 3.12.x`가 나오면 됩니다.
 
-### 4. 의존성 설치
+### 5. 의존성 설치
 
 ```powershell
 uv sync
@@ -224,7 +195,7 @@ VS Code가 `.venv`의 파이썬을 자동으로 고릅니다. `app.py`를 열고
 | 터미널이 열리지 않거나 창 위쪽에 제한 모드(Restricted Mode) 띠가 보임 | 폴더를 신뢰하지 않음 | 위쪽 띠에서 폴더를 신뢰하도록 바꾸기 |
 | `uv`를 찾을 수 없다고 나옴 | VS Code가 uv 설치 전의 설정을 그대로 씀 | VS Code를 완전히 껐다 다시 켜기 |
 | uv 설치 명령이 막히거나 다운로드 오류가 남 | 보안 프로그램, 망 차단 | [윈도우 uv 설치 안내](https://pydevtools.com/handbook/how-to/how-to-install-uv-on-windows/)의 "Fix a failed install" 보기 |
-| `No pyproject.toml found`가 나옴 | 프로젝트 폴더가 아닌 곳에서 실행함 (압축을 푼 바깥 폴더를 연 경우가 많음) | VS Code에서 [파일(File)] → [폴더 열기(Open Folder)]로 `README.md`와 `pyproject.toml`이 보이는 폴더를 열고 그 터미널에서 실행 |
+| `No pyproject.toml found`가 나옴 | 프로젝트 폴더가 아닌 곳에서 실행함 | VS Code에서 [파일(File)] → [폴더 열기(Open Folder)]로 `README.md`와 `pyproject.toml`이 보이는 폴더를 열고 그 터미널에서 실행 |
 | `uv sync` 중 인증서(certificate) 오류 | 학교·회사 망의 보안 장비 | `uv sync --system-certs` |
 | `streamlit`을 찾을 수 없다고 나옴 | 앞에 `uv run`을 빠뜨림 | `uv run streamlit run app.py`처럼 앞에 `uv run`을 붙여 실행 |
 | 첫 실행 때 터미널이 이메일을 물어봄 | Streamlit 첫 실행 안내 | 빈칸 그대로 Enter |
