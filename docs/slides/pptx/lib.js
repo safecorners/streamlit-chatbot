@@ -2,7 +2,7 @@
 /**
  * 강의 슬라이드(pptx) 공통 도구.
  * 색·글자 크기·좌표는 docs/slides/DESIGN.md 를 따른다 (기준 1280×720px → 13.333×7.5in, px÷96=in, px×0.75=pt).
- * build_lesson1.js · build_lesson2.js · build_lesson3.js 가 같이 쓴다.
+ * build.js 와 sections/*.js 가 같이 쓴다.
  */
 const path = require("path");
 const fs = require("fs");
@@ -495,11 +495,11 @@ function createDeck({ title, subject }) {
   }
 
   /**
-   * 구간 오프너. section 은 "2-1 구간 이름 (10분)" 꼴의 구간 제목 그대로 준다.
-   * 슬라이드 번호(S2-xx)는 붙이지 않는다. 색은 구간 번호(n)로 6색을 돈다.
+   * 구간 오프너. section 은 "4 에코봇 (10분)"이나 "부록 A 이름 (…)" 꼴의 구간 제목 그대로 준다.
+   * 슬라이드 번호(4-01)는 붙이지 않는다. 색은 구간 번호(n)로 6색을 돈다.
    */
   function opener(section, n, o = {}) {
-    const m = section.match(/^(\d-\d)\s+(.*?)\s*\(([^()]+)\)\s*$/);
+    const m = section.match(/^(\d|부록 [A-Z])\s+(.*?)\s*\(([^()]+)\)\s*$/);
     const num = m ? m[1] : String(n);
     const title = o.title || (m ? m[2] : section);
     // 2026-12-10 사용자 요청: 오프너 화면에는 구간 시간(예: 20분)을 쓰지 않는다. 시간은 노트에만 남긴다.
@@ -562,7 +562,7 @@ function createDeck({ title, subject }) {
       if (!entry.dir) out.file(name, await entry.async("nodebuffer"), { createFolders: false });
     }
     fs.writeFileSync(outPath, await out.generateAsync({ type: "nodebuffer", compression: "DEFLATE" }));
-    // 검증용으로 구간(섹션)별 파일도 만든다: ../deck/sections/<차시>/ (split_sections.py, python-pptx 필요).
+    // 검증용으로 구간(섹션)별 파일도 만든다: ../deck/sections/<덱 이름>/ (split_sections.py, python-pptx 필요).
     try {
       const log = execFileSync("python3", [path.join(__dirname, "split_sections.py"), outPath], { encoding: "utf8" });
       process.stdout.write(log);
