@@ -92,35 +92,64 @@ streamlit-chatbot/
 
 ### 2. 프로젝트 내려받기
 
-**ZIP으로 받기**
+아래 세 방법 중 하나로 받습니다. 잘 모르겠으면 **방법 1**을 씁니다.
+
+| 방법 | 필요한 것 | 이럴 때 고릅니다 |
+|---|---|---|
+| 1. 원본 저장소 복제 | Git | 기본 방법 |
+| 2. 포크 후 복제 | Git, GitHub 계정 | 내가 고친 코드를 내 GitHub에 올리고 싶을 때 |
+| 3. ZIP으로 받기 | 없음 | Git을 설치할 수 없을 때 |
+
+어느 방법이든 `C:\projects` 아래에 둡니다.
+
+- 사용자 폴더(`C:\Users\내이름`) 대신 `C:\projects`에 둡니다. 사용자 이름이 한글이거나 공백이 들어 있으면 경로를 제대로 읽지 못하는 도구가 있습니다.
+- 바탕화면이나 문서 폴더에는 두지 않습니다. 이 폴더들은 OneDrive와 동기화되는 경우가 많은데, 가상환경(`.venv`)의 파일 수천 개를 동기화하느라 느려지거나 파일이 잠겨 설치가 실패할 수 있습니다.
+
+**방법 1. 원본 저장소 복제**
+
+1. VS Code에서 Ctrl + Shift + P를 누르고 `Git: Clone`을 입력해 고릅니다. 한국어 화면이면 "Git: 복제"로 나옵니다.
+2. Git이 설치되어 있지 않으면 Git을 설치하라는 안내가 나옵니다. 안내를 따라 Git을 내려받아 설치하고, 선택 사항은 그대로 둔 채 끝까지 진행합니다. 설치가 끝나면 **VS Code를 완전히 껐다 다시 켜고** 1부터 다시 합니다.
+3. 저장소 주소 `https://github.com/safecorners/streamlit-chatbot.git`을 붙여 넣고 Enter를 누릅니다.
+4. 저장할 위치를 고르는 창이 열리면 `C:\`로 가서 `projects` 폴더를 만들거나 고르고, [리포지토리 대상으로 선택(Select as Repository Destination)]을 누릅니다. `C:\projects\streamlit-chatbot` 폴더가 생깁니다.
+5. 복제가 끝나고 열겠느냐고 물으면 [열기(Open)]를 누릅니다.
+
+저장소 내용이 바뀌면 VS Code 왼쪽 [소스 제어(Source Control)]에서 끌어오기(Pull)를 하면 새 내용을 받습니다.
+
+<details>
+<summary>터미널로 받기</summary>
+
+Git이 설치되어 있다면 VS Code 상단 메뉴에서 [터미널(Terminal)] → [새 터미널(New Terminal)]을 눌러 입력해도 됩니다. 받을 폴더를 끝에 적으면 `C:\projects` 폴더가 없어도 함께 만들어집니다.
+
+```powershell
+git clone https://github.com/safecorners/streamlit-chatbot.git C:\projects\streamlit-chatbot
+```
+
+</details>
+
+**방법 2. 포크 후 복제**
+
+1. GitHub에 로그인하고 [GitHub 저장소](https://github.com/safecorners/streamlit-chatbot) 오른쪽 위의 **Fork**를 누른 뒤 **Create fork**를 누릅니다. 내 계정에 `streamlit-chatbot` 저장소가 생깁니다.
+2. 내 저장소 페이지에서 초록색 **Code** 버튼을 누르고 주소를 복사합니다.
+3. 방법 1을 그대로 따라 하되, 3에서 원본 주소 대신 복사한 내 저장소 주소를 붙여 넣습니다.
+
+- 원본 저장소 내용이 바뀌면 내 저장소 페이지에서 **Sync fork** → **Update branch**를 누른 뒤, VS Code에서 끌어오기(Pull)를 합니다.
+- 고친 코드를 처음 커밋할 때는 이름과 이메일을 한 번 정해야 합니다. 터미널에 `git config --global user.name "내 이름"`과 `git config --global user.email "내 이메일"`을 입력합니다.
+- API 키를 넣는 `.env` 파일은 `.gitignore`에 들어 있어서 커밋해도 GitHub에 올라가지 않습니다.
+
+**방법 3. ZIP으로 받기**
 
 1. [GitHub 저장소](https://github.com/safecorners/streamlit-chatbot)에서 초록색 **Code** 버튼을 누르고 **Download ZIP**을 누릅니다.
 2. 받은 `streamlit-chatbot-main.zip`을 마우스 오른쪽 버튼으로 누르고 **모두 압축 풀기**를 고릅니다.
 3. 압축 풀기 창에서 대상 폴더를 `C:\projects`로 바꾸고 **압축 풀기**를 누릅니다. `C:\projects\streamlit-chatbot-main` 폴더가 생깁니다.
 
 - 대상 폴더를 바꾸지 않고 풀면 `streamlit-chatbot-main` 폴더 안에 같은 이름의 폴더가 하나 더 생깁니다. 이때는 `README.md`와 `pyproject.toml`이 보이는 안쪽 폴더를 엽니다.
-- 사용자 폴더(`C:\Users\내이름`) 대신 `C:\projects`에 둡니다. 사용자 이름이 한글이거나 공백이 들어 있으면 경로를 제대로 읽지 못하는 도구가 있습니다.
-- 바탕화면이나 문서 폴더에는 두지 않습니다. 이 폴더들은 OneDrive와 동기화되는 경우가 많은데, 가상환경(`.venv`)의 파일 수천 개를 동기화하느라 느려지거나 파일이 잠겨 설치가 실패할 수 있습니다.
-
-<details>
-<summary>Git이 설치되어 있다면: git clone으로 받기</summary>
-
-VS Code를 열고 상단 메뉴에서 [터미널(Terminal)] → [새 터미널(New Terminal)]을 눌러 입력합니다. 받을 폴더를 끝에 적으면 `C:\projects` 폴더가 없어도 함께 만들어집니다.
-
-```powershell
-git clone https://github.com/safecorners/streamlit-chatbot.git C:\projects\streamlit-chatbot
-```
-
-`C:\projects\streamlit-chatbot` 폴더가 생깁니다. 저장소 내용이 바뀌면 이 폴더에서 `git pull`로 새 내용을 받을 수 있습니다.
-
-</details>
 
 **VS Code로 열기**
 
-VS Code에서 [파일(File)] → [폴더 열기(Open Folder)]로 내려받은 프로젝트 폴더를 엽니다.
+방법 1·2는 복제가 끝나면 바로 열립니다. 방법 3은 VS Code에서 [파일(File)] → [폴더 열기(Open Folder)]로 내려받은 프로젝트 폴더를 엽니다.
 
 - 폴더를 처음 열면 이 폴더의 작성자를 신뢰하는지 묻습니다. 신뢰한다(Yes, I trust the authors)를 고릅니다. 묻는 창 대신 위쪽에 제한 모드(Restricted Mode) 띠가 보이면 띠에서 폴더를 신뢰하도록 바꿉니다. 신뢰하지 않으면 터미널이 열리지 않거나 Python 확장이 꺼집니다.
-- 권장 확장을 설치하겠느냐는 알림이 나오면 설치합니다. Python 확장 등이 설치됩니다.
+- 권장 확장을 설치하겠느냐는 알림이 나오면 설치합니다. Python 확장이 설치됩니다.
 
 단축키 Ctrl + `를 누르거나 상단 메뉴에서 [터미널(Terminal)] → [새 터미널(New Terminal)]을 눌러 터미널을 엽니다. 아래 명령은 모두 이 터미널에 입력합니다.
 
