@@ -153,17 +153,6 @@ function createDeck({ title, subject }) {
   // ── 레이아웃 3종: 표지 · 본문 · 다크 패널 ──
   const crownW = (h) => (h * 301) / 165;
   pres.defineSlideMaster({
-    title: "COVER",
-    background: { path: path.join(ASSETS, "cover-wash.png") },
-    objects: [
-      { image: { ...asset("crown-color.png"), x: M.L, y: 0.72, w: crownW(0.32), h: 0.32 } },
-      { text: { text: "Streamlit", options: { x: M.L + crownW(0.32) + px(11), y: 0.68, w: 2.4, h: 0.4, fontSize: 21, bold: true, color: K.ink, charSpacing: -0.6, margin: 0, valign: "middle", isTextBox: true } } },
-      { placeholder: { options: { name: "title", type: "title", x: M.L, y: 2.22, w: 6.45, h: 1.55, fontSize: 45, bold: true, color: K.ink, margin: 0, align: "left", valign: "top" }, text: "표지 제목" } },
-      { placeholder: { options: { name: "lesson", type: "body", x: M.L, y: 3.98, w: 6.45, h: 0.4, fontSize: 18, bold: true, color: HEX.headingInk, margin: 0, valign: "middle" }, text: "차시 이름" } },
-      { placeholder: { options: { name: "subtitle", type: "body", x: M.L, y: 4.46, w: 6.45, h: 0.4, fontSize: 16.5, color: K.slate, margin: 0, valign: "middle" }, text: "부제" } },
-    ],
-  });
-  pres.defineSlideMaster({
     title: "CONTENT",
     background: { color: K.canvas },
     objects: [
@@ -176,6 +165,19 @@ function createDeck({ title, subject }) {
     slideNumber: { x: M.R - 1.0, y: px(676), w: 1.0, h: px(24), fontSize: 10.5, color: HEX.stone, align: "right", margin: 0 },
   });
   const PANEL = { x: px(32), y: px(32), w: SW - px(64), h: SH - px(64), padX: px(56), padY: px(52) };
+  // 표지 (2026-12-17 다시 디자인): 오프너와 같은 색 면 패널. 색은 표지 화면 속 챗봇이 고른 팔레트 색과 같다.
+  const COVER = { color: "FF7F50", appX: 6.78, appW: 5.7, appRatio: 780 / 800 };
+  COVER.appH = COVER.appW * COVER.appRatio;
+  pres.defineSlideMaster({
+    title: "COVER",
+    background: { color: K.canvas },
+    objects: [
+      { text: { text: "", options: { shape: SH_ROUND, rectRadius: R.xxl, x: PANEL.x, y: PANEL.y, w: PANEL.w, h: PANEL.h, fill: { color: COVER.color }, line: { type: "none" } } } },
+      { image: { ...asset("crown-mono.png"), x: PANEL.x + PANEL.padX, y: PANEL.y + PANEL.padY, w: crownW(0.42), h: 0.42 } },
+      { placeholder: { options: { name: "title", type: "title", x: PANEL.x + PANEL.padX, y: 2.1, w: 5.6, h: 3.8, fontSize: 76, bold: true, color: HEX.ink, charSpacing: -2.4, margin: 0, align: "left", valign: "top" }, text: "표지 제목" } },
+      { placeholder: { options: { name: "subtitle", type: "body", x: PANEL.x + PANEL.padX, y: PANEL.y + PANEL.h - PANEL.padY - 0.42, w: 5.6, h: 0.42, fontSize: 16.5, color: HEX.ink, margin: 0, valign: "bottom" }, text: "부제" } },
+    ],
+  });
   pres.defineSlideMaster({
     title: "DARK",
     background: { color: K.canvas },
@@ -572,7 +574,7 @@ function createDeck({ title, subject }) {
     return warnings;
   }
 
-  return { pres, K, HEX, TINT, M, R, px, SW, SH, PANEL, MONO, inline, txt, box, badge, card, header, callout, keyStrip, step, code, terminal, placeholder, slide, opener, save, warn, estWidth, estLines, inset, shapes: { round: SH_ROUND, rect: SH_RECT, oval: SH_OVAL } };
+  return { pres, K, HEX, TINT, M, R, px, SW, SH, PANEL, COVER, asset, MONO, inline, txt, box, badge, card, header, callout, keyStrip, step, code, terminal, placeholder, slide, opener, save, warn, estWidth, estLines, inset, shapes: { round: SH_ROUND, rect: SH_RECT, oval: SH_OVAL } };
 }
 
 module.exports = { createDeck, relAlt, HEX, TINT, THEME, M, R, px, SW, SH, MONO, SANS };

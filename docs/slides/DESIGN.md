@@ -190,7 +190,7 @@ Streamlit 브랜드 마크는 세 개의 입체 면(좌측 전면 윙 `#FF4B4B`,
 
 ### Decorative Depth
 - `section-panel-accent`(6색 솔리드 오프너 패널)와 `{colors.dark-canvas}`(`#0E1117`) 패널은 면 자체의 색상·명도 대비로 충분한 존재감을 가지므로 별도 외부 그림자를 넣지 않습니다.
-- 표지(`cover-slide`) 배경에 한해 `linear-gradient(180deg, #F8F8F7 0%, #FFFFFF 62%)` 수직 워시를 허용합니다.
+- 표지(`cover-slide`)는 섹션 오프너와 같은 솔리드 패널을 쓰되, 색은 표지에 실린 챗봇 화면의 팔레트 색(코랄 `#FF7F50`)으로 맞춥니다(2026-12-17). 본문 슬라이드에는 이 색을 쓰지 않습니다.
 
 ---
 
