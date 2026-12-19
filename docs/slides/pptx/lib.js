@@ -112,7 +112,10 @@ function estLines(runs, boxW) {
 
 // ── 파이썬 코드 색 ───────────────────────────────────────────
 const PY_KW = new Set(["import", "as", "if", "not", "in", "for", "with", "def", "return", "else", "elif", "from", "while", "and", "or", "True", "False", "None", "try", "except", "pass", "is", "lambda", "class", "break", "continue", "raise"]);
-function pyTokens(line) {
+// 밝은 코드 창 색(2026-12-20 사용자 요청: 2-05 코드 창에 밝은 터미널 모양 적용). 흰 바탕에서 읽히는 색으로 바꾼다.
+const LIGHT_SYN = { text: "171614", comment: "808495", str: "1C83E1", lit: "079464", kw: "8250DF" };
+function pyTokens(line, light) {
+  const C = light ? LIGHT_SYN : { text: HEX.onDark, comment: HEX.onDarkMuted, str: HEX.synStr, lit: HEX.synLit, kw: HEX.synKw };
   const out = [];
   const push = (text, color) => {
     const last = out[out.length - 1];
@@ -121,13 +124,13 @@ function pyTokens(line) {
   const re = /(#.*$)|("(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*')|(\b\d+(?:\.\d+)?\b)|([A-Za-z_][A-Za-z_0-9]*)|(\s+)|([\s\S])/g;
   let m;
   while ((m = re.exec(line)) !== null) {
-    if (m[1]) push(m[1], HEX.onDarkMuted);
-    else if (m[2]) push(m[2], HEX.synStr);
-    else if (m[3]) push(m[3], HEX.synLit);
-    else if (m[4]) push(m[4], PY_KW.has(m[4]) ? HEX.synKw : HEX.onDark);
-    else push(m[0], HEX.onDark);
+    if (m[1]) push(m[1], C.comment);
+    else if (m[2]) push(m[2], C.str);
+    else if (m[3]) push(m[3], C.lit);
+    else if (m[4]) push(m[4], PY_KW.has(m[4]) ? C.kw : C.text);
+    else push(m[0], C.text);
   }
-  return out.length ? out : [{ text: " ", color: HEX.onDark }];
+  return out.length ? out : [{ text: " ", color: C.text }];
 }
 
 // ── 도구 묶음 ────────────────────────────────────────────────
@@ -379,6 +382,7 @@ function createDeck({ title, subject }) {
 
   // ── 코드 카드 (DESIGN.md code-editor-card) ──
   function code(slide, o) {
+    if (o.light) return lightCode(slide, o);
     const size = o.size || 13.5;
     const lh = o.lh || 1.5; // 줄 간격 배수. 긴 전체 코드를 한 장에 넣을 때만 줄인다.
     const lhPt = size * lh;
@@ -435,6 +439,7 @@ function createDeck({ title, subject }) {
 
   // ── 터미널 카드 (DESIGN.md terminal-card) ──
   function terminal(slide, o) {
+    if (o.light) return lightTerminal(slide, o);
     const size = o.size || 15;
     box(slide, { x: o.x, y: o.y, w: o.w, h: o.h, fill: HEX.darkCanvas, line: HEX.darkRing, radius: R.xl });
     const padX = px(22);
@@ -446,8 +451,74 @@ function createDeck({ title, subject }) {
     }
     const cy = o.label || o.makes ? top + labelH : o.y;
     const ch = o.y + o.h - cy - (o.label || o.makes ? px(10) : 0);
-    const paras = o.cmds.map((c) => ({ t: [{ text: c, options: { fontSize: size, fontFace: MONO, color: HEX.synCli } }] }));
+    // prompt: 명령 앞에 회색으로 붙는 프롬프트(예: "> "). out: 명령 아래 회색 출력 줄(2026-12-19, 2-03·2-04에서 실제 터미널처럼 보이게).
+    const pre = o.prompt ? [{ text: o.prompt, options: { fontSize: size, fontFace: MONO, color: HEX.onDarkMuted } }] : [];
+    const paras = o.cmds.map((c) => ({ t: [...pre, { text: c, options: { fontSize: size, fontFace: MONO, color: HEX.synCli } }] }));
+    (o.out || []).forEach((line, i) => paras.push({ t: [{ text: line, options: { fontSize: o.outSize || size * 0.8, fontFace: MONO, color: HEX.onDarkMuted } }], gap: i === 0 ? 4 : 0 }));
     txt(slide, paras, { x: o.x + padX, y: cy, w: o.w - padX * 2, h: ch, valign: "middle", lh: 1.5, wrap: false, name: o.name });
+  }
+  /**
+   * 밝은 터미널(2026-12-19 사용자 결정, 시안 E): 덱 바탕과 같은 흰 창 + 옅은 머리 띠(색 점 세 개와 창 이름, 기본 '터미널'. 2026-12-19 사용자 요청으로 PowerShell로 특정하지 않음).
+   * 프롬프트는 옅은 회색, 명령은 잉크색(#171614) 굵게, 출력은 회색. (2026-12-19 사용자 결정: 빨강은 터미널에서 오류로 읽혀 잉크색으로. 시안 12가지 중 2번) label·makes는 쓰지 않는다.
+   */
+  /** 밝은 창 틀: 흰 창 + 옅은 머리 띠(색 점 세 개와 창 이름). 밝은 터미널과 밝은 코드 창이 같이 쓴다. */
+  function lightChrome(slide, o, title) {
+    const barH = px(40);
+    const padX = px(22);
+    const inb = 0.012;
+    box(slide, { x: o.x, y: o.y, w: o.w, h: o.h, fill: HEX.canvas, line: HEX.borderStrong, radius: R.xl });
+    box(slide, { x: o.x + inb, y: o.y + inb, w: o.w - inb * 2, h: barH + R.xl - inb, fill: HEX.appChrome, line: null, radius: R.xl - inb });
+    box(slide, { x: o.x + inb, y: o.y + barH, w: o.w - inb * 2, h: R.xl + 0.02, fill: HEX.canvas, line: null, radius: 0 });
+    ["FF5F57", "FEBC2E", "28C840"].forEach((c, i) => {
+      slide.addShape(SH_OVAL, { x: o.x + padX + i * px(17), y: o.y + (barH - px(10)) / 2, w: px(10), h: px(10), fill: { color: c }, line: { type: "none" } });
+    });
+    if (o.tab) {
+      lightTab(slide, o, title, barH);
+      return { barH, padX };
+    }
+    // 창 이름: 2026-12-19 사용자 요청으로 Pretendard. 줄 간격을 1.0으로 해야 글자가 색 점과 같은 높이에 온다(1.5면 남는 행간이 글자 위에 붙어 아래로 처짐).
+    txt(slide, [{ t: [{ text: title, options: { fontSize: 11.5, fontFace: SANS, color: HEX.slate } }] }], { x: o.x + padX + px(64), y: o.y, w: o.w - padX * 2 - px(64), h: barH, valign: "middle", wrap: false, lh: 1.0 });
+    return { barH, padX };
+  }
+  /**
+   * 머리 띠 안 활성 탭(2026-12-20 사용자 결정, 2-05 탭 시안 C): 흰 탭이 본문과 이어지고, 위쪽에 색 선, 왼쪽에 아이콘.
+   * o.tab: "py"(파란 py 아이콘, 파일 이름 + ✕, o.saved === false면 ●) 또는 "term"(검은 >_ 아이콘, 창 이름 굵게).
+   */
+  function lightTab(slide, o, title, barH) {
+    const py = o.tab === "py";
+    const color = py ? "3776AB" : HEX.ink;
+    const tx = o.x + px(80), ty = o.y + px(7), th = barH - px(7);
+    const tw = py ? 2.0 : 1.6;
+    box(slide, { x: tx, y: ty, w: tw, h: th + 0.02, fill: HEX.canvas, line: null, radius: 0 });
+    slide.addShape(SH_RECT, { x: tx, y: ty, w: tw, h: px(3), fill: { color }, line: { type: "none" } });
+    const iw = py ? 0.3 : 0.34, ih = 0.24, iy = ty + (th - ih) / 2 + px(1);
+    box(slide, { x: tx + 0.14, y: iy, w: iw, h: ih, fill: color, line: null, radius: R.xs });
+    txt(slide, [{ t: [{ text: py ? "py" : ">_", options: { fontSize: 9.5, fontFace: MONO, color: HEX.canvas, bold: true } }], align: "center" }], { x: tx + 0.14, y: iy, w: iw, h: ih, valign: "middle", align: "center", wrap: false, lh: 1.0 });
+    const name = py
+      ? [{ text: title, options: { fontSize: 13, fontFace: MONO, color: HEX.ink } }, o.saved === false ? { text: "  ●", options: { fontSize: 14, color: HEX.ink, bold: true } } : { text: "  ✕", options: { fontSize: 12, fontFace: MONO, color: HEX.steel } }]
+      : [{ text: title, options: { fontSize: 13, fontFace: SANS, color: HEX.ink, bold: true } }];
+    const nx = tx + 0.14 + iw + 0.12;
+    txt(slide, [{ t: name }], { x: nx, y: ty + px(2), w: tx + tw - nx - 0.05, h: th, valign: "middle", wrap: false, lh: 1.0 });
+  }
+  /** 밝은 코드 창(2026-12-20 사용자 요청, 2-05에만 시험 적용): 밝은 터미널과 같은 틀, 코드는 위에서 한 줄쯤 띄우고 시작. 줄 번호·강조 줄은 쓰지 않는다. */
+  function lightCode(slide, o) {
+    const size = o.size || 15;
+    const { barH, padX } = lightChrome(slide, o, o.file || "app.py");
+    const lineIn = (size * 1.5) / 72;
+    const cy = o.y + barH + lineIn * 0.6;
+    const paras = o.lines.map((ln) => ({ t: pyTokens(ln, true).map((t) => ({ text: t.text, options: { fontSize: size, fontFace: MONO, color: t.color } })) }));
+    txt(slide, paras, { x: o.x + padX, y: cy, w: o.w - padX * 2, h: o.y + o.h - cy - px(10), valign: "top", lh: 1.5, wrap: false, name: o.name });
+  }
+  function lightTerminal(slide, o) {
+    const size = o.size || 15;
+    const { barH, padX } = lightChrome(slide, o, o.title || "터미널");
+    const pre = o.prompt ? [{ text: o.prompt, options: { fontSize: size, fontFace: MONO, color: HEX.stone } }] : [];
+    const paras = o.cmds.map((c) => ({ t: [...pre, { text: c, options: { fontSize: size, fontFace: MONO, bold: true, color: o.cmdColor || HEX.ink } }] }));
+    (o.out || []).forEach((line, i) => paras.push({ t: [{ text: line, options: { fontSize: o.outSize || size * 0.8, fontFace: MONO, color: HEX.slate } }], gap: i === 0 ? 4 : 0 }));
+    // fromTop: 가운데가 아니라 위에서 한 줄쯤(명령 글자 크기 기준) 띄우고 시작한다(실제 터미널처럼). 2026-12-19 사용자 요청으로 2-03·2-04에서 씀.
+    const lineIn = (size * 1.5) / 72;
+    const cy = o.y + barH + (o.fromTop ? lineIn * 0.6 : 0);
+    txt(slide, paras, { x: o.x + padX, y: cy, w: o.w - padX * 2, h: o.y + o.h - cy - px(10), valign: o.fromTop ? "top" : "middle", lh: 1.5, wrap: false, name: o.name });
   }
 
   // ── 도해 자리 표시 ──

@@ -18,6 +18,7 @@ module.exports = (d, SEC) => {
       ["첫 실행 때 터미널이 이메일을 물어봄", "빈칸 그대로 `Enter`"],
       ["방화벽 허용 창이 뜸", "허용"],
       ["브라우저가 자동으로 열리지 않음", "터미널에 나온 `http://localhost:8501`을 직접 열기"],
+      ["`import streamlit`에 노란 밑줄", "`Ctrl + Shift + P` → `Python: Select Interpreter` → `.venv`"],
     ];
     const SIZE = 13.5;
     const cell = (str, fill, extra = {}) => ({
@@ -39,6 +40,6 @@ module.exports = (d, SEC) => {
     });
     if (y + est > M.bodyB + 0.02) d.warn(`표가 본문 영역을 넘음: 끝 ${(y + est).toFixed(2)} > ${M.bodyB.toFixed(2)}in`);
     s.addTable(table, { x: M.L, y, w: M.W, colW, rowH: 0.39, border: { type: "solid", pt: 0.75, color: HEX.hairline }, objectName: "표 · 오류 빠른 해결" });
-    s.addNotes("[B-01 부록] 본편 순서에는 넣지 않는다. 1차시 설치 중 오류가 났을 때 해당 줄을 띄운다. README ‘자주 나는 오류’ 표와 같은 내용이고, ‘방화벽 허용 창’ 줄만 더했다. README 표를 고치면 여기도 같이 고친다.");
+    s.addNotes("[B-01 부록] 본편 순서에는 넣지 않는다. 1차시 설치 중 오류가 났을 때 해당 줄을 띄운다. README ‘자주 나는 오류’ 표와 같은 내용이고, ‘방화벽 허용 창’ 줄과 ‘import streamlit 노란 밑줄’ 줄(2026-12-20, 2-10 옛 1단계에서 옮김)만 더했다. README 표를 고치면 여기도 같이 고친다.");
   }
 };

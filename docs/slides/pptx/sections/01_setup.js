@@ -1,44 +1,9 @@
 "use strict";
 /** 1 개발 환경 설정 (1-01 ~ 1-07) */
-const path = require("path");
-const fs = require("fs");
-const { relAlt } = require("../lib");
-const { T, B, H } = require("./area");
+const { makeSiteShot } = require("./shot");
 
 module.exports = (d, SEC) => {
-  const { K, M, R } = d;
-  const CAPTURES = path.join(__dirname, "..", "assets", "captures");
-
-  /** PNG 머리에서 가로·세로 픽셀을 읽는다. */
-  function pngSize(f) {
-    const buf = fs.readFileSync(f);
-    return { w: buf.readUInt32BE(16), h: buf.readUInt32BE(20) };
-  }
-
-  /**
-   * 화면 캡처를 본문 가득 넣고, 아래에 회색 캡션을 단다. 1-01 ~ 1-07이 같은 짜임(2026-12-19).
-   * 그림은 비율을 지켜 상자 안에 가운데로 맞춘다. 파일이 없으면 자리 표시(desc)를 둔다.
-   */
-  function siteShot(s, file, caption, ph) {
-    const capH = 0.33;
-    const shotH = H - capH - 0.11;
-    const f = path.join(CAPTURES, file);
-    if (!fs.existsSync(f)) {
-      d.placeholder(s, { kind: "capture", x: M.L, y: T, w: M.W, h: shotH, title: `윈도우 화면 캡처: ${file}`, desc: ph, note: "윈도우 리허설 때 찍어 assets/captures/에 넣고 다시 빌드" });
-    } else {
-      const pad = 0.04;
-      const bw = M.W - pad * 2;
-      const bh = shotH - pad * 2;
-      const { w: iw, h: ih } = pngSize(f);
-      const k = Math.min(bw / iw, bh / ih);
-      const w = iw * k;
-      const h = ih * k;
-      const x = M.L + (M.W - w) / 2;
-      d.box(s, { x: x - pad, y: T, w: w + pad * 2, h: h + pad * 2, radius: R.sm });
-      s.addImage({ path: f, altText: relAlt(f), x, y: T + pad, w, h });
-    }
-    d.txt(s, [{ t: [{ text: caption, options: { fontSize: 13, color: K.stone } }] }], { x: M.L, y: B - capH, w: M.W, h: capH, align: "center", valign: "middle" });
-  }
+  const siteShot = makeSiteShot(d);
 
   // ═════════ 1-01 VS Code 설치 ═════════
   // 2026-12-19 사용자 요청: 제목 "VS Code 설치", 부제는 다운로드 링크. 다운로드 주소 상자·단계 설명·녹화 자리(R3)를 빼고
@@ -125,12 +90,12 @@ module.exports = (d, SEC) => {
       notes: "말로: 권장 확장은 Python 확장이다. 알림을 놓쳤으면 왼쪽 [확장(Extensions)]에서 Python을 찾아 설치한다.",
     },
     {
-      id: "1-07", n: 5, title: "터미널 열기", checkpoint: "①",
+      id: "1-07", n: 5, title: "터미널 열기", // 2026-12-19 사용자 요청: 체크포인트 배지 뺌(다섯 장 모두)
       subtitle: "`Ctrl + ¬` 또는 **[터미널(Terminal)]** → **[새 터미널(New Terminal)]**",
       caption: "C:\\projects\\streamlit-chatbot>",
       ph: ["아래쪽에 터미널이 열리고", "왼쪽 탐색기에 README.md와 pyproject.toml이 보이는 모습"],
       notes:
-        "체크포인트 ①: 왼쪽 탐색기(Explorer)에 README.md와 pyproject.toml이 바로 보이는지 전원 확인(옛 1-03 초록 상자, 2026-12-19 말로 옮김).\n" +
+        "전원 확인: 왼쪽 탐색기(Explorer)에 README.md와 pyproject.toml이 바로 보이는지 전원 확인(옛 1-03 초록 상자, 2026-12-19 말로 옮김).\n" +
         "말로: 터미널의 경로가 C:\\projects\\streamlit-chatbot인지 본다. 다음 구간(2-01)에서 이 터미널에 uv를 설치한다.",
     },
   ];

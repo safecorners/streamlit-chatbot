@@ -25,7 +25,7 @@ module.exports = (d, SEC) => {
     });
     d.keyStrip(s, { x: M.L, y: B - h2, w: M.W, h: h2, label: "핵심", body: "HTML 없이 파이썬 함수를 **위에서 아래로 부른 순서 그대로** 웹 화면이 됩니다." });
     s.addNotes(
-      "[3-01 직접 작성: app.py] 서버를 켜 둔 채(Always rerun) app.py를 직접 고쳐 타이핑하는 구간의 시작.\n" +
+      "[3-01 직접 작성: app.py] 서버를 켜 둔 채(Always rerun, 켜는 방법은 3-02 노트) app.py를 직접 고쳐 타이핑하는 구간의 시작.\n" +
         "자리 표시 S3(정적 도해): 파이썬 함수 ↔ 웹 화면 1:1 대응도. app.py의 함수 호출(st.title, st.text, st.button, st.balloons)과 실제 브라우저에 그려진 각 화면 요소 사이의 1:1 대응 관계. 위에서 아래로 적은 파이썬 함수 호출이 곧 화면 구성임을 보여 준다."
     );
   }
@@ -60,7 +60,13 @@ module.exports = (d, SEC) => {
       tone: "blue", label: "다음 단계", x: M.L, y: B - h2, w: M.W, h: h2, size: 16.5,
       body: "버튼을 누를 때만 왜 `if st.button(...):` 안쪽의 풍선이 날아갈까요? 이제 숫자를 세는 카운터를 만들어 보겠습니다.",
     });
-    s.addNotes("[3-02 미션] st.title(...), st.text(...), st.button(...) 안의 문자열을 자유롭게 바꾸고 Ctrl + S로 자동 반영을 확인한다. 다음 단계 연결 질문으로 카운터로 넘어간다.");
+    s.addNotes(
+      "[3-02 미션] st.title(...), st.text(...), st.button(...) 안의 문자열을 자유롭게 바꾸고 Ctrl + S로 자동 반영을 확인한다. 다음 단계 연결 질문으로 카운터로 넘어간다.\n" +
+        "Always rerun 켜기(말로, 화면에는 없음, 2026-12-20 사용자 요청으로 옛 2-10 'Always rerun 켜기' 장을 지우고 처음 저장하는 이 장 노트로 옮김. 사용자: 실질적으로 코드를 고치는 건 구간 3부터): " +
+        "처음 저장하면 브라우저 오른쪽 위에 Rerun · Always rerun 단추가 나타난다 → Always rerun 클릭. 이제 에코봇까지는 터미널을 건드리지 않고 app.py만 고쳐 저장(Ctrl + S)하며 바로 결과를 확인한다. " +
+        "주의: Always rerun은 지금 열린 탭에만 적용된다. 새로고침(F5)·새 탭·서버 재시작 뒤에 저장했는데 화면이 그대로면 오른쪽 위에서 다시 누른다(3-06 주의 상자와 이어짐).\n" +
+        "옛 2-10 확대 화면 캡처: docs/slides/deck/assets/media/lesson1/always-rerun.png"
+    );
   }
 
   // ═════════ 3-03 라이브코딩 1: 카운터 ═════════

@@ -29,8 +29,8 @@ module.exports = (d, SEC) => {
     const s = d.slide("8-02", "CONTENT", SEC);
     d.header(s, { kicker: "실행·일부 수정 · 1단계 팔레트 확인", title: "함수 직접 불러 보기", subtitle: "버튼을 눌러 팔레트 색이 바뀌는지 확인합니다." });
     // 2026-12-10 사용자 요청: 코드 설명 → 실행 명령 순서(명령 상자는 코드 아래). 확인 상자는 지우고 말로 한다.
-    const ht = 0.9;
-    const h2 = B - T - ht - 0.2;
+    const ht = 0.95; // 밝은 터미널 머리 띠만큼 조금 키움(2026-12-19). 위 코드 카드가 3.75in 넘게 필요해 사이를 0.15로
+    const h2 = B - T - ht - 0.15;
     d.code(s, {
       x: M.L, y: T, w: M.W, h: h2, file: "palette.py", start: 23, size: 18, lh: 1.75, focus: [2, 6], name: "코드 palette.py",
       lines: [
@@ -43,10 +43,11 @@ module.exports = (d, SEC) => {
         "    st.json(result)",
       ],
     });
-    const yt = T + h2 + 0.2;
-    d.terminal(s, { x: M.L, y: yt, w: M.W, h: ht, label: "Streamlit 실행", makes: "버튼으로 색 바꾸는 화면", cmds: ["uv run streamlit run examples/05_function_tools/palette.py"] });
+    const yt = T + h2 + 0.15;
+    d.terminal(s, { x: M.L, y: yt, w: M.W, h: ht, light: true, prompt: "> ", cmds: ["uv run streamlit run examples/05_function_tools/palette.py"] });
     s.addNotes(
-      "핵심(말로, 화면에는 없음): 제미나이를 연결하기 전에, 색을 바꾸는 함수가 버튼으로는 잘 도는지부터 확인합니다.\n" +
+      "생기는 것(말로, 화면에는 없음): 버튼으로 색 바꾸는 화면. 2026-12-19 사용자 요청으로 터미널을 밝은 모양(시안 E)으로 바꾸며 이름표 'Streamlit 실행'과 함께 뺌.\n" +
+        "핵심(말로, 화면에는 없음): 제미나이를 연결하기 전에, 색을 바꾸는 함수가 버튼으로는 잘 도는지부터 확인합니다.\n" +
         "말로(화면에는 없음): Ctrl + C로 이전 앱을 끈 뒤 실행합니다.\n" +
         "[8-02 1단계 팔레트 확인] Ctrl + C 후 uv run streamlit run examples/05_function_tools/palette.py. 수록 코드는 버튼 부분 23~29행(줄 번호는 파일과 같다). 2026-12-07 사용자 요청으로 팔레트 확인·함수 설명·도구 연결을 장마다 나누면서, 이 장에 있던 change_color 함수 본문(8행, 15~20행)은 빼고 다음 장(8-03 2단계 함수 설명)에서만 본다. palette.py 8~20행의 change_color는 function_tools.py 31~43행과 같은 함수다. 파일에는 사이드바 그리기(31행~)도 있다.\n" +
         "준비 줄(말로): 5~6행에서 처음 한 번만 st.session_state.box_color를 흰색(\"#FFFFFF\")으로 만들어 둔다.\n" +
@@ -232,7 +233,7 @@ module.exports = (d, SEC) => {
       subtitle: "‘내 감정을 알아주는 챗봇’을 실행하고 시험합니다.",
     });
     // 2026-12-10 사용자 요청: 실행 명령 상자를 맨 아래로. 옛 부제 "Ctrl + C로 이전 앱을 끈 뒤 실행합니다."는 말로(노트). 명령 상자 이름표는 "Streamlit 실행"
-    const ht = 1.0;
+    const ht = 1.2; // 밝은 터미널 머리 띠만큼 키움(2026-12-19)
     const y2 = T;
     d.txt(s, [{ t: "테스트 대화", size: 12, bold: true, color: HEX.steel }], { x: M.L, y: y2, w: 2, h: 0.3, valign: "middle", boldColor: HEX.steel });
     const qy = y2 + 0.36;
@@ -243,9 +244,10 @@ module.exports = (d, SEC) => {
       d.box(s, { x, y: qy, w: qw, h: hq, fill: TINT.blue.bg, line: null, radius: R.lg });
       d.txt(s, q.map((t) => ({ t, size: 26, bold: true, color: K.ink, align: "center" })), { x: x + 0.2, y: qy, w: qw - 0.4, h: hq, valign: "middle", lh: 1.4 });
     });
-    d.terminal(s, { x: M.L, y: B - ht, w: M.W, h: ht, label: "Streamlit 실행", makes: "팔레트가 있는 챗봇", cmds: ["uv run streamlit run examples/05_function_tools/function_tools.py"] });
+    d.terminal(s, { x: M.L, y: B - ht, w: M.W, h: ht, light: true, prompt: "> ", cmds: ["uv run streamlit run examples/05_function_tools/function_tools.py"] });
     s.addNotes(
-      "말로(화면에는 없음): Ctrl + C로 이전 앱을 끈 뒤 실행합니다.\n" +
+      "생기는 것(말로, 화면에는 없음): 팔레트가 있는 챗봇. 2026-12-19 사용자 요청으로 터미널을 밝은 모양(시안 E)으로 바꾸며 이름표 'Streamlit 실행'과 함께 뺌.\n" +
+        "말로(화면에는 없음): Ctrl + C로 이전 앱을 끈 뒤 실행합니다.\n" +
         "[8-08 실습 3] Ctrl + C 후 uv run streamlit run examples/05_function_tools/function_tools.py. 테스트 대화: \"오늘 좀 우울해\", \"내일 여행 가서 설레!\", \"비 오는 날 창가 같은 색으로 바꿔 줘\".\n" +
         "확인(말로, 2026-12-07 사용자 요청으로 확인 상자를 지워 화면에는 없음): \"왼쪽 팔레트 색이 바뀌나요? 대화창에 함수 호출 요청 · 함수 실행 완료 상자가 보이나요? (눌러서 JSON 확인)\" — 왼쪽 사이드바 팔레트 색 변화 + 대화창의 change_color 함수 호출 요청 / 함수 실행 완료 상자를 클릭해 JSON 데이터 직접 확인.\n" +
         "즉시 대처(말로, 막힌 사람에게): 색이 안 바뀌고 상자도 없음 → 제미나이가 함수를 부르지 않고 바꿨다고만 답한 것. 상자가 없으면 함수는 실행되지 않은 것이므로 한 번 더 말해 보기. 429 RESOURCE_EXHAUSTED / 503 UNAVAILABLE → 잠시 기다렸다가 다시 보내기(이 예제는 글 하나에 요청이 두 번 나감)." +
