@@ -44,7 +44,7 @@ module.exports = (d, SEC) => {
       subtitle: "SDK는 API 요청을 파이썬 함수로 감싸 둔 꾸러미입니다. (`examples/03_chatbot/chatbot.py` 1~11행)",
     });
     const h1 = H;
-    d.code(s, {
+    d.code(s, { light: true,
       x: M.L, y: T, w: M.W, h: h1, file: "chatbot.py", start: 1, size: 16.5, lh: 1.6, focus: [2, 11], name: "코드 chatbot.py",
       lines: [
         "import streamlit as st",
@@ -79,9 +79,9 @@ module.exports = (d, SEC) => {
     const h1 = H;
     const lw = 6.2;
     const he = 1.05;
-    d.code(s, { x: M.L, y: T, w: lw, h: he, file: ".env", size: 14, numbers: false, plain: true, lines: ["GEMINI_API_KEY=AQ.Ab8RN6I***************"], name: "코드 .env" });
+    d.code(s, { light: true, x: M.L, y: T, w: lw, h: he, file: ".env", size: 14, numbers: false, plain: true, lines: ["GEMINI_API_KEY=AQ.Ab8RN6I***************"], name: "코드 .env" });
     const yc = T + he + 0.18;
-    d.code(s, {
+    d.code(s, { light: true,
       x: M.L, y: yc, w: lw, h: T + h1 - yc, file: "chatbot.py", size: 14, focus: [4, 5], name: "코드 chatbot.py",
       nums: [4, 5, "⋮", 15, 16],
       lines: [
@@ -137,7 +137,7 @@ module.exports = (d, SEC) => {
       subtitle: "재실행될 때마다 연결을 새로 만들지 않도록 함수에 붙입니다. (`examples/03_chatbot/chatbot.py` 11~24행)",
     });
     const lw = 6.75;
-    d.code(s, { x: M.L, y: T, w: lw, h: H, file: "chatbot.py", start: 11, size: 13.5, focus: [3, 8, 9, 10, 12], lines: CHATBOT.client, name: "코드 chatbot.py" });
+    d.code(s, { light: true, x: M.L, y: T, w: lw, h: H, file: "chatbot.py", start: 11, size: 13.5, focus: [3, 8, 9, 10, 12], lines: CHATBOT.client, name: "코드 chatbot.py" });
     const rx = M.L + lw + G;
     const rw = M.R - rx;
     const gap = 0.13;
@@ -206,7 +206,7 @@ module.exports = (d, SEC) => {
     const avail = H;
     const ha = 0.32;
     const hc = (avail - ha) / 2;
-    d.code(s, {
+    d.code(s, { light: true,
       x: M.L, y: T, w: M.W, h: hc, file: "echobot.py", right: "에코봇", start: 21, size: 14.5, focus: [2], name: "코드 echobot.py",
       lines: [
         '    with st.chat_message("assistant"):',
@@ -216,7 +216,7 @@ module.exports = (d, SEC) => {
       ],
     });
     d.txt(s, [{ t: "↓  `response = prompt`를 제미나이 호출로 바꾸고, 답 글은 `response.text`로 꺼냄", size: 14, bold: true, color: HEX.steel, align: "center" }], { x: M.L, y: T + hc, w: M.W, h: ha, valign: "middle", boldColor: null, codeBg: K.surface });
-    d.code(s, {
+    d.code(s, { light: true,
       x: M.L, y: T + hc + ha, w: M.W, h: hc, file: "single_turn.py", right: "싱글턴", start: 40, size: 14.5, focus: [2, 3, 4], name: "코드 single_turn.py",
       lines: [
         '    with st.chat_message("assistant"):',
@@ -245,7 +245,7 @@ module.exports = (d, SEC) => {
     const hc = 1.5;
     const h2 = 1.65;
     const y0 = T + (H - hc - 0.25 - h2) / 2;
-    d.code(s, {
+    d.code(s, { light: true,
       x: M.L, y: y0, w: M.W, h: hc, file: "chatbot.py", start: 26, size: 17, focus: [2], name: "코드 chatbot.py",
       lines: [
         'if "chat_session" not in st.session_state:',
@@ -270,7 +270,7 @@ module.exports = (d, SEC) => {
       subtitle: "새 글을 채팅 세션의 `send_message`로 보내고 답을 받습니다. (`chatbot.py` 36~42행)",
     });
     const h1 = H;
-    d.code(s, {
+    d.code(s, { light: true,
       x: M.L, y: T, w: M.W, h: h1, file: "chatbot.py", start: 36, size: 18, lh: 1.8, focus: [6, 7], name: "코드 chatbot.py",
       lines: [
         'if prompt := st.chat_input("챗봇에게 물어보기"):',
@@ -317,7 +317,7 @@ module.exports = (d, SEC) => {
       subtitle: "재실행될 때마다 채팅 세션의 기록을 꺼내 역할에 맞는 말풍선에 다시 그립니다. (`chatbot.py` 30~33행)",
     });
     const hc = 2.25;
-    d.code(s, {
+    d.code(s, { light: true,
       x: M.L, y: T, w: M.W, h: hc, file: "chatbot.py", start: 30, size: 16.5, focus: [1, 2, 3, 4], name: "코드 chatbot.py",
       lines: [
         "for content in st.session_state.chat_session.get_history():",

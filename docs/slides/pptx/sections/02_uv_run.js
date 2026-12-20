@@ -136,7 +136,7 @@ module.exports = (d, SEC) => {
   // 탭 옆 상태 이름표(빨강 '저장 안 됨' / 초록 '저장됨')는 같은 날 사용자 요청으로 뺌. 탭의 ● / ✕ 로만 구분.
   const helloWins = (s, c) => {
     const cw = (M.W - G) / 2;
-    d.code(s, { x: M.L, y: T, w: cw, h: H, file: "hello.py", lines: ['print("Hello, World!")'], size: 24, light: true, tab: "py", saved: c.saved, name: "코드 hello.py" });
+    d.code(s, { x: M.L, y: T, w: cw, h: H, file: "hello.py", lines: ['print("Hello, World!")'], size: 24, numbers: false, light: true, tab: "py", saved: c.saved, name: "코드 hello.py" });
     d.terminal(s, { x: M.L + cw + G, y: T, w: M.W - cw - G, h: H, size: 24, light: true, tab: "term", fromTop: true, prompt: "> ", cmds: ["uv run hello.py"], out: c.out });
   };
   // D 배치(VS Code 한 창: 위 편집기 / 아래 터미널 패널, 학생이 실제로 보는 화면 그대로). 2026-12-20 옛 2-07에 썼다가 그 장을 지워 지금 쓰는 장 없음.
@@ -145,7 +145,7 @@ module.exports = (d, SEC) => {
   const helloOneWin = (s, c) => {
     const hE = H * 0.42;
     d.box(s, { x: M.L, y: T, w: M.W, h: H, fill: HEX.canvas, line: HEX.borderStrong, radius: R.xl });
-    d.code(s, { x: M.L, y: T, w: M.W, h: hE, file: "hello.py", lines: ['print("Hello, World!")'], size: 24, light: true, tab: "py", saved: c.saved, name: "코드 hello.py" });
+    d.code(s, { x: M.L, y: T, w: M.W, h: hE, file: "hello.py", lines: ['print("Hello, World!")'], size: 24, numbers: false, light: true, tab: "py", saved: c.saved, name: "코드 hello.py" });
     const yP = T + hE, barH = px(40);
     let tx = M.L + px(22);
     [["문제", false], ["출력", false], ["터미널", true]].forEach(([n, on]) => {

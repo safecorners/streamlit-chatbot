@@ -48,7 +48,7 @@ module.exports = (d, SEC) => {
       subtitle: "설정을 담는 틀(클래스)이 모여 있는 `types`를 가져옵니다. (`examples/04_persona/persona.py` 1~3행)",
     });
     const hc = 2.1;
-    d.code(s, {
+    d.code(s, { light: true,
       x: M.L, y: T, w: M.W, h: hc, file: "examples/04_persona/persona.py", right: "03_chatbot에서 더한 줄", start: 1, size: 20, lh: 1.6, focus: [3], name: "코드 persona.py",
       lines: ["import streamlit as st", "from google import genai", "from google.genai import types"],
     });
@@ -78,7 +78,7 @@ module.exports = (d, SEC) => {
       subtitle: "챗 세션을 만들 때 `config` 객체에 시스템 프롬프트를 담아 넘깁니다. (27~33행)",
     });
     const hc = 3.15;
-    d.code(s, {
+    d.code(s, { light: true,
       x: M.L, y: T, w: M.W, h: hc, file: "examples/04_persona/persona.py", right: "03_chatbot에서 더한 줄", size: 16.5, lh: 1.5, focus: [4, 5, 6], name: "코드 persona.py",
       start: 27,
       lines: [
@@ -142,7 +142,7 @@ module.exports = (d, SEC) => {
       title: "페르소나 바꿔 보기",
       subtitle: "31행 `system_instruction`의 문장만 바꾸고 `Ctrl + S`로 저장한 뒤, 브라우저에서 반드시 `F5`로 새로고침합니다.",
     });
-    d.code(s, {
+    d.code(s, { light: true,
       x: M.L, y: T, w: M.W, h: H, file: "examples/04_persona/persona.py", right: "예시 · 가위바위보 고양이로 바꾼 모습", size: 15.5, lh: 2.5, focus: [5], name: "코드 persona.py",
       start: 27,
       lines: [

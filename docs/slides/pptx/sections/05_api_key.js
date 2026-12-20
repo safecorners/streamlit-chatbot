@@ -34,8 +34,8 @@ module.exports = (d, SEC) => {
       subtitle: "프로그램 바깥에 `이름=값`으로 두고, 코드가 이름으로 꺼내 쓰는 설정입니다.",
     });
     const hc = 1.6;
-    d.code(s, {
-      x: M.L, y: T, w: M.W, h: hc, file: "환경 변수 한 개", numbers: false, plain: true, size: 28, name: "코드 환경 변수 예시",
+    d.code(s, { light: true,
+      x: M.L, y: T, w: M.W, h: hc, file: "환경 변수 한 개", tab: "env", numbers: false, plain: true, size: 28, name: "코드 환경 변수 예시",
       lines: ["GEMINI_API_KEY=AQ.Ab8RN6I***************"],
     });
     const y2 = T + hc + G;
@@ -120,12 +120,12 @@ module.exports = (d, SEC) => {
     const y1 = T + (H - hc * 2 - ga) / 2; // 묶음을 본문 영역 가운데에
     const y2 = y1 + hc + ga;
     const line = ["GEMINI_API_KEY=your_api_key_here"];
-    d.code(s, { x: M.L, y: y1, w: M.W, h: hc, file: ".env.example", numbers: false, plain: true, size: 28, lines: line, name: "코드 .env.example" });
-    d.code(s, { x: M.L, y: y2, w: M.W, h: hc, file: ".env", numbers: false, plain: true, size: 28, lines: line, name: "코드 .env" });
+    d.code(s, { light: true, x: M.L, y: y1, w: M.W, h: hc, file: ".env.example", numbers: false, plain: true, size: 28, lines: line, name: "코드 .env.example" });
+    d.code(s, { light: true, x: M.L, y: y2, w: M.W, h: hc, file: ".env", numbers: false, plain: true, size: 28, lines: line, name: "코드 .env" });
     // 탭 바 오른쪽 단축키: code()의 right(11.5pt)보다 크게 직접 쓴다.
     const barH = px(40);
     [[y1, "① 복사   Ctrl + A  →  Ctrl + C"], [y2, "② 붙여 넣기   Ctrl + V"]].forEach(([y, label]) => {
-      d.txt(s, [{ t: [{ text: label, options: { fontSize: 17, bold: true, color: HEX.onDark } }], align: "right" }], { x: M.L + M.W / 2, y, w: M.W / 2 - px(18), h: barH, valign: "middle", align: "right" });
+      d.txt(s, [{ t: [{ text: label, options: { fontSize: 17, bold: true, color: HEX.slate } }], align: "right" }], { x: M.L + M.W / 2, y, w: M.W / 2 - px(18), h: barH, valign: "middle", align: "right" });
     });
     d.txt(s, [{ t: "↓", size: 34, bold: true, color: K.slate, align: "center" }], { x: M.L, y: y1 + hc, w: M.W, h: ga, valign: "middle", align: "center" });
     s.addNotes("[5-05 키 설정 2단계] 탐색기에서 .env.example을 열어 내용 한 줄(GEMINI_API_KEY=your_api_key_here)을 전부 복사(Ctrl + A, Ctrl + C)해 1단계에서 만든 .env에 붙여 넣는다(Ctrl + V).");
@@ -141,7 +141,7 @@ module.exports = (d, SEC) => {
     });
     const hc = 1.5, ho = 1.75;
     const y1 = T + (H - hc - 0.3 - ho) / 2; // 묶음을 본문 영역 가운데에
-    d.code(s, { x: M.L, y: y1, w: M.W, h: hc, file: ".env", numbers: false, plain: true, size: 20, lines: ["GEMINI_API_KEY=AQ.Ab8RN6I***************"], name: "코드 .env" });
+    d.code(s, { light: true, x: M.L, y: y1, w: M.W, h: hc, file: ".env", numbers: false, plain: true, size: 20, lines: ["GEMINI_API_KEY=AQ.Ab8RN6I***************"], name: "코드 .env" });
     const y2 = y1 + hc + 0.3;
     d.callout(s, {
       tone: "orange", label: "따옴표나 공백 없이", stack: true, x: M.L, y: y2, w: M.W, h: ho, size: 17, gap: 8,

@@ -1,71 +1,52 @@
 "use strict";
 /** 3 Streamlit 기본 개념 (3-01 ~ 3-07) */
 const { T, B, H, G } = require("./area");
+const { makeBrowser } = require("./browser");
 
 const MEDIA = "docs/slides/deck/assets/media/lesson1";
 
 module.exports = (d, SEC) => {
   const { K, HEX, TINT, M, R, px, PANEL, MONO } = d;
 
-  // ═════════ 3-01 파이썬 함수가 곧 웹 화면 부품 ═════════
-  const APP_PY = ["import streamlit as st", "", 'st.title("Streamlit")', "", 'st.text("안녕하세요.")', "", 'if st.button("저를 눌러주세요!"):', "    st.balloons()"];
+  // 2026-12-20 사용자가 시안 B(코드 | 결과 두 창)를 골라 3-02 ~ 3-06을 다시 짬. 왼쪽 밝은 편집기(py 탭, 노란 줄), 오른쪽 그린 브라우저.
+  // 하단 띠·미션 상자·다음 단계·실행 확인·세션 띠·실험 뒤 할 일·참고 정답 줄은 노트(말로)로. 2-05·2-06과 같은 모양.
+  const { browser } = makeBrowser(d);
+  const editorBrowser = (s, code, items, lw, bO = {}) => {
+    d.code(s, { x: M.L, y: T, w: lw, h: H, file: "app.py", light: true, tab: "py", ...code });
+    browser(s, M.L + lw + G, T, M.R - M.L - lw - G, H, items, bO);
+  };
+
+  // ═════════ 3-01 Streamlit 다시 실행하기 ═════════
+  // 2026-12-20 사용자 요청("페이지 2 전에 재실행 페이지", "uv run streamlit run app.py 재실행 안내"). 2-07과 같은 밝은 터미널.
+  // 출력 문구는 그날 실제로 돌려 확인(You can now view your Streamlit app in your browser. / Local URL). Network·External URL 줄과 로그 줄은 뺌.
   {
     const s = d.slide("3-01", "CONTENT", SEC);
-    d.header(s, { kicker: "직접 작성: app.py · Streamlit 기본 사용법", title: "파이썬 함수가 곧 웹 화면 부품입니다" });
-    const h2 = 0.66;
-    const h1 = H - h2 - 0.22;
-    const lw = 5.75;
-    d.code(s, { x: M.L, y: T, w: lw, h: h1, file: "app.py", lines: APP_PY, size: 16.5, name: "코드 app.py" });
-    const rx = M.L + lw + G;
-    d.placeholder(s, {
-      kind: "static", id: "S3", x: rx, y: T, w: M.R - rx, h: h1,
-      title: "파이썬 함수 ↔ 웹 화면 1:1 대응도",
-      desc: "`st.title` · `st.text` · `st.button` · `st.balloons` 호출과 브라우저에 그려진 화면 요소를 하나씩 잇기",
-      note: "위에서 아래로 적은 함수 호출이 곧 화면 구성",
+    d.header(s, { kicker: "직접 작성: app.py · 준비", title: "Streamlit 다시 실행하기", subtitle: "앱이 꺼져 있으면 터미널에서 다시 실행합니다." });
+    d.terminal(s, {
+      x: M.L, y: T, w: M.W, h: H, size: 26, light: true, tab: "term", fromTop: true, prompt: "> ", name: "터미널 Streamlit 다시 실행",
+      cmds: ["uv run streamlit run app.py"],
+      out: ["", "  You can now view your Streamlit app in your browser.", "", "  Local URL: http://localhost:8501"],
     });
-    d.keyStrip(s, { x: M.L, y: B - h2, w: M.W, h: h2, label: "핵심", body: "HTML 없이 파이썬 함수를 **위에서 아래로 부른 순서 그대로** 웹 화면이 됩니다." });
     s.addNotes(
-      "[3-01 직접 작성: app.py] 서버를 켜 둔 채(Always rerun, 켜는 방법은 3-02 노트) app.py를 직접 고쳐 타이핑하는 구간의 시작.\n" +
-        "자리 표시 S3(정적 도해): 파이썬 함수 ↔ 웹 화면 1:1 대응도. app.py의 함수 호출(st.title, st.text, st.button, st.balloons)과 실제 브라우저에 그려진 각 화면 요소 사이의 1:1 대응 관계. 위에서 아래로 적은 파이썬 함수 호출이 곧 화면 구성임을 보여 준다."
+      "[3-01 Streamlit 다시 실행하기] 2026-12-20 사용자 요청으로 넣은 장. 구간 3에서 app.py를 고치기 전에 앱이 켜져 있는지 확인한다.\n" +
+        "말로: 구간 2에서 켠 앱이 그대로 돌고 있고 브라우저에 화면이 보이면 이 장은 건너뛴다. 터미널을 닫았거나 Ctrl + C로 껐다면 VS Code 터미널에서 uv run streamlit run app.py를 다시 친다(앞에 꼭 uv run). 브라우저가 저절로 열리지 않으면 주소창에 localhost:8501.\n" +
+        "화면의 출력은 2026-12-20 맥에서 실제로 돌려 본 문구다(로그 줄과 Network URL·External URL 줄은 뺌). 처음 실행이 아니므로 Email 안내는 나오지 않는다."
     );
   }
 
-  // ═════════ 3-02 미션 ═════════
+  // ═════════ 3-02 파이썬 함수가 곧 웹 화면 부품 ═════════
+  const APP_PY = ["import streamlit as st", "", 'st.title("Streamlit")', "", 'st.text("안녕하세요.")', "", 'if st.button("저를 눌러주세요!"):', "    st.balloons()"];
   {
     const s = d.slide("3-02", "CONTENT", SEC);
-    d.header(s, {
-      kicker: "직접 작성: app.py · 미션",
-      title: "제목과 인사말을 내 이름으로 바꿔 보세요",
-      subtitle: "문자열을 바꾸고 `Ctrl + S`로 저장하면 화면에 바로 반영됩니다.",
-    });
-    const h2 = 1.25;
-    const h1 = H - h2 - 0.24;
-    const lw = 6.3;
-    d.code(s, { x: M.L, y: T, w: lw, h: h1, file: "app.py", lines: APP_PY, focus: [3, 5, 7], size: 15, name: "코드 app.py" });
-    const rx = M.L + lw + G;
-    const rw = M.R - rx;
-    d.box(s, { x: rx, y: T, w: rw, h: h1, fill: TINT.green.bg, line: null, radius: R.xl });
-    d.badge(s, "미션", { x: rx + 0.3, y: T + 0.3, tone: "green", fill: HEX.canvas });
-    d.txt(
-      s,
-      [
-        { t: "문자열을 자유롭게 바꾸고 `Ctrl + S`로 자동 반영 확인", size: 16.5, bold: true, color: K.ink },
-        { t: "`st.title(...)`  제목", size: 15, gap: 12 },
-        { t: "`st.text(...)`  인사말", size: 15, gap: 5 },
-        { t: "`st.button(...)`  버튼 글자", size: 15, gap: 5 },
-      ],
-      { x: rx + 0.3, y: T + 0.3 + px(28) + 0.2, w: rw - 0.6, h: h1 - 0.3 - px(28) - 0.4, codeBg: HEX.canvas, lh: 1.45 }
-    );
-    d.callout(s, {
-      tone: "blue", label: "다음 단계", x: M.L, y: B - h2, w: M.W, h: h2, size: 16.5,
-      body: "버튼을 누를 때만 왜 `if st.button(...):` 안쪽의 풍선이 날아갈까요? 이제 숫자를 세는 카운터를 만들어 보겠습니다.",
-    });
+    d.header(s, { kicker: "직접 작성: app.py · Streamlit 기본 사용법", title: "파이썬 함수가 곧 웹 화면 부품입니다", subtitle: "위에서 아래로 부른 순서 그대로 웹 화면이 됩니다." });
+    editorBrowser(s, { lines: APP_PY, size: 18, focus: [3, 5, 7], name: "코드 app.py" }, [{ title: "Streamlit" }, { text: "안녕하세요." }, { button: "저를 눌러주세요!" }, { balloons: true }], 6.0);
     s.addNotes(
-      "[3-02 미션] st.title(...), st.text(...), st.button(...) 안의 문자열을 자유롭게 바꾸고 Ctrl + S로 자동 반영을 확인한다. 다음 단계 연결 질문으로 카운터로 넘어간다.\n" +
-        "Always rerun 켜기(말로, 화면에는 없음, 2026-12-20 사용자 요청으로 옛 2-10 'Always rerun 켜기' 장을 지우고 처음 저장하는 이 장 노트로 옮김. 사용자: 실질적으로 코드를 고치는 건 구간 3부터): " +
-        "처음 저장하면 브라우저 오른쪽 위에 Rerun · Always rerun 단추가 나타난다 → Always rerun 클릭. 이제 에코봇까지는 터미널을 건드리지 않고 app.py만 고쳐 저장(Ctrl + S)하며 바로 결과를 확인한다. " +
-        "주의: Always rerun은 지금 열린 탭에만 적용된다. 새로고침(F5)·새 탭·서버 재시작 뒤에 저장했는데 화면이 그대로면 오른쪽 위에서 다시 누른다(3-06 주의 상자와 이어짐).\n" +
-        "옛 2-10 확대 화면 캡처: docs/slides/deck/assets/media/lesson1/always-rerun.png"
+      "[3-02 직접 작성: app.py] 서버를 켜 둔 채(Always rerun, 켜는 방법은 3-03 노트) app.py를 직접 고쳐 타이핑하는 구간의 시작.\n" +
+        "핵심(말로, 화면에는 없음, 2026-12-20 시안 B로 하단 띠를 빼고 줄인 말을 부제로): HTML 없이 파이썬 함수를 위에서 아래로 부른 순서 그대로 웹 화면이 됩니다.\n" +
+        "화면의 브라우저는 그림이다. 노란 줄(st.title · st.text · st.button)과 오른쪽 화면 요소를 손으로 짚으며 잇는다.\n" +
+        "정적 도해 S3(파이썬 함수 ↔ 웹 화면 1:1 대응도, 2026-12-20 화면의 자리 표시를 빼고 그린 브라우저로 대신함): app.py의 함수 호출(st.title, st.text, st.button, st.balloons)과 브라우저 화면 요소를 잇는 선. 만들면 두 창 사이에 긋는다.\n" +
+        "옛 3-02 미션(말로, 2026-12-20 사용자 요청으로 장을 지움): 제목과 인사말을 내 이름으로 바꿔 보세요. st.title · st.text · st.button 안의 문자열을 바꾸고 Ctrl + S로 저장하면 화면에 바로 반영된다(예: 나의 첫 앱 / 안녕하세요, 저는 ○○입니다. / 풍선 날리기).\n" +
+        "다음 단계(말로, 옛 3-02에서 옮김): 버튼을 누를 때만 왜 if st.button(...): 안쪽의 풍선이 날아갈까요? 이제 숫자를 세는 카운터를 만들어 보겠습니다."
     );
   }
 
@@ -75,27 +56,18 @@ module.exports = (d, SEC) => {
     d.header(s, {
       kicker: "직접 작성: app.py · 라이브코딩 1",
       title: "`app.py`를 고쳐 버튼 카운터를 직접 작성해 봅시다",
-      subtitle: "버튼을 누르면 숫자가 올라가는 카운터?",
+      subtitle: "버튼을 여러 번 눌러 보세요. 숫자가 올라가나요?",
     });
-    const h2 = 0.56;
-    const h1 = H - h2 - 0.2;
-    const lw = 6.75;
-    d.code(s, {
-      x: M.L, y: T, w: lw, h: h1, file: "app.py", size: 16.5, name: "코드 app.py",
-      lines: ["import streamlit as st", "", "count = 0", "", 'if st.button("더하기"):', "    count += 1", "", 'st.write("카운트:", count)'],
-    });
-    const rx = M.L + lw + G;
-    const rw = M.R - rx;
-    d.box(s, { x: rx, y: T, w: rw, h: h1 });
-    d.badge(s, "실행 확인", { x: rx + 0.3, y: T + 0.3, tone: "blue" });
-    d.txt(s, "브라우저에서 `\"더하기\"` 버튼을 여러 번 눌러 보기", { x: rx + 0.3, y: T + 0.78, w: rw - 0.6, h: 0.7, size: 15 });
-    d.txt(s, [{ t: [{ text: "카운트: ", options: { fontSize: 24, bold: true, color: K.slate } }, { text: "1", options: { fontSize: 54, bold: true, color: K.crimson } }], lh: 1.2 }], { x: rx + 0.3, y: T + 1.5, w: rw - 0.6, h: 1.2, valign: "middle" });
-    const sh = 0.78;
-    d.box(s, { x: rx + 0.3, y: T + h1 - 0.3 - sh, w: rw - 0.6, h: sh, fill: TINT.red.bg, line: null, radius: R.lg });
-    d.txt(s, "아무리 눌러도 카운트가 `1`에서 멈춤!", { x: rx + 0.5, y: T + h1 - 0.3 - sh, w: rw - 1.0, h: sh, size: 16.5, bold: true, color: HEX.kickerRed, boldColor: HEX.kickerRed, codeBg: HEX.canvas, valign: "middle" });
-    d.box(s, { x: M.L, y: B - h2, w: M.W, h: h2, fill: K.surface, radius: R.lg });
-    d.txt(s, "`app.py` 덮어쓰기 후 `Ctrl + S`  ·  참고 정답: `examples/01_counter/inmemory_counter.py`", { x: M.L + 0.25, y: B - h2, w: M.W - 0.5, h: h2, size: 13.5, color: K.slate, codeBg: HEX.canvas, valign: "middle" });
-    s.addNotes("[3-03 라이브코딩 1] app.py를 덮어쓰고 Ctrl + S. 참고 정답: examples/01_counter/inmemory_counter.py. 실행 확인: “더하기” 버튼을 여러 번 눌러도 카운트가 1에서 멈춘다.");
+    editorBrowser(s, { lines: ["import streamlit as st", "", "count = 0", "", 'if st.button("더하기"):', "    count += 1", "", 'st.write("카운트:", count)'], size: 20, name: "코드 app.py" }, [{ button: "더하기" }, { count: 1 }], 6.6, { scale: 1.3 });
+    s.addNotes(
+      "[3-03 라이브코딩 1] app.py를 덮어쓰고 Ctrl + S. 참고 정답: examples/01_counter/inmemory_counter.py. 실행 확인: “더하기” 버튼을 여러 번 눌러도 카운트가 1에서 멈춘다.\n" +
+        "화면(2026-12-20 시안 B): 오른쪽 브라우저는 여러 번 누른 뒤에도 '카운트: 1'에 멈춘 모습(그림).\n" +
+        "옛 화면(말로, 2026-12-20 시안 B로 화면에서 뺌): 옛 부제 '버튼을 누르면 숫자가 올라가는 카운터?' / 실행 확인 상자 '브라우저에서 \"더하기\" 버튼을 여러 번 눌러 보기 → 아무리 눌러도 카운트가 1에서 멈춤!' / 아래 줄 'app.py 덮어쓰기 후 Ctrl + S · 참고 정답: examples/01_counter/inmemory_counter.py'.\n" +
+        "Always rerun 켜기(말로, 화면에는 없음, 2026-12-20 사용자 요청으로 옛 2-10 'Always rerun 켜기' 장을 지우고 처음 저장하는 장 노트로 옮김. 같은 날 미션 장(옛 3-02)을 지워 카운터 장으로 다시 옮김. 사용자: 실질적으로 코드를 고치는 건 구간 3부터): " +
+        "처음 저장하면 브라우저 오른쪽 위에 Rerun · Always rerun 단추가 나타난다 → Always rerun 클릭. 이제 에코봇까지는 터미널을 건드리지 않고 app.py만 고쳐 저장(Ctrl + S)하며 바로 결과를 확인한다. " +
+        "주의: Always rerun은 지금 열린 탭에만 적용된다. 새로고침(F5)·새 탭·서버 재시작 뒤에 저장했는데 화면이 그대로면 오른쪽 위에서 다시 누른다(3-06과 이어짐).\n" +
+        "옛 2-10 확대 화면 캡처: docs/slides/deck/assets/media/lesson1/always-rerun.png"
+    );
   }
 
   // ═════════ 3-04 원리 해부: 스크립트 전체 재실행 ═════════
@@ -106,27 +78,17 @@ module.exports = (d, SEC) => {
       title: "왜 숫자가 1에서 멈출까? — 스크립트 전체 재실행",
       subtitle: "버튼을 누르면 스크립트를 첫 줄부터 다시 읽습니다. 일반 변수는 매번 0으로 돌아갑니다.",
     });
-    const h1 = H;
-    const lw = 5.95;
+    // 2026-12-20 시안 B: 오른쪽 단계 카드 네 개를 노트로 옮기고 모션 도해를 화면 너비로.
     d.placeholder(s, {
-      kind: "motion", id: "M1 1막", x: M.L, y: T, w: lw, h: h1,
+      kind: "motion", id: "M1 1막", x: M.L, y: T, w: M.W, h: H,
       title: "왜 카운트가 1에서 멈출까?",
       name: "`rerun-variable`",
       desc: ["버튼을 누를 때마다 실행 흐름이 첫 줄 `count = 0`을", "다시 지나며 `0 → 1`이 되풀이됨"],
       note: "핵심 문구: 버튼을 누르면 첫 줄부터 다시 실행되어 일반 변수는 0으로 돌아갑니다.",
     });
-    const rx = M.L + lw + G;
-    const rw = M.R - rx;
-    const sg = 0.1;
-    const sh = (h1 - sg * 3) / 4;
-    [
-      ["버튼을 누르면 Streamlit은 스크립트", "**전체를 맨 위 첫 줄부터** 다시 실행합니다."],
-      "`count = 0`이 다시 실행되어 숫자가 매번 `0`으로 돌아갑니다.",
-      ["방금 눌린 실행에서만 `st.button(\"더하기\")`가", "`True`가 되어 `1`이 더해집니다."],
-      "다시 눌러도 똑같이 `0 → 1`이 반복됩니다.",
-    ].forEach((main, i) => d.step(s, { no: i + 1, x: rx, y: T + i * (sh + sg), w: rw, h: sh, main, size: 16 }));
     s.addNotes(
       "[3-04 원리 해부]\n" +
+        "핵심(말로, 화면에는 없음, 2026-12-20 시안 B로 오른쪽 단계 카드 네 개를 노트로 옮김): ① 버튼을 누르면 Streamlit은 스크립트 전체를 맨 위 첫 줄부터 다시 실행합니다. ② count = 0이 다시 실행되어 숫자가 매번 0으로 돌아갑니다. ③ 방금 눌린 실행에서만 st.button(\"더하기\")가 True가 되어 1이 더해집니다. ④ 다시 눌러도 똑같이 0 → 1이 반복됩니다.\n" +
         "자리 표시 M1 1막(모션 도해 rerun-variable): 요소 = 카운터 코드 4줄(실행 위치 표시), 일반 변수 count, ‘더하기’ 버튼과 출력 숫자. 동작 = 버튼을 두 번 누를 때마다 실행 흐름이 첫 줄 count = 0을 다시 지나며 숫자가 1 → 0 → 1로 초기화된다. 핵심 문구 = 버튼을 누르면 첫 줄부터 다시 실행되어 일반 변수는 0으로 돌아갑니다.\n" +
         `이미 있는 파일 ${MEDIA}/rerun-variable.mp4`
     );
@@ -140,36 +102,19 @@ module.exports = (d, SEC) => {
       title: "재실행을 버티는 저장소, `st.session_state`",
       subtitle: "처음 한 번만 만들어 `st.session_state`에 두면, 재실행해도 값이 남아 있습니다.",
     });
-    const hRef = 0.3;
-    const h1 = H - hRef - 0.1;
-    const lw = 8.2;
-    d.code(s, {
-      x: M.L, y: T, w: lw, h: h1, file: "app.py", right: "바뀌는 줄을 노랗게 표시", focus: [3, 4, 5, 8, 10], size: 13.5, lh: 2, name: "코드 app.py",
-      lines: [
-        "import streamlit as st",
-        "",
-        "# 변경 ①: 아직 저장소에 없을 때(맨 처음 한 번만) 0으로 만들기",
-        'if "count" not in st.session_state:',
-        "    st.session_state.count = 0",
-        "",
-        'if st.button("더하기"):',
-        "    st.session_state.count += 1  # 변경 ②: 저장소 값 1 증가",
-        "",
-        'st.write("카운트:", st.session_state.count)  # 변경 ③: 저장소 값 출력',
-      ],
-    });
-    d.txt(s, "참고 정답: `examples/01_counter/session_counter.py`", { x: M.L, y: T + h1 + 0.1, w: lw, h: hRef, size: 13.5, color: K.slate, valign: "middle" });
-    const rx = M.L + lw + G;
-    d.placeholder(s, {
-      kind: "motion", id: "M1 2막", x: rx, y: T, w: M.R - rx, h: h1 + 0.1 + hRef,
-      title: "재실행해도 남는 값",
-      name: "`rerun-session-state`",
-      desc: "두 번째 실행부터 초기화 줄을 건너뛰어 `1 → 2 → 3`으로 쌓임",
-    });
+    editorBrowser(
+      s,
+      {
+        size: 16, focus: [3, 4, 7, 9], name: "코드 app.py",
+        lines: ["import streamlit as st", "", 'if "count" not in st.session_state:', "    st.session_state.count = 0", "", 'if st.button("더하기"):', "    st.session_state.count += 1", "", 'st.write("카운트:", st.session_state.count)'],
+      },
+      [{ button: "더하기" }, { count: 3 }], 8.0, { scale: 1.1 }
+    );
     s.addNotes(
       "(말로) 카운터 코드에서 세 군데만 바꿉니다.\n" +
       "[3-05 라이브코딩 2] 바뀌는 3곳: ① 아직 저장소에 없을 때(맨 처음 한 번만) 0으로 만들기 ② 저장소 값 1 증가 ③ 저장소 값 출력. 참고 정답: examples/01_counter/session_counter.py\n" +
-        "자리 표시 M1 2막(모션 도해 rerun-session-state): if \"count\" not in st.session_state: 조건 덕분에 두 번째 실행부터 초기화 줄을 건너뛰고 숫자가 1 → 2 → 3으로 누적된다. 핵심 문구 = st.session_state에 둔 값은 재실행해도 사라지지 않습니다.\n" +
+        "화면(2026-12-20 시안 B): 코드의 '# 변경 ①②③' 주석 세 줄은 빼고 노란 줄로 대신한다(주석은 말로). 오른쪽 브라우저는 세 번 누른 뒤 '카운트: 3'(그림). 참고 정답 줄과 코드 머리 '바뀌는 줄을 노랗게 표시'도 화면에서 뺌.\n" +
+        "자리 표시 M1 2막(모션 도해 rerun-session-state, 2026-12-20 시안 B로 화면의 자리 표시를 빼고 노트로. 영상을 띄워 보여 줄 수 있다): if \"count\" not in st.session_state: 조건 덕분에 두 번째 실행부터 초기화 줄을 건너뛰고 숫자가 1 → 2 → 3으로 누적된다. 핵심 문구 = st.session_state에 둔 값은 재실행해도 사라지지 않습니다.\n" +
         `이미 있는 파일 ${MEDIA}/rerun-session-state.mp4`
     );
   }
@@ -180,31 +125,22 @@ module.exports = (d, SEC) => {
     d.header(s, {
       kicker: "실험과 확인 · 직접 확인 2가지",
       title: "언제까지 기억하고 언제 지워질까?",
-      subtitle: "카운터를 몇 번 올려 둔 뒤 두 가지를 직접 해 봅니다.",
+      subtitle: "카운터를 몇 번 올려 둔 뒤 새로고침과 새 탭을 해 봅니다.",
     });
-    const gap = 0.22;
-    const h2 = 0.7, h3 = 1.08;
-    const h1 = H - h2 - h3 - gap * 2;
-    const cw = (M.W - G) / 2;
-    const cards = [
-      { no: 1, title: "브라우저 새로고침(`F5`)", body: "새 세션이 시작되므로 카운트가 `0`으로 돌아감", result: "카운트 → 0", tone: "red" },
-      { no: 2, title: "새 탭에서 `http://localhost:8501` 열기", body: "먼저 열어 둔 탭 숫자는 그대로 남고, 새 탭은 `0`부터 따로 셈", result: "탭마다 따로", tone: "blue" },
-    ];
-    cards.forEach((c, i) => {
-      const x = M.L + i * (cw + G);
-      d.box(s, { x, y: T, w: cw, h: h1 });
-      const bs = px(44);
-      s.addText([{ text: String(c.no), options: { fontSize: 18, bold: true, color: TINT.blue.fg } }], { shape: d.shapes.round, rectRadius: R.lg, x: x + 0.3, y: T + 0.3, w: bs, h: bs, fill: { color: TINT.blue.bg }, line: { type: "none" }, margin: 0, align: "center", valign: "middle" });
-      d.badge(s, c.result, { right: x + cw - 0.3, y: T + 0.3 + (bs - px(28)) / 2, tone: c.tone });
-      d.txt(s, [{ t: c.title, size: 18, bold: true, color: K.ink }, { t: c.body, size: 15, gap: 8 }], { x: x + 0.3, y: T + 0.3 + bs + 0.2, w: cw - 0.6, h: h1 - 0.3 - bs - 0.2 - 0.2, lh: 1.42 });
-    });
-    const y2 = T + h1 + gap;
-    d.keyStrip(s, { x: M.L, y: y2, w: M.W, h: h2, label: "세션(Session)", body: "브라우저 탭 하나가 앱에 접속해 있는 동안 유지되는 단위" });
-    d.callout(s, {
-      tone: "orange", label: "실험 뒤 할 일", x: M.L, y: y2 + h2 + gap, w: M.W, h: h3,
-      body: "새 탭은 닫고 원래 탭으로 돌아옵니다. 새로고침으로 `Always rerun`도 풀렸으므로, 다음에 저장했을 때 화면이 그대로면 오른쪽 위 `Always rerun`을 다시 누릅니다.",
-    });
-    s.addNotes("[3-06 실험과 확인] 수강생 직접 확인 2가지: ① 새로고침(F5) → 새 세션이 시작되어 카운트가 0 ② 새 탭 → 먼저 열어 둔 탭 숫자는 그대로, 새 탭은 0부터 따로. 세션(Session) = 브라우저 탭 하나가 앱에 접속해 있는 동안 유지되는 단위. 실험 뒤에는 새 탭을 닫고 원래 탭으로 돌아오며, Always rerun이 풀렸는지 확인한다.");
+    const cw = (M.W - G) / 2, ch = 0.42, bh = H - ch;
+    const cap = (x, text) => d.txt(s, text, { x, y: T, w: cw, h: 0.34, size: 15, bold: true, color: K.ink, valign: "middle" });
+    cap(M.L, "① 새로고침(F5)");
+    browser(s, M.L, T + ch, cw, bh, [{ button: "더하기" }, { count: 0 }], { scale: 1.1 });
+    const rx = M.L + cw + G;
+    cap(rx, "② 새 탭에서 localhost:8501");
+    const hh = (bh - 0.18) / 2;
+    browser(s, rx, T + ch, cw, hh, [{ button: "더하기" }, { count: 3 }], { scale: 0.72 });
+    browser(s, rx, T + ch + hh + 0.18, cw, hh, [{ button: "더하기" }, { count: 0 }], { scale: 0.72 });
+    s.addNotes(
+      "[3-06 실험과 확인] 수강생 직접 확인 2가지: ① 새로고침(F5) → 새 세션이 시작되어 카운트가 0 ② 새 탭 → 먼저 열어 둔 탭 숫자는 그대로, 새 탭은 0부터 따로. 세션(Session) = 브라우저 탭 하나가 앱에 접속해 있는 동안 유지되는 단위. 실험 뒤에는 새 탭을 닫고 원래 탭으로 돌아오며, Always rerun이 풀렸는지 확인한다.\n" +
+        "화면(2026-12-20 시안 B): 왼쪽 = 새로고침 뒤 카운트 0. 오른쪽 위 = 원래 탭(3 그대로), 오른쪽 아래 = 새 탭(0부터). 모두 그림.\n" +
+        "옛 화면(말로, 2026-12-20 시안 B로 화면에서 뺌): 옛 부제 '카운터를 몇 번 올려 둔 뒤 두 가지를 직접 해 봅니다.' / 카드 결과 배지 '카운트 → 0', '탭마다 따로' / 세션(Session) 띠 '브라우저 탭 하나가 앱에 접속해 있는 동안 유지되는 단위' / 실험 뒤 할 일 '새 탭은 닫고 원래 탭으로 돌아옵니다. 새로고침으로 Always rerun도 풀렸으므로, 다음에 저장했을 때 화면이 그대로면 오른쪽 위 Always rerun을 다시 누릅니다.'"
+    );
   }
 
   // ═════════ 3-07 Streamlit 기본 개념 핵심 요약 ═════════

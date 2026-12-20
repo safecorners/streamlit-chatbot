@@ -473,8 +473,8 @@ function createDeck({ title, subject }) {
       slide.addShape(SH_OVAL, { x: o.x + padX + i * px(17), y: o.y + (barH - px(10)) / 2, w: px(10), h: px(10), fill: { color: c }, line: { type: "none" } });
     });
     if (o.tab) {
-      lightTab(slide, o, title, barH);
-      return { barH, padX };
+      const tabR = lightTab(slide, o, title, barH);
+      return { barH, padX, tabR };
     }
     // 창 이름: 2026-12-19 사용자 요청으로 Pretendard. 줄 간격을 1.0으로 해야 글자가 색 점과 같은 높이에 온다(1.5면 남는 행간이 글자 위에 붙어 아래로 처짐).
     txt(slide, [{ t: [{ text: title, options: { fontSize: 11.5, fontFace: SANS, color: HEX.slate } }] }], { x: o.x + padX + px(64), y: o.y, w: o.w - padX * 2 - px(64), h: barH, valign: "middle", wrap: false, lh: 1.0 });
@@ -485,29 +485,71 @@ function createDeck({ title, subject }) {
    * o.tab: "py"(파란 py 아이콘, 파일 이름 + ✕, o.saved === false면 ●) 또는 "term"(검은 >_ 아이콘, 창 이름 굵게).
    */
   function lightTab(slide, o, title, barH) {
-    const py = o.tab === "py";
-    const color = py ? "3776AB" : HEX.ink;
+    // o.tab: "py" | "env"(설정 파일, 회색 env 아이콘) | "json"(노란 {} 아이콘, 2026-12-20 4-02 결과 상자) | "term". 2026-12-20 구간 4~8 코드 화면을 밝게 바꾸며 env를 더하고 탭 너비를 이름 길이에 맞춤.
+    const term = o.tab === "term", env = o.tab === "env", json = o.tab === "json";
+    const color = term ? HEX.ink : env ? HEX.slate : json ? "C98A00" : "3776AB";
+    const icon = term ? ">_" : env ? "env" : json ? "{}" : "py";
     const tx = o.x + px(80), ty = o.y + px(7), th = barH - px(7);
-    const tw = py ? 2.0 : 1.6;
+    const iw = term ? 0.34 : env ? 0.36 : 0.3, ih = 0.24, iy = ty + (th - ih) / 2 + px(1);
+    const nameW = term ? 0.9 : estWidth([{ text: `${title}  ✕`, options: { fontSize: 13, fontFace: MONO } }]) + 0.08;
+    const tw = Math.min(o.w - px(80) - 0.1, Math.max(term ? 1.6 : 2.0, 0.14 + iw + 0.12 + nameW + 0.12));
     box(slide, { x: tx, y: ty, w: tw, h: th + 0.02, fill: HEX.canvas, line: null, radius: 0 });
     slide.addShape(SH_RECT, { x: tx, y: ty, w: tw, h: px(3), fill: { color }, line: { type: "none" } });
-    const iw = py ? 0.3 : 0.34, ih = 0.24, iy = ty + (th - ih) / 2 + px(1);
     box(slide, { x: tx + 0.14, y: iy, w: iw, h: ih, fill: color, line: null, radius: R.xs });
-    txt(slide, [{ t: [{ text: py ? "py" : ">_", options: { fontSize: 9.5, fontFace: MONO, color: HEX.canvas, bold: true } }], align: "center" }], { x: tx + 0.14, y: iy, w: iw, h: ih, valign: "middle", align: "center", wrap: false, lh: 1.0 });
-    const name = py
+    txt(slide, [{ t: [{ text: icon, options: { fontSize: 9.5, fontFace: MONO, color: HEX.canvas, bold: true } }], align: "center" }], { x: tx + 0.14, y: iy, w: iw, h: ih, valign: "middle", align: "center", wrap: false, lh: 1.0 });
+    const name = !term
       ? [{ text: title, options: { fontSize: 13, fontFace: MONO, color: HEX.ink } }, o.saved === false ? { text: "  ●", options: { fontSize: 14, color: HEX.ink, bold: true } } : { text: "  ✕", options: { fontSize: 12, fontFace: MONO, color: HEX.steel } }]
       : [{ text: title, options: { fontSize: 13, fontFace: SANS, color: HEX.ink, bold: true } }];
     const nx = tx + 0.14 + iw + 0.12;
     txt(slide, [{ t: name }], { x: nx, y: ty + px(2), w: tx + tw - nx - 0.05, h: th, valign: "middle", wrap: false, lh: 1.0 });
+    return tx + tw;
   }
   /** 밝은 코드 창(2026-12-20 사용자 요청, 2-05에만 시험 적용): 밝은 터미널과 같은 틀, 코드는 위에서 한 줄쯤 띄우고 시작. 줄 번호·강조 줄은 쓰지 않는다. */
   function lightCode(slide, o) {
     const size = o.size || 15;
-    const { barH, padX } = lightChrome(slide, o, o.file || "app.py");
-    const lineIn = (size * 1.5) / 72;
-    const cy = o.y + barH + lineIn * 0.6;
-    const paras = o.lines.map((ln) => ({ t: pyTokens(ln, true).map((t) => ({ text: t.text, options: { fontSize: size, fontFace: MONO, color: t.color } })) }));
-    txt(slide, paras, { x: o.x + padX, y: cy, w: o.w - padX * 2, h: o.y + o.h - cy - px(10), valign: "top", lh: 1.5, wrap: false, name: o.name });
+    const lh = o.lh || 1.5;
+    // 탭 기본값(2026-12-20 구간 4~8): .env 꼴이면 env, 나머지는 py. tab: false면 탭 없이 이름만.
+    const file = o.file || "app.py";
+    if (o.tab === undefined) o = { ...o, tab: /^\.env/.test(file) ? "env" : "py" };
+    if (o.tab === false) o = { ...o, tab: undefined };
+    const { barH, tabR } = lightChrome(slide, o, file);
+    const padX = px(18); // 글자 여백은 어두운 상자와 같게(창 단추 여백 px(22)보다 좁게)
+    if (o.right) txt(slide, [{ t: [{ text: o.right, options: { fontSize: 11.5, fontFace: SANS, color: HEX.slate } }], align: "right" }], { x: Math.max(tabR || o.x + o.w / 2, o.x + o.w / 2), y: o.y, w: o.x + o.w - padX - Math.max(tabR || o.x + o.w / 2, o.x + o.w / 2), h: barH, valign: "middle", align: "right", wrap: false, lh: 1.0 });
+    const lineIn = (size * lh) / 72;
+    const cy = o.y + barH + Math.min((size * 1.5 / 72) * 0.6, px(16));
+    const need = cy - o.y + o.lines.length * lineIn + px(10);
+    if (need > o.h + 0.02) warn(`코드 카드 높이 부족: 필요 ${need.toFixed(2)} > ${o.h.toFixed(2)}in`);
+    // 강조 줄(2026-12-20 구간 3 B안): 글자 밑에 연한 노란 띠 + 왼쪽 진한 막대. 그림으로 맞춘 위치라 0.03in 내림.
+    (o.focus || []).forEach((n) => {
+      const y = cy + (n - 1) * lineIn + 0.03;
+      slide.addShape(SH_RECT, { x: o.x + 0.012, y, w: o.w - 0.024, h: lineIn, fill: { color: "F5C400", transparency: 82 }, line: { type: "none" } });
+      slide.addShape(SH_RECT, { x: o.x + 0.012, y, w: px(3), h: lineIn, fill: { color: "E0A800" }, line: { type: "none" } });
+    });
+    // 줄 번호(2026-12-20 사용자: 어두운 코드 상자에 있던 줄 번호가 밝은 편집기에서 없어짐). numbers: false면 그리지 않는다. start·nums는 어두운 상자와 같다.
+    const label = (i) => (o.nums ? String(o.nums[i] ?? "") : String((o.start || 1) + i)) || " ";
+    const numW = o.numbers === false ? 0 : Math.max(...o.lines.map((_, i) => estWidth([{ text: label(i), options: { fontSize: size, fontFace: MONO } }]))) + 0.06;
+    const gapN = numW ? size / 72 * 0.9 : 0;
+    if (numW) {
+      const nums = o.lines.map((_, i) => ({ t: [{ text: label(i), options: { fontSize: size, fontFace: MONO, color: HEX.steel } }], align: "right" }));
+      txt(slide, nums, { x: o.x + padX, y: cy, w: numW, h: o.lines.length * lineIn, valign: "top", lh, wrap: false });
+    }
+    // 색: plain이면 잉크색 한 가지, 독스트링("""…""") 안쪽 줄은 문자열 색(어두운 상자와 같은 규칙).
+    let inDoc = false;
+    const colored = o.lines.map((ln) => {
+      if (o.plain) return [{ text: ln || " ", color: LIGHT_SYN.text }];
+      const q = ln.indexOf('"""');
+      const h = ln.indexOf("#");
+      const opens = q >= 0 && (h < 0 || q < h) && (ln.split('"""').length - 1) % 2 === 1;
+      if (inDoc || opens) {
+        const wasIn = inDoc;
+        if (opens) inDoc = !inDoc;
+        if (wasIn || opens) return [{ text: ln || " ", color: LIGHT_SYN.str }];
+      }
+      return pyTokens(ln, true);
+    });
+    const paras = colored.map((toks) => ({ t: toks.map((t) => ({ text: t.text, options: { fontSize: size, fontFace: MONO, color: t.color } })) }));
+    const tx = o.x + padX + numW + gapN;
+    txt(slide, paras, { x: tx, y: cy, w: o.x + o.w - padX - tx, h: o.lines.length * lineIn, valign: "top", lh, wrap: false, name: o.name });
   }
   function lightTerminal(slide, o) {
     const size = o.size || 15;

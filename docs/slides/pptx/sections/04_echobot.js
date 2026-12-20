@@ -1,43 +1,41 @@
 "use strict";
 /** 4 에코봇 (4-01 ~ 4-07) */
+const path = require("path");
 const { T, T0, B, H, G } = require("./area");
+const { makeBrowser } = require("./browser");
+const { relAlt } = require("../lib");
+const CAP = path.join(__dirname, "..", "assets", "captures");
 
 module.exports = (d, SEC) => {
-  const { K, M } = d;
+  const { K, M, px } = d;
+  const { browser } = makeBrowser(d);
 
   // ═════════ 4-01 컴포넌트 소개: chat_message와 chat_input ═════════
+  // 2026-12-20 사용자 요청("화면 스샷이 있음 괜찮을듯?") → 시안 셋 중 B: 컴포넌트마다 코드와 브라우저 캡처(뒤에 캡처 위, 코드 아래로 바꿈).
+  // 두 카드의 설명 글은 노트로 옮김. 말풍선 코드는 캡처와 맞추려고 "assistant" 말풍선을 더함.
   {
     const s = d.slide("4-01", "CONTENT", SEC);
-    d.header(s, { kicker: "컴포넌트 소개", title: "채팅 컴포넌트" });
-    const cw = (M.W - G) / 2;
-    const ch = B - T0;
-    const hc = 1.5;
+    d.header(s, { kicker: "컴포넌트 소개", title: "채팅 컴포넌트", subtitle: "`st.chat_message`는 말풍선, `st.chat_input`은 입력창을 그립니다." });
+    const cw = (M.W - G) / 2, hc = 2.05, gap = 0.25, BAR = px(40);
+    // 2026-12-20 사용자 요청("그림이 위로 글이 아래로"): 위 브라우저 캡처, 아래 코드
+    const bh = B - T - hc - gap, by = T, cy = T + bh + gap;
     [
-      {
-        label: "말풍선", tone: "blue",
-        body: [
-          { t: "`st.chat_message`", size: 26, bold: true },
-          { t: "아이콘이 붙은 말풍선 컨테이너", size: 19, gap: 14 },
-          { t: "`\"user\"`는 사용자 쪽, `\"assistant\"`는 챗봇 쪽 말풍선", size: 16, color: K.slate, gap: 8 },
-        ],
-        code: ['with st.chat_message("user"):', '    st.markdown("안녕?")'],
-      },
-      {
-        label: "입력창", tone: "violet",
-        body: [
-          { t: "`st.chat_input`", size: 26, bold: true },
-          { t: "평소에는 `None`, 글을 입력하고 `Enter`를 친 실행에서만 입력한 문자열을 돌려줍니다", size: 19, gap: 14 },
-          { t: "`:=` 왈러스 연산자: 값을 받으면서 바로 검사", size: 16, color: K.slate, gap: 8 },
-        ],
-        code: ['if prompt := st.chat_input("메시지 입력"):', "    st.markdown(prompt)"],
-      },
+      { code: ['with st.chat_message("user"):', '    st.markdown("안녕?")', 'with st.chat_message("assistant"):', '    st.markdown("안녕?")'], shot: "4-01-message.png", r: 840 / 285, name: "말풍선" },
+      { code: ['if prompt := st.chat_input("메시지 입력"):', "    st.markdown(prompt)"], shot: "4-01-input.png", r: 840 / 140, name: "입력창", bottom: true },
     ].forEach((c, i) => {
       const x = M.L + i * (cw + G);
-      d.card(s, { x, y: T0, w: cw, h: ch, label: c.label, tone: c.tone, pad: 0.35, lh: 1.4, body: c.body });
-      d.code(s, { x: x + 0.35, y: B - 0.35 - hc, w: cw - 0.7, h: hc, file: "예시", numbers: false, size: 14.5, lines: c.code, name: `코드 예시 ${i + 1}` });
+      d.code(s, { light: true, x, y: cy, w: cw, h: hc, file: "app.py", numbers: false, size: 15, lines: c.code, name: `코드 ${c.name}` });
+      browser(s, x, by, cw, bh, []);
+      // 캡처는 칸 안에 비율 그대로. 말풍선은 가운데, 입력창은 실제 화면처럼 창 맨 아래에(2026-12-20 사용자 지적: chat_input은 코드 위치와 상관없이 화면 하단에 붙음)
+      const fx = x + 0.25, fy = by + BAR + 0.2, fw = cw - 0.5, fh = bh - BAR - 0.4;
+      let iw = fw, ih = fw / c.r;
+      if (ih > fh) { ih = fh; iw = fh * c.r; }
+      const file = path.join(CAP, c.shot);
+      s.addImage({ path: file, altText: relAlt(file), x: fx + (fw - iw) / 2, y: c.bottom ? fy + fh - ih : fy + (fh - ih) / 2, w: iw, h: ih });
     });
     s.addNotes(
-      "[4-01 컴포넌트 소개] 채팅 화면을 만드는 두 컴포넌트. st.chat_message(\"user\" / \"assistant\")는 아이콘이 붙은 말풍선 컨테이너로, with 블록 안에 쓴 내용이 말풍선 안에 그려진다. st.chat_input(...)은 입력창으로, 평소에는 None이고 글을 입력하고 Enter를 친 실행에서만 입력한 문자열을 돌려준다. if prompt := st.chat_input(...)의 :=(왈러스 연산자)는 값을 prompt에 담으면서 바로 if로 검사한다.\n" +
+      "[4-01 컴포넌트 소개] 화면 캡처: assets/captures/4-01-message.png, 4-01-input.png. 이 장의 예시 코드와 같은 작은 앱을 2026-12-20 맥 브라우저(좁은 창)에서 실제로 띄워 찍었다.\n" +
+        "핵심(말로, 화면에는 없음, 2026-12-20 카드에서 옮김): 채팅 화면을 만드는 두 컴포넌트. st.chat_message(\"user\" / \"assistant\")는 아이콘이 붙은 말풍선 컨테이너로, with 블록 안에 쓴 내용이 말풍선 안에 그려진다. st.chat_input(...)은 입력창으로, 평소에는 None이고 글을 입력하고 Enter를 친 실행에서만 입력한 문자열을 돌려준다. 입력창은 코드에서 어디에 쓰든 화면 맨 아래에 붙는다(그래서 캡처도 창 아래에 둠, 2026-12-20 사용자 지적). if prompt := st.chat_input(...)은 값을 prompt에 담으면서 바로 if로 검사한다. 두 줄로 풀면 prompt = st.chat_input(\"메시지 입력\") 다음 줄에 if prompt: 와 같다(2026-12-20 이름 대신 두 줄 풀이로 바꿈).\n" +
         "다음 장(4-02)에서 이 두 컴포넌트로 app.py를 직접 작성한다."
     );
   }
@@ -50,7 +48,7 @@ module.exports = (d, SEC) => {
       title: "화면 UI 구성",
       subtitle: "`examples/02_echobot/echobot.py`",
     });
-    d.code(s, {
+    d.code(s, { light: true,
       x: M.L, y: T, w: M.W, h: H, file: "app.py", size: 15.5, name: "코드 app.py",
       lines: [
         "import streamlit as st",
@@ -84,7 +82,7 @@ module.exports = (d, SEC) => {
       subtitle: "`session_state`에 빈 목록 `messages`를 추가합니다.",
     });
     const hc = 2.15;
-    d.code(s, {
+    d.code(s, { light: true,
       x: M.L, y: T, w: M.W, h: hc, file: "app.py", right: "더한 줄을 노랗게 표시", start: 7, size: 17, focus: [1, 2], name: "코드 app.py",
       lines: [
         'if "messages" not in st.session_state:',
@@ -94,8 +92,8 @@ module.exports = (d, SEC) => {
       ],
     });
     const y2 = T + hc + G;
-    d.code(s, {
-      x: M.L, y: y2, w: M.W, h: B - y2, file: "messages에 쌓일 모양", numbers: false, plain: true, size: 18, name: "코드 messages 모양",
+    d.code(s, { light: true,
+      x: M.L, y: y2, w: M.W, h: B - y2, file: "messages에 쌓일 모양", tab: "json", numbers: false, size: 18, name: "코드 messages 모양",
       lines: [
         "[",
         '    {"role": "user", "content": "안녕"},',
@@ -117,9 +115,9 @@ module.exports = (d, SEC) => {
     d.header(s, {
       kicker: "직접 작성: app.py · 라이브코딩 3",
       title: "대화 추가하기",
-      subtitle: "사용자 글과 챗봇 답을 `messages`에 차례로 저장합니다.",
+      subtitle: "입력한 글과 챗봇의 답을 대화 목록 `messages`에 차례로 저장합니다.",
     });
-    d.code(s, {
+    d.code(s, { light: true,
       x: M.L, y: T, w: M.W, h: H, file: "app.py", right: "더한 줄을 노랗게 표시", start: 10, size: 16, focus: [2, 9], name: "코드 app.py",
       lines: [
         'if prompt := st.chat_input("따라쟁이에게 물어보기"):',
@@ -150,7 +148,7 @@ module.exports = (d, SEC) => {
       subtitle: "화면이 다시 실행돼도 앞선 대화가 남도록, 저장된 대화를 다시 그립니다.",
     });
     // 2026-12-10 사용자 요청으로 실행 확인 상자를 지우고(말로) 코드를 키움
-    d.code(s, {
+    d.code(s, { light: true,
       x: M.L, y: T, w: M.W, h: H, file: "app.py", right: "더한 줄을 노랗게 표시", start: 7, size: 18, lh: 1.6, focus: [5, 6, 7], name: "코드 app.py",
       lines: [
         'if "messages" not in st.session_state:',
@@ -177,8 +175,8 @@ module.exports = (d, SEC) => {
   {
     const s = d.slide("4-06", "CONTENT", SEC);
     d.header(s, { kicker: "직접 작성: app.py · 전체 코드", title: "에코봇 전체 코드" });
-    d.code(s, {
-      x: M.L, y: T0, w: M.W, h: B - T0, file: "app.py  ·  참고 정답 examples/02_echobot/echobot.py", size: 11, lh: 1.25, name: "코드 app.py 전체",
+    d.code(s, { light: true,
+      x: M.L, y: T0, w: M.W, h: B - T0, file: "examples/02_echobot/echobot.py", size: 11, lh: 1.25, name: "코드 echobot.py 전체", // 2026-12-20 사용자 요청: 탭을 참고 정답 경로로
       lines: [
         "import streamlit as st",
         "",
