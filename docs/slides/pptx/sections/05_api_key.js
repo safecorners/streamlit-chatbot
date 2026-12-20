@@ -35,7 +35,8 @@ module.exports = (d, SEC) => {
     });
     const hc = 1.6;
     d.code(s, { light: true,
-      x: M.L, y: T, w: M.W, h: hc, file: "환경 변수 한 개", tab: "env", numbers: false, plain: true, size: 28, name: "코드 환경 변수 예시",
+      x: M.L, y: T, w: M.W, h: hc, file: ".env", tab: "env", // 2026-12-20 사용자 요청: 탭 이름 "환경 변수 한 개" → ".env"
+      numbers: false, plain: true, size: 28, name: "코드 환경 변수 예시",
       lines: ["GEMINI_API_KEY=AQ.Ab8RN6I***************"],
     });
     const y2 = T + hc + G;
