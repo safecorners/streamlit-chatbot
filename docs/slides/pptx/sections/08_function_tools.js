@@ -31,7 +31,7 @@ module.exports = (d, SEC) => {
     // 2026-12-10 사용자 요청: 코드 설명 → 실행 명령 순서(명령 상자는 코드 아래). 확인 상자는 지우고 말로 한다.
     const ht = 0.95; // 밝은 터미널 머리 띠만큼 조금 키움(2026-12-19). 위 코드 카드가 3.75in 넘게 필요해 사이를 0.15로
     const h2 = B - T - ht - 0.15;
-    d.code(s, {
+    d.code(s, { light: true,
       x: M.L, y: T, w: M.W, h: h2, file: "palette.py", start: 23, size: 18, lh: 1.75, focus: [2, 6], name: "코드 palette.py",
       lines: [
         'if st.button("하늘색"):',
@@ -61,8 +61,8 @@ module.exports = (d, SEC) => {
     d.header(s, { kicker: "라이브코딩 해설 · 2단계 함수 설명", title: "인공지능이 함수를 이해하는 방법" });
     const h1 = B - T0;
     const lw = 7.4;
-    d.code(s, {
-      x: M.L, y: T0, w: lw, h: h1, file: "function_tools.py", start: 31, size: 15, lh: 1.6, focus: [1, 2, 3, 4, 5, 6, 7], name: "코드 function_tools.py",
+    d.code(s, { light: true,
+      x: M.L, y: T0, w: lw, h: h1, file: "function_tools.py", start: 31, size: 14.8, lh: 1.6, focus: [1, 2, 3, 4, 5, 6, 7], name: "코드 function_tools.py",
       lines: [
         "def change_color(hex_code: str) -> dict:",
         '    """',
@@ -105,7 +105,7 @@ module.exports = (d, SEC) => {
   {
     const s = d.slide("8-04", "CONTENT", SEC);
     d.header(s, { kicker: "라이브코딩 해설 · 3단계 함수 연결", title: "함수 연결", subtitle: "`config`에 `tools=[change_color]`를 연결합니다." });
-    d.code(s, {
+    d.code(s, { light: true,
       x: M.L, y: T, w: M.W, h: H, file: "function_tools.py", start: 46, size: 17, lh: 1.45, focus: [6, 7, 8, 9, 10], name: "코드 function_tools.py",
       lines: [
         'if "chat_session" not in st.session_state:',
@@ -169,7 +169,7 @@ module.exports = (d, SEC) => {
   {
     const s = d.slide("8-06", "CONTENT", SEC);
     d.header(s, { kicker: "라이브코딩 해설 · 4단계 빌드업 (2/2)", title: "함수 호출 과정 보여 주기", subtitle: "대화 기록에 함수 호출·실행 상자(`st.status`)를 표시합니다." });
-    d.code(s, {
+    d.code(s, { light: true,
       x: M.L, y: T, w: M.W, h: H, file: "function_tools.py", start: 60, size: 17, lh: 1.5, focus: [6, 7, 8, 9, 10, 11], name: "코드 function_tools.py",
       lines: [
         "for content in st.session_state.chat_session.get_history():",
@@ -199,7 +199,7 @@ module.exports = (d, SEC) => {
       title: "화면 다시 그리기",
       subtitle: "함수 호출과 응답은 사용자 입력 없이 진행되므로, 그 과정을 보이려면 `st.rerun()`으로 직접 다시 그립니다.",
     });
-    d.code(s, {
+    d.code(s, { light: true,
       x: M.L, y: T, w: M.W, h: H, file: "function_tools.py", start: 73, size: 19, lh: 1.6, focus: [9], name: "코드 function_tools.py",
       lines: [
         'if prompt := st.chat_input("챗봇에게 물어보기"):',
