@@ -65,7 +65,7 @@ module.exports = (d, SEC) => {
     },
     {
       id: "1-04", n: 2, title: "저장할 폴더 고르기",
-      subtitle: "`C:\\projects` 폴더를 만들어 고르고 **[리포지토리 대상으로 선택]** 클릭",
+      subtitle: "`C:\\projects` 폴더를 만들어 고르고 **[리포지토리 대상으로 선택(Select as Repository Destination)]** 클릭",
       caption: "C:\\projects  →  C:\\projects\\streamlit-chatbot",
       ph: ["위치를 고르는 창에서 C:\\에 projects 폴더를 만들어 고른 모습", "[리포지토리 대상으로 선택] 단추"],
       notes:
@@ -85,9 +85,9 @@ module.exports = (d, SEC) => {
     {
       id: "1-06", n: 4, title: "권장 확장 설치",
       subtitle: "오른쪽 아래 권장 확장 알림이 뜨면 **설치(Install)** 클릭",
-      caption: "Python 확장",
-      ph: ["오른쪽 아래 권장 확장 설치 알림", "(Python 확장)"],
-      notes: "말로: 권장 확장은 Python 확장이다. 알림을 놓쳤으면 왼쪽 [확장(Extensions)]에서 Python을 찾아 설치한다.",
+      caption: "Python 확장 · 한국어 언어 팩",
+      ph: ["오른쪽 아래 권장 확장 설치 알림", "(Python 확장 · 한국어 언어 팩)"],
+      notes: "말로: 권장 확장은 Python 확장과 한국어 언어 팩이다(2026-12-21 언어 팩 추가). 첫 실행 때 언어 팩 알림을 놓친 사람도 여기서 설치되고, 처음 설치했으면 다시 시작한다. 알림을 놓쳤으면 왼쪽 [확장(Extensions)]에서 Python을 찾아 설치한다.",
     },
     {
       id: "1-07", n: 5, title: "터미널 열기", // 2026-12-19 사용자 요청: 체크포인트 배지 뺌(다섯 장 모두)

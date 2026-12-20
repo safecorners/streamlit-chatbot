@@ -114,7 +114,7 @@ Git은 코드가 바뀐 내용을 기록하는 프로그램입니다. 여기서�
 3. 저장할 위치를 고르는 창이 열리면 `C:\`로 가서 `projects` 폴더를 만들거나 고르고, [리포지토리 대상으로 선택(Select as Repository Destination)]을 누릅니다. `C:\projects\streamlit-chatbot` 폴더가 생깁니다.
 4. 복제가 끝나고 열겠느냐고 물으면 [열기(Open)]를 누릅니다. 알림을 놓쳤으면 [파일(File)] → [폴더 열기(Open Folder)]로 `C:\projects\streamlit-chatbot` 폴더를 엽니다.
 5. 이 폴더의 작성자를 신뢰하는지 물으면 신뢰한다(Yes, I trust the authors)를 고릅니다. 묻는 창 대신 위쪽에 제한 모드(Restricted Mode) 띠가 보이면 띠에서 폴더를 신뢰하도록 바꿉니다. 신뢰하지 않으면 터미널이 열리지 않거나 Python 확장이 꺼집니다.
-6. 권장 확장을 설치하겠느냐는 알림이 나오면 설치합니다. Python 확장이 설치됩니다.
+6. 권장 확장을 설치하겠느냐는 알림이 나오면 설치합니다. Python 확장과 한국어 언어 팩이 설치됩니다. 언어 팩을 처음 설치했으면 VS Code를 다시 시작합니다.
 7. 단축키 Ctrl + `를 누르거나 상단 메뉴에서 [터미널(Terminal)] → [새 터미널(New Terminal)]을 눌러 터미널을 엽니다. 아래 명령은 모두 이 터미널에 입력합니다.
 
 확인: VS Code 왼쪽 탐색기(Explorer)에 `README.md`와 `pyproject.toml`이 바로 보이면 됩니다.
