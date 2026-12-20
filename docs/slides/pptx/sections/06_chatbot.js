@@ -76,13 +76,12 @@ module.exports = (d, SEC) => {
       title: "환경 변수 설정",
       subtitle: "`load_dotenv()`로 `.env`를 읽어 두고, `os.getenv()`에 이름을 넣어 값을 꺼냅니다. (4~5행, 15~16행)",
     });
-    const h1 = H;
-    const lw = 6.2;
-    const he = 1.05;
-    d.code(s, { light: true, x: M.L, y: T, w: lw, h: he, file: ".env", size: 14, numbers: false, plain: true, lines: ["GEMINI_API_KEY=AQ.Ab8RN6I***************"], name: "코드 .env" });
-    const yc = T + he + 0.18;
+    // 2026-12-20 사용자 요청("옆의 설명은 필요 없어 보이는데"): 오른쪽 단계 카드 셋을 빼고 코드를 화면 너비로 키움. 카드 글은 노트로.
+    // 같은 날 사용자 요청("구조를 바꿀께 .env 탭은 없애"): .env 상자도 빼고 chatbot.py 코드만 남김. .env 한 줄은 노트로.
+    // 같은 날 사용자 요청: 코드 글자 20, 아래에 두 줄 설명 → 시안 A~E 중 E(창 안 패널)+불릿을 거쳐 D(코드 아래 회색 목록 상자)로 정함.
+    const hc = 3.0;
     d.code(s, { light: true,
-      x: M.L, y: yc, w: lw, h: T + h1 - yc, file: "chatbot.py", size: 14, focus: [4, 5], name: "코드 chatbot.py",
+      x: M.L, y: T, w: M.W, h: hc, file: "chatbot.py", size: 20, focus: [4, 5], name: "코드 chatbot.py",
       nums: [4, 5, "⋮", 15, 16],
       lines: [
         "import os",
@@ -92,19 +91,17 @@ module.exports = (d, SEC) => {
         '    api_key = os.getenv("GEMINI_API_KEY")',
       ],
     });
-    const rx = M.L + lw + G;
-    const rw = M.R - rx;
-    const gap = 0.13;
-    const hsi = (h1 - gap * 2) / 3;
-    const items = [
-      { main: "`.env` 파일", sub: ["`이름=값` 꼴로 키를 적어 둔 파일", "(구간 5에서 만듦)"] },
-      { main: "`load_dotenv()`", sub: ["`.env`를 읽어 환경 변수로 올려 둠", "(`python-dotenv` 패키지)"] },
-      { main: "`os.getenv(\"GEMINI_API_KEY\")`", sub: ["이름으로 값을 꺼냄", "없으면 `None`"] },
-    ];
-    items.forEach((it, i) => d.step(s, { no: i + 1, x: rx, y: T + i * (hsi + gap), w: rw, h: hsi, ...it }));
+    // 코드 아래 회색 목록 상자: 불릿 두 줄
+    const y2 = T + hc + G, h2 = B - y2;
+    d.box(s, { x: M.L, y: y2, w: M.W, h: h2, fill: HEX.surface, line: null, radius: R.lg });
+    d.txt(s, [
+      { t: "•  `load_dotenv()` : `.env` 파일에서 환경 변수를 불러옵니다.", size: 20 },
+      { t: "•  `os.getenv()` : 특정 환경 변수를 변수에 저장합니다.", size: 20, gap: 10 },
+    ], { x: M.L + 0.4, y: y2, w: M.W - 0.8, h: h2, valign: "middle", lh: 1.5, codeBg: HEX.canvas });
     s.addNotes(
       "핵심(말로, 화면에는 없음): os.getenv()에 넣는 이름은 .env에 적은 이름(GEMINI_API_KEY)과 똑같아야 합니다.\n" +
-        "[6-03 빌드업 2] examples/03_chatbot/chatbot.py 4~5행(가져오기)과 15~16행(get_client() 함수 안). .env 상자의 키는 뒷부분을 가린 예시다.\n" +
+        "핵심(말로, 화면에는 없음, 2026-12-20 오른쪽 카드에서 옮김): ① .env 파일 = 이름=값 꼴로 키를 적어 둔 파일(구간 5에서 만듦) ② load_dotenv() = .env를 읽어 환경 변수로 올려 둠(python-dotenv 패키지) ③ os.getenv(\"GEMINI_API_KEY\") = 이름으로 값을 꺼냄, 없으면 None.\n" +
+        "[6-03 빌드업 2] examples/03_chatbot/chatbot.py 4~5행(가져오기)과 15~16행(get_client() 함수 안). .env에는 GEMINI_API_KEY=AQ.Ab8RN6I*************** 꼴의 한 줄이 들어 있다(뒷부분을 가린 예시, 2026-12-20 화면의 .env 상자를 빼고 노트로 옮김).\n" +
         "말로: 환경 변수는 구간 5의 5-02에서 본 '이름=값' 설정이다. load_dotenv()는 python-dotenv 패키지의 함수로, 프로젝트 맨 위의 .env를 읽어 그 줄들을 환경 변수로 올려 둔다. os.getenv(\"GEMINI_API_KEY\")는 그 이름의 값을 문자열로 꺼내고, 이름이 없으면 None을 돌려준다. 그래서 다음 장의 if not api_key: 가 '키 없음'을 알아챌 수 있다.\n" +
         "흔한 실수: .env가 README.md 옆(프로젝트 맨 위)이 아닌 곳에 있거나, 이름 철자가 다르면(GEMINI_API_KEY) None이 된다."
     );

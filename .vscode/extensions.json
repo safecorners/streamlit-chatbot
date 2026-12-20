@@ -1,5 +1,6 @@
 {
     "recommendations": [
-        "ms-python.python"
+        "ms-python.python",
+        "MS-CEINTL.vscode-language-pack-ko"
     ]
 }
