@@ -233,6 +233,27 @@ module.exports = (d, SEC) => {
       s.addShape(d.shapes.rect, { x: bx + r / 2 - 0.005, y: by + r * 1.25, w: 0.01, h: 0.4, fill: { color: HEX.stone }, line: { type: "none" } });
     });
   };
+  // 윈도우 11 방화벽 허용 창을 그린다(2026-12-21 사용자 요청). 문구는 웹에서 찾은 한국어 창 그림과 같고, 앱 이름만 Python으로 바꿨다. 게시자 줄은 실제 값을 몰라 넣지 않는다.
+  const firewallDialog = (s, x, y, w, h) => {
+    d.box(s, { x, y, w, h, fill: HEX.appChrome, line: HEX.hairline, radius: R.xl });
+    const dw = 5.6, dh = h - 0.5, dx = x + (w - dw) / 2, dy = y + 0.25, pad = 0.35, iw = dw - pad * 2, foot = 0.98;
+    d.box(s, { x: dx, y: dy, w: dw, h: dh, fill: HEX.canvas, line: HEX.borderStrong, radius: R.md });
+    line1(s, [sansR("Windows 보안", 13, HEX.slate)], { x: dx + pad, y: dy + 0.2, w: iw, h: 0.3 });
+    d.txt(s, [{ t: [sansR("공용 및 프라이빗 네트워크에서 이 앱에 액세스하도록 허용하시겠습니까?", 21, HEX.ink, true)] }], { x: dx + pad, y: dy + 0.6, w: iw, h: 0.85, lh: 1.3 });
+    d.txt(s, [{ t: [sansR("모든 공용 네트워크와 개인 네트워크에서 Python의 일부 기능이 차단되었습니다.", 14, HEX.slate)] }], { x: dx + pad, y: dy + 1.6, w: iw, h: 0.6, lh: 1.4 });
+    const is = 0.42, iy = dy + 2.32;
+    d.box(s, { x: dx + pad, y: iy, w: is, h: is, fill: HEX.cloudBlue, line: null, radius: R.sm });
+    line1(s, [monoR("py", 13, HEX.canvas, true)], { x: dx + pad, y: iy, w: is, h: is, align: "center" });
+    line1(s, [sansR("Python", 17, HEX.ink, true)], { x: dx + pad + is + 0.16, y: iy, w: 3, h: is });
+    line1(s, [sansR("더 많이 표시", 13, HEX.cloudBlue)], { x: dx + pad, y: iy + is + 0.1, w: 3, h: 0.28 });
+    // 아래 버튼 줄. 누를 [허용]만 노란 바탕과 굵은 테두리로 짚는다.
+    const fy = dy + dh - foot, bh = 0.52, gap = 0.18, bw = (iw - gap) / 2, by = fy + (foot - bh) / 2;
+    s.addShape(d.shapes.rect, { x: dx, y: fy, w: dw, h: 0.01, fill: { color: HEX.hairline }, line: { type: "none" } });
+    d.box(s, { x: dx + pad, y: by, w: bw, h: bh, fill: TINT.yellow.bg, line: HEX.brandRed, lineW: 2.25, radius: R.sm, name: "허용 버튼" });
+    line1(s, [sansR("허용", 17, HEX.ink, true)], { x: dx + pad, y: by, w: bw, h: bh, align: "center" });
+    d.box(s, { x: dx + pad + bw + gap, y: by, w: bw, h: bh, fill: HEX.surface, line: HEX.borderStrong, radius: R.sm });
+    line1(s, [sansR("취소", 17, HEX.slate)], { x: dx + pad + bw + gap, y: by, w: bw, h: bh, align: "center" });
+  };
   {
     const s = d.slide("2-07", "CONTENT", SEC);
     d.header(s, {
@@ -280,19 +301,18 @@ module.exports = (d, SEC) => {
     d.header(s, {
       kicker: `${RUN_KICK} (2/3)`,
       title: "방화벽 창이 뜨면 허용하기",
-      subtitle: "Windows 보안 경고 창이 뜨면 [액세스 허용(Allow access)]을 누릅니다.", // 2026-12-20 사용자 요청: 오른쪽 단계 두 개를 부제에 넣음(문구는 내가 정함)
+      subtitle: "Windows 보안 창이 뜨면 **[허용]** 또는 **[액세스 허용(Allow access)]**을 누릅니다.", // 2026-12-21 사용자 결정: 새 창([허용])과 예전 창([액세스 허용])을 모두 적음. 2026-12-20: 오른쪽 단계 두 개를 부제에 넣음
     });
-    d.placeholder(s, {
-      kind: "capture", x: M.L, y: T, w: M.W, h: H,
-      title: "윈도우 화면 캡처: 방화벽 허용 창",
-      desc: "uv run streamlit run app.py 첫 실행 때 뜨는 Windows 보안 경고 창과 [액세스 허용] 버튼(윈도우 리허설 때 찍음)",
-    });
+    firewallDialog(s, M.L, T, M.W, H);
     s.addNotes(
       "[2-08 환경 설정 5단계(이어서): 방화벽 창이 뜨면 허용하기 (2/3)] (2026-12-20 사용자 요청으로 옛 2-07을 나눈 둘째 장. 제목·부제는 내가 정함)\n" +
         "핵심(말로, 화면에는 없음, 2026-12-20 사용자 요청으로 오른쪽 단계 두 개를 부제에 넣으며 옮김): 옛 부제 '처음 실행할 때 윈도우가 네트워크 사용을 묻습니다.' / 창이 보이지 않으면 작업 표시줄을 확인.\n" +
         "말로: 파이썬이 처음으로 네트워크 포트(8501)를 열 때 윈도우가 묻는다. 허용하지 않아도 이 컴퓨터 브라우저에서는 보통 열리지만, 수업에서는 허용으로 통일한다.\n" +
-        "확인 필요(윈도우 리허설): 창 이름 'Windows 보안 경고', 버튼 이름 '액세스 허용(Allow access)', 창이 다른 창 뒤에 숨어 작업 표시줄에서 깜박이는지.\n" +
-        "자리 표시(화면 캡처): 윈도우 리허설 때 찍는다. 방화벽 허용 창과 [액세스 허용] 버튼."
+        "말로: 윈도우 버전에 따라 창이 두 가지다. ① 새 창(화면 그림): 이름 'Windows 보안', 버튼 [허용] / [취소]. ② 예전 창: 이름 'Windows 보안 경고', 문구 'Windows Defender 방화벽에서 이 앱의 일부 기능을 차단했습니다.', 개인·공용 네트워크 체크 상자, 버튼 [액세스 허용(A)] / [취소]. 예전 창은 체크 상자를 그대로 두고 [액세스 허용]을 누른다.\n" +
+        "말로: [취소]를 누르면 차단 규칙이 만들어진다. 이 컴퓨터의 localhost:8501은 보통 열리므로 수업은 그대로 이어 간다.\n" +
+        "확인 필요(윈도우 리허설): 어느 창이 뜨는지, 앱 이름이 Python으로 나오는지, 창이 다른 창 뒤에 숨어 작업 표시줄에서 깜박이는지, 수업 PC 계정이 관리자인지(관리자가 아니면 무엇을 눌러도 차단 규칙이 만들어진다. Microsoft 문서).\n" +
+        "화면의 창은 그림이다(2026-12-21 사용자 요청). 웹에서 찾은 한국어 창 그림의 문구를 따라 그렸고 앱 이름만 Python으로 바꿨다. 리허설 때 실제 창을 찍어 바꾼다.\n" +
+        "출처: 새 창 https://uppogalxy.co.kr (공용 및 프라이빗 네트워크 알림 오류 조치방법, 2025) / 예전 창 https://learn.microsoft.com/ko-kr/answers/questions/3721703/window-defender (2020, 윈도우 10) / 규칙 https://learn.microsoft.com/en-us/windows/security/operating-system-security/network-security/windows-firewall/rules"
     );
   }
   {
