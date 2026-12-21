@@ -159,7 +159,7 @@ module.exports = (d, SEC) => {
     });
     s.addNotes(
       "핵심(말로, 2026-12-10 사용자가 권장안 A를 골라 부제를 바꿔 화면에는 없음): 조각(parts)에 text 말고도 function_call·function_response가 들어옵니다.\n" +
-        "[8-05 4단계 빌드업 (1/2) 대화 기록 구조] 도해와 기록 흐름만 보여 주는 장. 2차시 응답 구조(6-09)에서 본 content → parts 트리에 function_call·function_response 갈래가 더해진다. 코드는 다음 장(8-06)에서 본다.\n" +
+        "[8-05 4단계 빌드업 (1/2) 대화 기록 구조] 도해와 기록 흐름만 보여 주는 장. 2차시 응답 구조(6-13)에서 본 content → parts 트리에 function_call·function_response 갈래가 더해진다. 코드는 다음 장(8-06)에서 본다.\n" +
         "기록 4개(말로): 질문 한 번에 user 질문 → model 호출 요청(function_call) → user 실행 결과(function_response) → model 최종 답변(text)이 쌓인다. 실행 결과가 user 역할로 들어가는 것은 우리 앱이 제미나이에게 보낸 것이기 때문.\n" +
         "자리 표시 S6(Function tools 버전, 정적 도해): Content 하위 role(model ↔ \"assistant\", user ↔ \"user\")과 parts 갈래(text, function_call, function_response, inline_data 등)의 계층 구조. 2차시의 text 중심 트리에서 function_call·function_response까지 확장. 왜 3차시에서 if part.function_call: 분기만 더하면 되는지 연결."
     );

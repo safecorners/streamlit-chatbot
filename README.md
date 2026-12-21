@@ -373,7 +373,7 @@ uv run streamlit run examples/02_echobot/echobot.py
 
 **03 챗봇에서 달라지는 점**
 
-03 챗봇에서는 `response = prompt` 자리를 제미나이 호출이 대신합니다. 대화 기록도 `messages` 대신 제미나이 채팅 세션이 저장하므로, 화면에 다시 그릴 때는 `chat_session.get_history()`를 씁니다.
+03 챗봇에서는 `response = prompt` 자리를 제미나이 호출이 대신합니다. 대화 기록도 `messages` 대신 제미나이 챗 세션이 저장하므로, 화면에 다시 그릴 때는 `chat_session.get_history()`를 씁니다.
 
 ### 03 챗봇: 제미나이 API 연동
 
@@ -444,7 +444,7 @@ client = get_client()
 
 **대화 기록은 `st.session_state`에**
 
-채팅 세션(`chat_session`)은 지금까지 주고받은 대화를 기억합니다. 이것을 `st.session_state`에 넣어 두면 재실행되어도 대화가 이어집니다. 메시지를 보낼 때는 `send_message`를 씁니다.
+챗 세션(`chat_session`)은 지금까지 주고받은 대화를 기억합니다. 이것을 `st.session_state`에 넣어 두면 재실행되어도 대화가 이어집니다. 메시지를 보낼 때는 `send_message`를 씁니다.
 
 ```python
 if "chat_session" not in st.session_state:
@@ -459,12 +459,12 @@ st.markdown(response.text)
 
 **모델은 대화를 기억하지 못한다**
 
-제미나이 모델은 앞에서 나눈 대화를 기억하지 못합니다. 요청을 받을 때마다 그 요청에 들어 있는 글만 보고 답합니다. 대화가 이어지는 것처럼 보이는 이유는 채팅 세션이 `send_message`를 부를 때마다 지금까지의 대화 기록 전체를 새 글과 함께 보내기 때문입니다.
+제미나이 모델은 앞에서 나눈 대화를 기억하지 못합니다. 요청을 받을 때마다 그 요청에 들어 있는 글만 보고 답합니다. 대화가 이어지는 것처럼 보이는 이유는 챗 세션이 `send_message`를 부를 때마다 지금까지의 대화 기록 전체를 새 글과 함께 보내기 때문입니다.
 
 ```mermaid
 sequenceDiagram
     participant U as 사용자
-    participant A as 우리 앱(채팅 세션)
+    participant A as 우리 앱(챗 세션)
     participant G as 제미나이
     U->>A: 내 이름은 OO야
     A->>G: ① 내 이름은 OO야
@@ -476,7 +476,7 @@ sequenceDiagram
     Note over G: 제미나이는 아무것도 저장하지 않음
 ```
 
-- 01 카운터에서 일반 변수가 `count = 0`으로 돌아가던 것과 같은 구조입니다. 그때 `st.session_state`가 값을 기억해 준 것처럼, 여기서는 채팅 세션이 대화를 기억해 줍니다.
+- 01 카운터에서 일반 변수가 `count = 0`으로 돌아가던 것과 같은 구조입니다. 그때 `st.session_state`가 값을 기억해 준 것처럼, 여기서는 챗 세션이 대화를 기억해 줍니다.
 - 대화가 길어질수록 한 번에 보내는 글도 늘어납니다.
 
 #### 4. 응답(response) 구조
@@ -537,7 +537,7 @@ uv run streamlit run examples/03_chatbot/chatbot.py
 
 페르소나는 챗봇의 역할, 성격, 말투입니다. 페르소나는 시스템 프롬프트로 정합니다. 시스템 프롬프트는 대화 전체에 적용되는 지시이고, 사용자 화면에는 보이지 않습니다.
 
-[04 고양이 챗봇](examples/04_persona/persona.py)은 03 챗봇과 거의 같습니다. 채팅 세션을 만들 때 시스템 프롬프트를 넣는 부분만 다릅니다.
+[04 고양이 챗봇](examples/04_persona/persona.py)은 03 챗봇과 거의 같습니다. 챗 세션을 만들 때 시스템 프롬프트를 넣는 부분만 다릅니다.
 
 ```python
 from google.genai import types
@@ -553,11 +553,11 @@ if "chat_session" not in st.session_state:
 
 **설정 묶음: `config`와 `system_instruction`**
 
-`config`는 모델 설정을 묶어 넘기는 자리이고, `types.GenerateContentConfig`로 만듭니다. 그 안의 `system_instruction`에 시스템 프롬프트를 적습니다. 채팅 세션을 만들 때 한 번 넣으면 그 뒤로 `send_message`를 부를 때마다 계속 적용됩니다.
+`config`는 모델 설정을 묶어 넘기는 자리이고, `types.GenerateContentConfig`로 만듭니다. 그 안의 `system_instruction`에 시스템 프롬프트를 적습니다. 챗 세션을 만들 때 한 번 넣으면 그 뒤로 `send_message`를 부를 때마다 계속 적용됩니다.
 
 **기록에 나오지 않는 이유**
 
-시스템 프롬프트는 대화 내용이 아니라 채팅 세션의 설정입니다. 그래서 `get_history()`가 돌려주는 기록에 들어가지 않고, 기록을 다시 그리는 화면에도 나오지 않습니다.
+시스템 프롬프트는 대화 내용이 아니라 챗 세션의 설정입니다. 그래서 `get_history()`가 돌려주는 기록에 들어가지 않고, 기록을 다시 그리는 화면에도 나오지 않습니다.
 
 **실행 확인**
 
@@ -579,7 +579,7 @@ uv run streamlit run examples/04_persona/persona.py
 system_instruction="너는 초등학생에게 과학을 알려 주는 로봇 선생님이야. 문장 끝마다 '삐빅'을 붙여. 답은 세 문장 이내로 짧게 해."
 ```
 
-시스템 프롬프트를 바꾸고 파일을 저장한 뒤에는 **브라우저를 새로고침**합니다. 채팅 세션이 `st.session_state`에 남아 있어서, 파일만 저장하면 예전 시스템 프롬프트로 만든 세션을 계속 씁니다. 새로고침하면 앞의 대화는 지워지고, 바꾼 시스템 프롬프트로 새 세션이 만들어집니다.
+시스템 프롬프트를 바꾸고 파일을 저장한 뒤에는 **브라우저를 새로고침**합니다. 챗 세션이 `st.session_state`에 남아 있어서, 파일만 저장하면 예전 시스템 프롬프트로 만든 세션을 계속 씁니다. 새로고침하면 앞의 대화는 지워지고, 바꾼 시스템 프롬프트로 새 세션이 만들어집니다.
 
 **05 예제로 이어지는 점**
 

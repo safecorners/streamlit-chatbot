@@ -8,7 +8,7 @@ const { makeFigures } = require("./figures");
 module.exports = (d, SEC) => {
   const { HEX, TINT, R, K, M, px } = d;
   const { COLOR, label, mono, line, arrow, white, key, paper, server, laptop, counter } = makeFigures(d);
-  /** 회색 목록 상자(6-03과 같은 모양). 2026-12-21 사용자 요청으로 5-02의 카드 세 장과 5-05 · 5-07의 주황 주의 상자를 바꿈. */
+  /** 회색 목록 상자(6-05와 같은 모양). 2026-12-21 사용자 요청으로 5-02의 카드 세 장과 5-05 · 5-07의 주황 주의 상자를 바꿈. */
   const listBox = (s, y, h, lines, { size = 20, gap = 10 } = {}) => {
     d.box(s, { x: M.L, y, w: M.W, h, fill: HEX.surface, line: null, radius: R.lg });
     d.txt(s, lines.map((l, i) => ({ t: `•  ${l}`, size, gap: i ? gap : 0 })), { x: M.L + 0.4, y, w: M.W - 0.8, h, valign: "middle", lh: 1.5, codeBg: HEX.canvas });
@@ -79,7 +79,7 @@ module.exports = (d, SEC) => {
     ], { size: 24, gap: 16 });
     s.addNotes(
       "[5-02 개념 해부: 환경 변수] 2026-12-10 사용자 요청으로 넣은 장. .env(다음 장 5-03)를 만들기 전에 환경 변수가 무엇인지부터 설명한다.\n" +
-        "말로: 환경 변수는 프로그램 바깥에서 프로그램에 건네는 '이름=값' 설정이다. 코드에는 이름(GEMINI_API_KEY)만 적고, 실행할 때 그 이름으로 값을 꺼내 쓴다. 그래서 키 값을 코드에 직접 적지 않아도 된다. 값을 꺼내는 코드(load_dotenv(), os.getenv())는 구간 6 6-03에서 본다.\n" +
+        "말로: 환경 변수는 프로그램 바깥에서 프로그램에 건네는 '이름=값' 설정이다. 코드에는 이름(GEMINI_API_KEY)만 적고, 실행할 때 그 이름으로 값을 꺼내 쓴다. 그래서 키 값을 코드에 직접 적지 않아도 된다. 값을 꺼내는 코드(load_dotenv(), os.getenv())는 구간 6 6-05에서 본다.\n" +
         "화면의 키(AQ.Ab8RN6I***************)는 앞부분만 보이고 나머지를 가린 예시다. 실제 키를 화면에 띄우지 않는다.\n" +
         "다음 장 연결: “이 환경 변수를 적어 두는 파일이 .env입니다.”"
     );
