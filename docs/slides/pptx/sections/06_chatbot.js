@@ -109,7 +109,7 @@ module.exports = (d, SEC) => {
       "핵심(말로, 화면에는 없음): 에코봇과 뼈대는 같습니다. 에코봇의 messages 리스트 자리를 chat_session이 맡습니다.\n" +
         "말로(준비와 대화): 윗줄은 앱을 준비하는 일이다. 연결(③)은 앱에서 한 번, 챗 세션(④)은 브라우저 탭마다 한 번만 만든다(그래서 @st.cache_resource와 st.session_state를 쓴다). 아랫줄은 글을 보낼 때마다 되풀이된다.\n" +
         "[6-02 전체 구조 조망] 구간 6의 길잡이(2026-12-21 번호 목록을 도해로 바꿈, 시안 C). 줄 번호는 화면에서 빼고 여기에 둔다. 앞으로 볼 순서(줄 이름은 각 장의 헤드라인과 같다): ① 제미나이 SDK 가져오기와 모델 설정(from google import genai, MODEL_NAME, 2·11행, 빌드업 1) ② 환경 변수 모듈 가져오기 → 환경 변수 불러오기(load_dotenv() → os.getenv(), 4~5·15~16행, 빌드업 2) ③ 연결 객체 만들기 → API 키 확인하기 → 리소스 캐시: 연결을 한 번만 만들기(get_client(), 13~24행, 빌드업 3) → 세션 스테이트와 리소스 캐시의 차이점(개념 비교) ④ 싱글턴 메시지 보내기(single_turn.py) → 챗 세션 생성 및 보관하기(26~27행) → 챗 세션으로 메시지 보내기(36~42행)(빌드업 4) ⑤ 응답 구조 → 대화 기록 구조 → 대화 다시 그리기(30~33행)(빌드업 5) → 싱글턴 vs 멀티턴 → 원리 해부. 파일에서는 다시 그리기(30~33행)가 보내기(36~42행)보다 위에 있지만, 보내는 법과 답의 모양을 먼저 본다(말로). 실습 전환(말로): app.py는 여기까지 쓰고, 여기부터는 완성 예제 examples/03_chatbot/chatbot.py를 이 순서로 읽는다." +
-        "\n03 챗봇 실행 안내(말로, 화면에는 없음): 터미널을 클릭하고 Ctrl + C로 실행 중이던 app.py를 끈 뒤 uv run streamlit run examples/03_chatbot/chatbot.py 를 실행한다. 글을 하나 보내 제미나이의 답이 오는지 확인하고, 앱은 끄지 않고 띄워 둔 채 해설을 진행한다.\n오류가 나면(말로): \"API 키가 설정되지 않았습니다\" → .env가 프로젝트 맨 위(README.md 옆)에 있는지 확인 후 재실행 / 400 INVALID_ARGUMENT (API key not valid) · UnicodeEncodeError → .env의 = 뒤를 모두 지우고 키만 다시 붙여 넣은 뒤 Ctrl + C 후 재실행 / 429 RESOURCE_EXHAUSTED · 503 UNAVAILABLE → 잠시 기다렸다가 다시 보내기 / ConnectError → 인터넷 연결 확인 후 다시 보내기."
+        "\n03 챗봇 실행 안내(말로, 화면에는 없음): 터미널을 클릭하고 Ctrl + C로 실행 중이던 app.py를 끈 뒤 uv run streamlit run examples/03_chatbot/chatbot.py 를 실행한다. 글을 하나 보내 제미나이의 답이 오는지 확인하고, 앱은 끄지 않고 띄워 둔 채 해설을 진행한다.\n오류가 나면(말로): \"API 키가 설정되지 않았습니다\" → .env가 프로젝트 맨 위(README.md 옆)에 있는지 확인 후 앱을 다시 실행 / 400 INVALID_ARGUMENT (API key not valid) · UnicodeEncodeError → .env의 = 뒤를 모두 지우고 키만 다시 붙여 넣은 뒤 Ctrl + C로 끄고 앱을 다시 실행 / 429 RESOURCE_EXHAUSTED · 503 UNAVAILABLE → 잠시 기다렸다가 다시 보내기 / ConnectError → 인터넷 연결 확인 후 다시 보내기."
     );
   }
 
@@ -229,7 +229,7 @@ module.exports = (d, SEC) => {
     s.addNotes(
       "[6-06 빌드업 3 (1/3)] examples/03_chatbot/chatbot.py 14~24행 가운데 새로 볼 22행과 24행(노란 줄). 줄 번호는 파일과 같고, ⋮는 다음 장들에서 볼 줄이다.\n" +
         "말로: 앞 장에서 꺼낸 키(api_key)를 genai.Client에 넣으면 제미나이와 이야기할 연결 객체가 생긴다. get_client()는 그 객체를 돌려주고, 24행에서 함수를 불러 client에 담는다. 뒤에서 챗 세션을 만들 때 이 client를 쓴다.\n" +
-        "이 상태로도 동작은 한다. 다만 두 가지가 남는다: 키가 없을 때(다음 장)와 재실행될 때마다 새로 만드는 것(그다음 장)."
+        "이 상태로도 동작은 한다. 다만 두 가지가 남는다: 키가 없을 때(다음 장)와 다시 실행될 때마다 새로 만드는 것(그다음 장)."
     );
   }
 
@@ -255,7 +255,7 @@ module.exports = (d, SEC) => {
     d.header(s, { kicker: "라이브코딩 해설 · 빌드업 3 (3/3)", title: "리소스 캐시: 연결을 한 번만 만들기" });
     const nums = range(13, 24);
     codeWithNotes(s, nums, fromFile(nums), [
-      "`@st.cache_resource` : 처음 만든 연결을 저장해 두고, 재실행될 때마다 다시 씁니다.",
+      "`@st.cache_resource` : 처음 만든 연결을 저장해 두고, 다시 실행될 때마다 그대로 씁니다.",
     ], { hc: 4.25, size: 15, lh: 1.36, focus: [1] });
     s.addNotes(
       "[6-08 빌드업 3 (3/3)] examples/03_chatbot/chatbot.py 13~24행(줄 번호는 파일과 같다). 새로 더한 줄은 13행(노란 줄). 여기까지가 완성된 get_client()다.\n" +
@@ -342,7 +342,7 @@ module.exports = (d, SEC) => {
     ], { hc: 2.05, size: 17.5, lh: 1.9, focus: [2], gap: 14 });
     s.addNotes(
       "[6-11 빌드업 4 (1/2) 챗 세션 생성 및 보관하기] chatbot.py 26~27행(줄 번호는 파일과 같다). 27행 client.chats.create(model=MODEL_NAME)에 노란 줄.\n" +
-        "말로: 에코봇의 messages = [] 자리. 에코봇은 대화를 우리가 리스트에 직접 쌓았지만, 여기서는 챗 세션이 대화 기록을 들고 있다. if 문으로 처음 한 번만 만들고, 재실행될 때는 세션 스테이트에 넣어 둔 것을 그대로 쓴다.\n" +
+        "말로: 에코봇의 messages = [] 자리. 에코봇은 대화를 우리가 리스트에 직접 쌓았지만, 여기서는 챗 세션이 대화 기록을 들고 있다. if 문으로 처음 한 번만 만들고, 다시 실행될 때는 세션 스테이트에 넣어 둔 것을 그대로 쓴다.\n" +
         "포인트: 두 가지 ‘세션’ 구분하기 — st.session_state(Streamlit의 탭 저장소) 안에 chat_session(제미나이와 나누는 대화 묶음)을 보관한다."
     );
   }
@@ -481,8 +481,8 @@ module.exports = (d, SEC) => {
       "`part.text` : 기록 한 줄에 든 조각에서 글을 꺼내 보여 줍니다.",
     ], { hc: 2.3, size: 16.5, focus: [1, 2, 3, 4], gap: 14 });
     s.addNotes(
-      "[6-15 빌드업 5 (3/3) 대화 다시 그리기] chatbot.py 30~33행(줄 번호는 파일과 같다). 30~33행 모두 노란 줄. 재실행될 때마다 챗 세션의 기록을 꺼내 역할에 맞는 말풍선에 다시 그린다. 아래 회색 상자가 30행 → 31행 → 32~33행 순서로 한 줄씩 푼다.\n" +
-        "기록 꺼내기(30행, 말로): 에코봇의 for message in st.session_state.messages: 자리. 에코봇은 우리가 쌓은 리스트를 돌았지만, 여기서는 챗 세션이 쌓아 둔 기록(get_history())을 돈다. 파일에서는 이 부분(30~33행)이 보내기(36~42행)보다 위에 있어서, 재실행될 때마다 지난 대화를 먼저 그린 뒤 입력창을 보여 준다.\n" +
+      "[6-15 빌드업 5 (3/3) 대화 다시 그리기] chatbot.py 30~33행(줄 번호는 파일과 같다). 30~33행 모두 노란 줄. 다시 실행될 때마다 챗 세션의 기록을 꺼내 역할에 맞는 말풍선에 다시 그린다. 아래 회색 상자가 30행 → 31행 → 32~33행 순서로 한 줄씩 푼다.\n" +
+        "기록 꺼내기(30행, 말로): 에코봇의 for message in st.session_state.messages: 자리. 에코봇은 우리가 쌓은 리스트를 돌았지만, 여기서는 챗 세션이 쌓아 둔 기록(get_history())을 돈다. 파일에서는 이 부분(30~33행)이 보내기(36~42행)보다 위에 있어서, 다시 실행될 때마다 지난 대화를 먼저 그린 뒤 입력창을 보여 준다.\n" +
         "역할 이름 맞추기(31행): 제미나이는 자신의 역할을 \"model\"이라 부르고 Streamlit 말풍선은 \"assistant\"라 부르므로 \"assistant\" if content.role == \"model\" else \"user\"로 이름을 맞춘다. \"user\"는 그대로.\n" +
         "조각 꺼내기(32~33행): 앞 장(6-14 대화 기록 구조)에서 본 대로 content.parts는 조각 목록이고 글은 part.text에 있다. 그래서 반복문이 content → part 두 번 돈다. 3차시에서 function_call·function_response 조각이 더해진다(말로)."
     );
