@@ -669,7 +669,7 @@ function createDeck({ title, subject }) {
       });
       const bad = xml.match(/<a:srgbClr val="(?![0-9A-Fa-f]{6}")[^"]*"/);
       if (bad) throw new Error(`${name}: 색 값이 16진수 여섯 자리가 아닙니다 → ${bad[0]}`);
-      zip.file(name, xml);
+      zip.file(name, withVideo(xml, name));
     }
     // 폴더 항목 없이 파일만 다시 묶는다 (폴더 항목이 있으면 클라우드에서 열리지 않는 일이 있다).
     const out = new JSZip();
@@ -687,7 +687,42 @@ function createDeck({ title, subject }) {
     return warnings;
   }
 
-  return { pres, K, HEX, TINT, M, R, px, SW, SH, PANEL, COVER, asset, MONO, inline, txt, box, badge, card, header, callout, keyStrip, step, code, terminal, placeholder, slide, opener, save, warn, estWidth, estLines, inset, shapes: { round: SH_ROUND, rect: SH_RECT, oval: SH_OVAL } };
+  /**
+   * 영상(mp4)을 슬라이드에 넣는다(2026-12-21, 3-04). 서 있는 그림(cover, png)은 영상 첫 장면이라 재생이 그대로 이어진다.
+   * 재생: 발표 중 다음(클릭·화살표)을 누르면 시작한다. 재생 중 영상을 누르면 멈춤/이어서. 재생 순서와 대체 텍스트는 save에서 넣는다.
+   * o: { file, cover, x, y, w, h, name, alt, sec(영상 길이, 초) }
+   */
+  function video(slide, o) {
+    slide.addMedia({ type: "video", path: o.file, cover: `data:image/png;base64,${fs.readFileSync(o.cover).toString("base64")}`, x: o.x, y: o.y, w: o.w, h: o.h, objectName: o.name });
+    videos.set(o.name, { alt: o.alt, ms: Math.round(o.sec * 1000) });
+  }
+  const videos = new Map();
+  /** 영상이 있는 슬라이드 XML에 대체 텍스트와 재생 순서(PowerPoint의 '클릭 시퀀스')를 넣는다. 슬라이드 하나에 영상 하나만. */
+  function withVideo(xml, name) {
+    const m = xml.match(/<p:cNvPr id="(\d+)" name="([^"]*)"(?=><a:hlinkClick r:id="" action="ppaction:\/\/media"\/>)/);
+    if (!m) return xml;
+    const v = videos.get(m[2]);
+    const ids = [...xml.matchAll(/<p:cNvPr id="(\d+)"/g)].map((x) => Number(x[1]));
+    const id = ids.filter((n) => n === Number(m[1])).length > 1 ? Math.max(...ids) + 1 : Number(m[1]);
+    const tgt = `<p:tgtEl><p:spTgt spid="${id}"/></p:tgtEl>`;
+    const now = '<p:stCondLst><p:cond delay="0"/></p:stCondLst>';
+    const wrap = (n, outer, effect) => `<p:par><p:cTn id="${n}" fill="hold"><p:stCondLst><p:cond delay="${outer}"/></p:stCondLst><p:childTnLst><p:par><p:cTn id="${n + 1}" fill="hold">${now}<p:childTnLst>${effect}</p:childTnLst></p:cTn></p:par></p:childTnLst></p:cTn></p:par>`;
+    const cmd = (n, preset, call, ms) => `<p:par><p:cTn id="${n}" presetID="${preset}" presetClass="mediacall" presetSubtype="0" fill="hold" nodeType="clickEffect">${now}<p:childTnLst><p:cmd type="call" cmd="${call}"><p:cBhvr><p:cTn id="${n + 1}" dur="${ms}" fill="hold"/>${tgt}</p:cBhvr></p:cmd></p:childTnLst></p:cTn></p:par>`;
+    const sld = (evt) => `<p:cond evt="${evt}" delay="0"><p:tgtEl><p:sldTgt/></p:tgtEl></p:cond>`;
+    const onClick = `<p:cond evt="onClick" delay="0">${tgt}</p:cond>`;
+    const timing =
+      '<p:timing><p:tnLst><p:par><p:cTn id="1" dur="indefinite" restart="never" nodeType="tmRoot"><p:childTnLst>' +
+      `<p:seq concurrent="1" nextAc="seek"><p:cTn id="2" dur="indefinite" nodeType="mainSeq"><p:childTnLst>${wrap(3, "indefinite", cmd(5, 1, "playFrom(0.0)", v.ms))}</p:childTnLst></p:cTn><p:prevCondLst>${sld("onPrev")}</p:prevCondLst><p:nextCondLst>${sld("onNext")}</p:nextCondLst></p:seq>` +
+      `<p:video><p:cMediaNode vol="80000"><p:cTn id="7" fill="hold" display="0"><p:stCondLst><p:cond delay="indefinite"/></p:stCondLst></p:cTn>${tgt}</p:cMediaNode></p:video>` +
+      `<p:seq concurrent="1" nextAc="seek"><p:cTn id="8" restart="whenNotActive" fill="hold" evtFilter="cancelBubble" nodeType="interactiveSeq"><p:stCondLst>${onClick}</p:stCondLst><p:endSync evt="end" delay="0"><p:rtn val="all"/></p:endSync><p:childTnLst>${wrap(9, "0", cmd(11, 2, "togglePause", 1))}</p:childTnLst></p:cTn><p:nextCondLst>${onClick}</p:nextCondLst></p:seq>` +
+      "</p:childTnLst></p:cTn></p:par></p:tnLst></p:timing>";
+    if (!v || !/<\/p:clrMapOvr>\s*<\/p:sld>\s*$/.test(xml)) throw new Error(`${name}: 영상 재생 순서를 넣지 못했습니다.`);
+    return xml
+      .replace(m[0], () => `<p:cNvPr id="${id}" name="${m[2]}" descr="${v.alt.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;")}"`)
+      .replace(/<\/p:sld>\s*$/, () => `${timing}</p:sld>`);
+  }
+
+  return { pres, K, HEX, TINT, M, R, px, SW, SH, PANEL, COVER, asset, MONO, inline, txt, box, badge, card, header, callout, keyStrip, step, code, terminal, placeholder, video, slide, opener, save, warn, estWidth, estLines, inset, shapes: { round: SH_ROUND, rect: SH_RECT, oval: SH_OVAL } };
 }
 
 module.exports = { createDeck, relAlt, HEX, TINT, THEME, M, R, px, SW, SH, MONO, SANS };
