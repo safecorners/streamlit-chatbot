@@ -1,13 +1,13 @@
 "use strict";
 /** 7 페르소나로 익히는 시스템 프롬프트 (7-01 ~ 7-05) */
-const { T, T0, B, G } = require("./area");
+const { T } = require("./area");
 const { makeFigures } = require("./figures");
 const { makeLayouts } = require("./layouts");
 
 module.exports = (d, SEC) => {
-  const { HEX, TINT, M, R } = d;
-  const { COLOR, label, line, paper } = makeFigures(d);
-  const { twoSides, codeWithNotes } = makeLayouts(d); // 구간 6과 같은 모양
+  const { HEX, TINT } = d;
+  const { COLOR, line, paper } = makeFigures(d);
+  const { twoSides, threeSides, codeWithNotes } = makeLayouts(d); // 구간 6과 같은 모양
   const FILE = "persona.py";
   const range = (from, to) => Array.from({ length: to - from + 1 }, (_, i) => from + i);
 
@@ -95,19 +95,11 @@ module.exports = (d, SEC) => {
     const s = d.slide("7-04", "CONTENT", SEC);
     d.header(s, { kicker: "개념 해부 · 시스템 프롬프트 3요소", title: "좋은 시스템 프롬프트의 3요소" });
     // 2026-12-21 사용자 결정: 흰 카드 세 장을 7-01과 같은 큰 글자 상자 세 장으로.
-    const cw = (M.W - G * 2) / 3;
-    [
-      { big: "역할", tone: TINT.blue, color: COLOR.laptop, what: "챗봇이 누구인지", ex: ["“너는 초등학생에게", "과학을 알려 주는", "로봇 선생님이야.”"] },
-      { big: "말투", tone: TINT.violet, color: COLOR.api, what: "어떻게 말할지", ex: ["“문장 끝마다", "‘삐빅’을 붙여.”"] },
-      { big: "규칙", tone: TINT.orange, color: COLOR.key, what: "지킬 것과 피할 것", ex: ["“답은 세 문장 이내로", "짧게 해.”"] },
-    ].forEach(({ big, tone, color, what, ex }, i) => {
-      const x = M.L + i * (cw + G), cx = x + cw / 2, y = T0 + 0.45;
-      d.box(s, { x, y: T0, w: cw, h: B - T0, fill: tone.bg, line: null, radius: R.lg });
-      label(s, big, x, y, cw, 1, { size: 48, bold: true, color: tone.fg });
-      label(s, what, x, y + 1.05, cw, 0.5, { size: 22, bold: true, color });
-      line(s, cx - 1.4, y + 1.9, cx + 1.4, y + 1.9, color, 1.25);
-      ex.forEach((t, j) => label(s, t, x, y + 2.2 + j * 0.52, cw, 0.52, { size: 22 }));
-    });
+    threeSides(s, [
+      { big: "역할", tone: TINT.blue, color: COLOR.laptop, name: "챗봇이 누구인지", lines: ["“너는 초등학생에게", "과학을 알려 주는", "로봇 선생님이야.”"] },
+      { big: "말투", tone: TINT.violet, color: COLOR.api, name: "어떻게 말할지", lines: ["“문장 끝마다", "‘삐빅’을 붙여.”"] },
+      { big: "규칙", tone: TINT.orange, color: COLOR.key, name: "지킬 것과 피할 것", lines: ["“답은 세 문장 이내로", "짧게 해.”"] },
+    ]);
     s.addNotes("[7-04 3요소 공식] 역할: 챗봇이 누구인지(\"너는 초등학생에게 과학을 알려 주는 로봇 선생님이야.\"). 말투: 어떻게 말할지(\"문장 끝마다 ‘삐빅’을 붙여.\"). 규칙: 지킬 것과 피할 것(\"답은 세 문장 이내로 짧게 해.\"). 세 가지를 한 문장씩 적어 이어 붙이면 캐릭터가 또렷해진다.\n캐릭터 변신 예시 아이디어(말로): 조선시대 선비 고민 상담소, 단호한 운동 코치, 탐정 추리 봇 등.");
   }
 

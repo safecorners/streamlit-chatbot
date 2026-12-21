@@ -2,9 +2,15 @@
 /** 8 Function tools (8-01 ~ 8-10) */
 const path = require("path");
 const { T, T0, B, H, G } = require("./area");
+const { makeFigures } = require("./figures");
+const { makeLayouts } = require("./layouts");
 
 module.exports = (d, SEC) => {
-  const { K, HEX, TINT, M, R, px, MONO } = d;
+  const { K, HEX, TINT, M, R } = d;
+  const { COLOR, label, mono, arrow } = makeFigures(d);
+  const { threeSides, codeWithNotes } = makeLayouts(d); // 구간 6·7과 같은 모양
+  const FILE = "function_tools.py";
+  const range = (from, to) => Array.from({ length: to - from + 1 }, (_, i) => from + i);
 
   // ═════════ 8-01 원리 해부: Function Calling ═════════
   {
@@ -59,73 +65,54 @@ module.exports = (d, SEC) => {
   {
     const s = d.slide("8-03", "CONTENT", SEC);
     d.header(s, { kicker: "라이브코딩 해설 · 2단계 함수 설명", title: "인공지능이 함수를 이해하는 방법" });
-    const h1 = B - T0;
-    const lw = 7.4;
-    d.code(s, { light: true,
-      x: M.L, y: T0, w: lw, h: h1, file: "function_tools.py", start: 31, size: 14.8, lh: 1.6, focus: [1, 2, 3, 4, 5, 6, 7], name: "코드 function_tools.py",
-      lines: [
-        "def change_color(hex_code: str) -> dict:",
-        '    """',
-        "    이 함수는 사이드바에 있는 컬러 박스의 색상을 변경합니다.",
-        "",
-        "    Args:",
-        '        hex_code (str): 색상의 HEX 코드 (예: "#87CEEB")',
-        '    """',
-        "    st.session_state.box_color = hex_code",
-        "",
-        "    return {",
-        '        "status": "success",',
-        '        "message": f"{hex_code}으로 색상이 변경되었습니다."',
-        "    }",
-      ],
-    });
-    // 2026-12-07 사용자 요청으로 S7 해부도 자리 표시를 빼고 설명 카드 세 장으로 바꿈
-    const rx = M.L + lw + G;
-    const cg = 0.2;
-    const ch = (h1 - cg * 2) / 3;
-    [
-      { label: "31행 · 함수 이름", tone: "blue", main: "`change_color` = **도구 이름**", sub: "제미나이가 이 이름으로 호출을 요청합니다." },
-      { label: "31행 · 타입 힌트", tone: "violet", main: "`hex_code: str` = **입력 형식**", sub: "어떤 값을 넣어야 하는지 알려 줍니다." },
-      { label: "32~37행 · docstring", tone: "green", main: "`\"\"\"…\"\"\"` = **사용 설명서**", sub: "언제 쓰는 도구인지 알려 줍니다." },
-    ].forEach((c, i) => {
-      d.card(s, {
-        x: rx, y: T0 + i * (ch + cg), w: M.R - rx, h: ch, label: c.label, tone: c.tone, size: 18, gap: 6, lh: 1.3, pad: 0.22,
-        body: [c.main, { t: c.sub, color: K.slate, size: 15 }],
-      });
-    });
+    // 2026-12-21 사용자 결정: 코드 옆 카드 세 장을 코드 아래 회색 목록 상자로. 코드는 제미나이가 읽는 부분(31~37행)과 색을 바꾸는 38행만.
+    codeWithNotes(s, [...range(31, 38), "⋮"], [
+      "def change_color(hex_code: str) -> dict:",
+      '    """',
+      "    이 함수는 사이드바에 있는 컬러 박스의 색상을 변경합니다.",
+      "",
+      "    Args:",
+      '        hex_code (str): 색상의 HEX 코드 (예: "#87CEEB")',
+      '    """',
+      "    st.session_state.box_color = hex_code",
+      "",
+    ], [
+      "`change_color` : 도구 이름입니다. 제미나이가 이 이름으로 호출을 요청합니다.",
+      "`hex_code: str` : 입력 형식입니다. 어떤 값을 넣어야 하는지 알려 줍니다.",
+      '`"""…"""` : 사용 설명서입니다. 언제 쓰는 도구인지 알려 줍니다.',
+    ], { file: FILE, hc: 3.35, size: 14.8, lh: 1.45, focus: [1, 2, 3, 4, 5, 6, 7], gap: 3 });
     s.addNotes(
       "핵심(말로, 화면에는 없음): 함수가 곧 모델이 읽는 설명서입니다(2026-12-10까지의 헤드라인). 함수의 타입 힌트와 docstring은 사람용 주석이 아니라 모델이 읽는 사용 설명서입니다.\n" +
-        "[8-03 2단계 함수 설명] function_tools.py 31~43행. SDK가 함수 이름, 타입 힌트(hex_code: str), docstring(\"\"\"...\"\"\")을 읽어 제미나이에게 설명서로 보낸다.\n" +
+        "[8-03 2단계 함수 설명] function_tools.py 31~43행 중 화면에는 31~38행. SDK가 함수 이름, 타입 힌트(hex_code: str), docstring(\"\"\"...\"\"\")을 읽어 제미나이에게 설명서로 보낸다.\n" +
         "주의(말로): 타입 힌트를 빼면 오류가 난다.\n" +
-        "설명 카드 세 장(2026-12-07 사용자 요청으로 S7 해부도 자리 표시를 빼고 바꿈): ① 31행 함수 이름 change_color = 도구 이름, ② 31행 타입 힌트 hex_code: str = 입력 형식, ③ 32~37행 docstring = 사용 설명서. 주석인 줄 알았던 docstring과 타입 힌트가 실제로는 제미나이에게 전달되는 도구 명세라는 점을 말로 강조한다."
+        "돌려주는 값(말로, 2026-12-21 화면에서 뺌): 40~43행 return {\"status\": \"success\", \"message\": f\"{hex_code}으로 색상이 변경되었습니다.\"}. 함수는 색을 바꾼 뒤(38행) 결과를 사전으로 돌려주고, SDK가 이것을 제미나이에게 다시 보낸다(8-05의 실행 결과).\n" +
+        "회색 상자 세 줄(2026-12-21 옛 설명 카드 세 장을 옮김): ① 31행 함수 이름 change_color = 도구 이름, ② 31행 타입 힌트 hex_code: str = 입력 형식, ③ 32~37행 docstring = 사용 설명서. 주석인 줄 알았던 docstring과 타입 힌트가 실제로는 제미나이에게 전달되는 도구 명세라는 점을 말로 강조한다."
     );
   }
 
   // ═════════ 8-04 config에 tools 연결 ═════════
   {
     const s = d.slide("8-04", "CONTENT", SEC);
-    d.header(s, { kicker: "라이브코딩 해설 · 3단계 함수 연결", title: "함수 연결", subtitle: "`config`에 `tools=[change_color]`를 연결합니다." });
-    d.code(s, { light: true,
-      x: M.L, y: T, w: M.W, h: H, file: "function_tools.py", start: 46, size: 17, lh: 1.45, focus: [6, 7, 8, 9, 10], name: "코드 function_tools.py",
-      lines: [
-        'if "chat_session" not in st.session_state:',
-        "    st.session_state.chat_session = client.chats.create(",
-        "        model=MODEL_NAME,",
-        "        config=types.GenerateContentConfig(",
-        '            system_instruction="당신은 색상 전문가입니다. …",',
-        "            tools=[change_color],",
-        "            automatic_function_calling=types.AutomaticFunctionCallingConfig(",
-        "                disable = False,",
-        "                maximum_remote_calls=10",
-        "            )",
-        "        )",
-        "    )",
-      ],
-    });
+    d.header(s, { kicker: "라이브코딩 해설 · 3단계 함수 연결", title: "함수 연결" });
+    // 2026-12-21 사용자 결정: 부제를 빼고 회색 목록 상자로. 구간 7에서 본 바깥 줄(46~48행, 57행)은 뺌.
+    codeWithNotes(s, range(49, 56), [
+      "        config=types.GenerateContentConfig(",
+      '            system_instruction="당신은 색상 전문가입니다. …",',
+      "            tools=[change_color],",
+      "            automatic_function_calling=types.AutomaticFunctionCallingConfig(",
+      "                disable = False,",
+      "                maximum_remote_calls=10",
+      "            )",
+      "        )",
+    ], [
+      "`tools=[change_color]` : 제미나이가 쓸 수 있는 함수를 목록으로 알려 줍니다.",
+      "`automatic_function_calling` : 함수 실행과 결과 전달을 SDK가 대신 해 줍니다.",
+      "`maximum_remote_calls=10` : 글 하나에 제미나이를 최대 10번까지 부릅니다.",
+    ], { file: FILE, right: "persona.py에서 더한 줄", hc: 3.35, size: 16, focus: [3, 4, 5, 6, 7], gap: 3 });
     s.addNotes(
       "핵심(말로, 화면에는 없음): automatic_function_calling을 켜 두면 send_message 한 번 안에서 SDK가 함수 실행과 결과 재전달까지 마칩니다.\n" +
-        "[8-04 3단계 함수 연결] function_tools.py 46~57행. 50행 system_instruction은 한 줄이 매우 길어 슬라이드 코드에서는 줄였다. 전체 문장: \"당신은 색상 전문가입니다. 사용자가 색이나 기분, 분위기를 말하면 가장 잘 어울리는 색 하나를 골라 반드시 `change_color` 도구를 호출해서 팔레트 색상을 바꿔주세요. 색을 바꾼 뒤에는 그 색을 고른 이유를 짧게 설명해주세요.\" (8-08 노트의 개조 아이디어에서 다시 다룬다)\n" +
-        "기획안의 S7(해부도 + config 조립도)은 2026-12-07 사용자 요청으로 8-03에서 빼 설명 카드로 바꿨으므로, 3차시에는 S7 그림이 없다."
+        "[8-04 3단계 함수 연결] function_tools.py 49~56행(노란 줄 51~55행). config에 tools=[change_color]를 연결한다. 46~48행과 57행(챗 세션을 만드는 바깥 줄)은 7-03에서 본 것과 같아 화면에서 뺐다. 50행 system_instruction은 한 줄이 매우 길어 슬라이드 코드에서는 줄였다. 전체 문장: \"당신은 색상 전문가입니다. 사용자가 색이나 기분, 분위기를 말하면 가장 잘 어울리는 색 하나를 골라 반드시 `change_color` 도구를 호출해서 팔레트 색상을 바꿔주세요. 색을 바꾼 뒤에는 그 색을 고른 이유를 짧게 설명해주세요.\" (8-08 노트의 개조 아이디어에서 다시 다룬다)\n" +
+        "기획안의 S7(해부도 + config 조립도)은 2026-12-07 사용자 요청으로 8-03에서 뺐으므로, 3차시에는 S7 그림이 없다."
     );
   }
 
@@ -135,58 +122,58 @@ module.exports = (d, SEC) => {
     d.header(s, {
       kicker: "라이브코딩 해설 · 4단계 빌드업 (1/2)",
       title: "함수 호출 기록 살펴보기",
-      subtitle: "함수 호출도 대화 기록에 쌓입니다.",
+      subtitle: "질문 한 번에 기록이 네 줄 쌓입니다. 함수 호출도 대화 기록에 남습니다.",
     });
-    const h2 = 1.55;
-    const y2 = B - h2;
-    d.placeholder(s, {
-      kind: "static", id: "S6 (Function tools)", x: M.L, y: T, w: M.W, h: y2 - 0.22 - T,
-      title: "`parts` 트리 확장",
-      desc: ["`content` → `role` · `parts`", "`parts` → `text` 옆에 `function_call` · `function_response` 갈래가 더해진 모습"],
-    });
-    d.box(s, { x: M.L, y: y2, w: M.W, h: h2, fill: K.surface, line: null, radius: R.xl });
-    d.badge(s, "질문 한 번에 쌓이는 기록 4개", { x: M.L + 0.25, y: y2 + 0.2, tone: "blue", fill: HEX.canvas });
-    const chips = [["user", "질문"], ["model", "호출 요청"], ["user", "실행 결과"], ["model", "최종 답변"]];
-    const aw = 0.42;
-    const cw = (M.W - 0.5 - aw * 3) / 4;
-    const cy = y2 + 0.2 + px(28) + 0.15;
-    const ch = y2 + h2 - 0.2 - cy;
-    chips.forEach((c, i) => {
-      const x = M.L + 0.25 + i * (cw + aw);
-      d.box(s, { x, y: cy, w: cw, h: ch, fill: HEX.canvas, line: HEX.hairline, radius: R.lg });
-      d.txt(s, [{ t: [{ text: c[0], options: { fontSize: 17, fontFace: MONO, bold: true, color: c[0] === "model" ? TINT.violet.fg : TINT.blue.fg } }, { text: `  ${c[1]}`, options: { fontSize: 17, color: HEX.headingInk } }], align: "center" }], { x, y: cy, w: cw, h: ch, valign: "middle" });
-      if (i < 3) d.txt(s, [{ t: "→", size: 20, bold: true, color: HEX.steel, align: "center" }], { x: x + cw, y: cy, w: aw, h: ch, valign: "middle", lh: 1.1 });
+    // 2026-12-21 사용자 결정: 자리 표시(S6)와 기록 흐름 상자를 6-14와 같은 색의 기록 네 줄로. content = 파랑, role = 보라, parts = 주황. 새 조각은 굵은 주황.
+    const left = { align: "left" }, pad = 0.2, gap = 0.13, ip = 0.14, rw = 1.7;
+    d.box(s, { x: M.L, y: T, w: M.W, h: H, fill: HEX.surface, line: null, radius: R.lg });
+    const h = (H - pad * 2 - gap * 3) / 4, ih = h - ip * 2, x = M.L + 1.75, w = M.W - 1.95;
+    [
+      { who: "내 질문", role: "user", piece: "text", text: "오늘 좀 우울해" },
+      { who: "호출 요청", role: "model", piece: "function_call", text: 'change_color("#87CEEB")', added: true, code: true },
+      { who: "실행 결과", role: "user", piece: "function_response", text: "#87CEEB으로 색상이 변경되었습니다.", added: true },
+      { who: "제미나이 답", role: "model", piece: "text", text: "마음이 편안해지는 하늘색으로 바꿨어요." },
+    ].forEach((row, i) => {
+      const y = T + pad + i * (h + gap), iy = y + ip, x2 = x + ip + rw + 0.2, w2 = w - ip * 2 - rw - 0.2;
+      label(s, row.who, M.L + 0.1, y, 1.55, h, { size: 19, bold: true });
+      d.box(s, { x, y, w, h, fill: TINT.blue.bg, line: COLOR.laptop, lineW: 2, radius: R.lg });
+      d.box(s, { x: x + ip, y: iy, w: rw, h: ih, fill: TINT.violet.bg, line: COLOR.api, lineW: 1.5, radius: R.lg });
+      mono(s, `"${row.role}"`, x + ip, iy, rw, ih, { size: 19, bold: true });
+      d.box(s, { x: x2, y: iy, w: w2, h: ih, fill: row.added ? TINT.orange.bg : HEX.canvas, line: COLOR.key, lineW: row.added ? 2.5 : 1.5, radius: R.lg });
+      mono(s, row.piece, x2 + 0.2, iy, 2.6, ih, { size: 17, bold: row.added, color: COLOR.key, ...left });
+      (row.code ? mono : label)(s, row.text, x2 + 2.85, iy, w2 - 3, ih, { size: row.code ? 18 : 19, bold: true, ...left });
     });
     s.addNotes(
       "핵심(말로, 2026-12-10 사용자가 권장안 A를 골라 부제를 바꿔 화면에는 없음): 조각(parts)에 text 말고도 function_call·function_response가 들어옵니다.\n" +
-        "[8-05 4단계 빌드업 (1/2) 대화 기록 구조] 도해와 기록 흐름만 보여 주는 장. 2차시 응답 구조(6-13)에서 본 content → parts 트리에 function_call·function_response 갈래가 더해진다. 코드는 다음 장(8-06)에서 본다.\n" +
-        "기록 4개(말로): 질문 한 번에 user 질문 → model 호출 요청(function_call) → user 실행 결과(function_response) → model 최종 답변(text)이 쌓인다. 실행 결과가 user 역할로 들어가는 것은 우리 앱이 제미나이에게 보낸 것이기 때문.\n" +
-        "자리 표시 S6(Function tools 버전, 정적 도해): Content 하위 role(model ↔ \"assistant\", user ↔ \"user\")과 parts 갈래(text, function_call, function_response, inline_data 등)의 계층 구조. 2차시의 text 중심 트리에서 function_call·function_response까지 확장. 왜 3차시에서 if part.function_call: 분기만 더하면 되는지 연결."
+        "[8-05 4단계 빌드업 (1/2) 대화 기록 구조] 도해만 보여 주는 장. 대화 기록 구조(6-14)에서 본 parts에 function_call·function_response 갈래가 더해진다. 코드는 다음 장(8-06)에서 본다.\n" +
+        "기록 4개(말로): 질문 한 번에 user 질문 → model 호출 요청(function_call) → user 실행 결과(function_response) → model 답(text)이 쌓인다. 실행 결과가 user 역할로 들어가는 것은 우리 앱이 제미나이에게 보낸 것이기 때문.\n" +
+        "도해(정적 도해 S6, Function tools 버전): 6-14와 같은 색이다. 파란 상자 = 기록 한 줄(content), 보라 = 역할(role), 주황 = 조각(parts). 굵은 주황 두 줄이 이번에 새로 나온 조각이다. 왜 다음 장에서 if part.function_call: 분기만 더하면 되는지 여기서 이어 준다.\n" +
+        "강사 참고: 실행 결과 칸에는 함수가 돌려준 사전의 message만 적었다. 실제 function_response.response에는 사전 전체가 result 안에 담겨 있다(google-genai 3.6.1로 확인, 2026-12-21)."
     );
   }
 
   // ═════════ 8-06 4단계 빌드업 (2/2): st.status로 표시 ═════════
   {
     const s = d.slide("8-06", "CONTENT", SEC);
-    d.header(s, { kicker: "라이브코딩 해설 · 4단계 빌드업 (2/2)", title: "함수 호출 과정 보여 주기", subtitle: "대화 기록에 함수 호출·실행 상자(`st.status`)를 표시합니다." });
-    d.code(s, { light: true,
-      x: M.L, y: T, w: M.W, h: H, file: "function_tools.py", start: 60, size: 17, lh: 1.5, focus: [6, 7, 8, 9, 10, 11], name: "코드 function_tools.py",
-      lines: [
-        "for content in st.session_state.chat_session.get_history():",
-        '    with st.chat_message("assistant" if content.role == "model" else "user"):',
-        "        for part in content.parts:",
-        "            if part.text:",
-        "                st.markdown(part.text)",
-        "            if part.function_call:",
-        '                with st.status(f"{part.function_call.name} 함수 호출 요청"):',
-        "                    st.json(part.function_call.args)",
-        "            if part.function_response:",
-        '                with st.status(f"{part.function_response.name} 함수 실행 완료"):',
-        "                    st.json(part.function_response.response)",
-      ],
-    });
+    d.header(s, { kicker: "라이브코딩 해설 · 4단계 빌드업 (2/2)", title: "함수 호출 과정 보여 주기" });
+    // 2026-12-21 사용자 결정: 부제를 빼고 회색 목록 상자로. 6-15에서 본 60~61행은 뺌.
+    codeWithNotes(s, range(62, 70), [
+      "        for part in content.parts:",
+      "            if part.text:",
+      "                st.markdown(part.text)",
+      "            if part.function_call:",
+      '                with st.status(f"{part.function_call.name} 함수 호출 요청"):',
+      "                    st.json(part.function_call.args)",
+      "            if part.function_response:",
+      '                with st.status(f"{part.function_response.name} 함수 실행 완료"):',
+      "                    st.json(part.function_response.response)",
+    ], [
+      "`part.function_call` : 제미나이가 보낸 호출 요청입니다.",
+      "`part.function_response` : 함수를 실행한 결과입니다.",
+      "`st.status()` : 눌러서 펼치는 상자에 담아 보여 줍니다.",
+    ], { file: FILE, hc: 3.4, size: 15, lh: 1.45, focus: [4, 5, 6, 7, 8, 9], gap: 3 });
     s.addNotes(
-      "[8-06 4단계 빌드업 (2/2)] function_tools.py 60~70행. 03 챗봇의 대화 다시 그리기(30~33행)에 조각 종류마다 분기를 더했다(노란 줄 65~70행). 앞 장(8-05)의 갈래 그대로: text는 말풍선 글, function_call은 \"함수 호출 요청\" 상자, function_response는 \"함수 실행 완료\" 상자.\n" +
+      "[8-06 4단계 빌드업 (2/2)] function_tools.py 62~70행. 대화 기록에 함수 호출·실행 상자(st.status)를 표시한다. 기록을 한 줄씩 꺼내 말풍선을 만드는 60~61행은 6-15와 같아 화면에서 뺐다. 03 챗봇의 대화 다시 그리기(30~33행)에 조각 종류마다 분기를 더했다(노란 줄 65~70행). 앞 장(8-05)의 갈래 그대로: text는 말풍선 글, function_call은 \"함수 호출 요청\" 상자, function_response는 \"함수 실행 완료\" 상자.\n" +
         "st.status(말로): 접고 펼치는 상자를 그린다. 눌러서 펼치면 st.json으로 호출 값(args)과 함수가 돌려준 사전(response)이 보인다."
     );
   }
@@ -197,27 +184,27 @@ module.exports = (d, SEC) => {
     d.header(s, {
       kicker: "라이브코딩 해설 · 5단계 빌드업",
       title: "화면 다시 그리기",
-      subtitle: "함수 호출과 응답은 사용자 입력 없이 진행되므로, 그 과정을 보이려면 `st.rerun()`으로 직접 다시 그립니다.",
     });
-    d.code(s, { light: true,
-      x: M.L, y: T, w: M.W, h: H, file: "function_tools.py", start: 73, size: 19, lh: 1.6, focus: [9], name: "코드 function_tools.py",
-      lines: [
-        'if prompt := st.chat_input("챗봇에게 물어보기"):',
-        '    with st.chat_message("user"):',
-        "        st.markdown(prompt)",
-        "",
-        '    with st.chat_message("assistant"):',
-        "        response = st.session_state.chat_session.send_message(prompt)",
-        "        st.markdown(response.text)",
-        "",
-        "    st.rerun()",
-      ],
-    });
+    // 2026-12-21 사용자 결정: 부제의 까닭을 회색 목록 상자 두 줄로.
+    codeWithNotes(s, range(73, 81), [
+      'if prompt := st.chat_input("챗봇에게 물어보기"):',
+      '    with st.chat_message("user"):',
+      "        st.markdown(prompt)",
+      "",
+      '    with st.chat_message("assistant"):',
+      "        response = st.session_state.chat_session.send_message(prompt)",
+      "        st.markdown(response.text)",
+      "",
+      "    st.rerun()",
+    ], [
+      "`send_message()` : 함수 호출과 응답이 사용자 입력 없이 이 안에서 끝납니다.",
+      "`st.rerun()` : 처음부터 다시 실행해 그 과정을 화면에 그립니다.",
+    ], { file: FILE, right: "persona.py에서 더한 줄", hc: 3.85, size: 16.9, focus: [9], gap: 6 });
     s.addNotes(
       "핵심(말로, 화면에는 없음): 처음부터 다시 실행하면, 위쪽 get_history() 반복문이 함수 호출 상자까지 바로 그려 줍니다.\n" +
         "rerun을 쓰는 까닭(말로, 2026-12-10 사용자 설명): Streamlit은 사용자의 상호작용(버튼, 입력 등)이 있을 때 화면을 처음부터 다시 그린다. 그런데 함수를 호출하고 응답하는 과정은 사용자 상호작용 없이 진행되므로 다시 그리는 계기에 들어가지 않는다. 그래서 호출과 응답 과정을 화면에 보이려면 st.rerun()을 명시적으로 불러야 한다.\n" +
         "옛 헤드라인(말로, 2026-12-10 사용자가 권장안 A \"화면 다시 그리기\"를 골라 화면에는 없음): 응답 직후 st.rerun()으로 화면을 바로 갱신합니다.\n" +
-        "옛 부제(말로, 화면에는 없음): 2026-12-07판 \"함수 호출 상자는 위쪽 get_history() 반복문이 그리므로, 처음부터 다시 실행해야 바로 보입니다.\", 처음판 \"입력 블록 맨 끝에 한 줄을 더합니다.\"\n" +
+        "옛 부제(말로, 화면에는 없음): 2026-12-10판 \"함수 호출과 응답은 사용자 입력 없이 진행되므로, 그 과정을 보이려면 st.rerun()으로 직접 다시 그립니다.\", 2026-12-07판 \"함수 호출 상자는 위쪽 get_history() 반복문이 그리므로, 처음부터 다시 실행해야 바로 보입니다.\", 처음판 \"입력 블록 맨 끝에 한 줄을 더합니다.\"\n" +
         "[8-07 5단계 빌드업] function_tools.py 73~81행. st.rerun()으로 즉시 처음부터 다시 실행해, 위쪽 get_history() 반복문이 함수 호출 상자까지 바로 그려 준다.\n" +
         "이 줄이 없으면(말로): 함수 호출 상자는 다음 글을 보낼 때에야 나온다.\n" +
         "참고(말로): 사이드바 색은 이 줄과 상관없이 바뀐다. 사이드바를 그리는 코드(83행~)가 입력 블록 아래에 있어서, change_color가 바꾼 색을 같은 실행에서 바로 읽기 때문."
@@ -230,14 +217,12 @@ module.exports = (d, SEC) => {
     d.header(s, {
       kicker: "실행·일부 수정 · 실습",
       title: "내 감정을 알아주는 챗봇",
-      subtitle: "‘내 감정을 알아주는 챗봇’을 실행하고 시험합니다.",
+      subtitle: "챗봇을 실행하고 아래 말을 하나씩 보내 봅니다.",
     });
     // 2026-12-10 사용자 요청: 실행 명령 상자를 맨 아래로. 옛 부제 "Ctrl + C로 이전 앱을 끈 뒤 실행합니다."는 말로(노트). 명령 상자 이름표는 "Streamlit 실행"
     const ht = 1.2; // 밝은 터미널 머리 띠만큼 키움(2026-12-19)
-    const y2 = T;
-    d.txt(s, [{ t: "테스트 대화", size: 12, bold: true, color: HEX.steel }], { x: M.L, y: y2, w: 2, h: 0.3, valign: "middle", boldColor: HEX.steel });
-    const qy = y2 + 0.36;
-    const hq = B - qy - 0.25 - ht; // 2026-12-07 확인 상자를 지워 카드를 키움
+    const qy = T;
+    const hq = B - qy - 0.25 - ht; // 2026-12-07 확인 상자, 2026-12-21 작은 글 "테스트 대화"를 빼고 카드를 키움
     const qw = (M.W - G * 2) / 3;
     [["“오늘 좀 우울해”"], ["“내일 여행 가서 설레!”"], ["“비 오는 날 창가 같은", "색으로 바꿔 줘”"]].forEach((q, i) => {
       const x = M.L + i * (qw + G);
@@ -259,26 +244,25 @@ module.exports = (d, SEC) => {
   {
     const s = d.slide("8-09", "CONTENT", SEC);
     d.header(s, { kicker: "원리 갈무리 · 전체 회고", title: "챗봇을 넘어 ‘AI 에이전트’로" });
-    const y2 = T0 + 0.1;
-    d.txt(s, [{ t: "AI 에이전트의 3박자", size: 12, bold: true, color: HEX.steel }], { x: M.L, y: y2, w: 3, h: 0.3, valign: "middle", boldColor: HEX.steel });
-    const cy = y2 + 0.4;
-    const ch = B - cy;
-    const aw = 0.55;
-    const cw = (M.W - aw * 2) / 3;
-    [
-      { title: "스스로 판단", who: "모델", tone: "violet" },
-      { title: "도구 실행", who: "코드", tone: "blue" },
-      { title: "결과 확인 후 응답", who: "모델", tone: "violet" },
-    ].forEach((c, i) => {
-      const x = M.L + i * (cw + aw);
-      const tone = TINT[c.tone];
-      d.box(s, { x, y: cy, w: cw, h: ch, fill: tone.bg, line: null, radius: R.xl });
-      d.txt(s, [{ t: c.title, size: 30, bold: true, color: K.ink, align: "center" }, { t: c.who, size: 22, bold: true, color: tone.fg, align: "center", gap: 10 }], { x, y: cy, w: cw, h: ch, valign: "middle", boldColor: null, lh: 1.35 });
-      if (i < 2) d.txt(s, [{ t: "→", size: 28, bold: true, color: HEX.steel, align: "center" }], { x: x + cw, y: cy, w: aw, h: ch, valign: "middle", lh: 1.1 });
+    // 2026-12-21 사용자 결정: 큰 글자 세 장 + 오늘 만든 챗봇의 예. 초록 = 제미나이, 파랑 = 우리 앱.
+    const gap = 0.6, yMid = (T0 + B) / 2;
+    const model = { tone: TINT.green, color: COLOR.server, name: "제미나이" };
+    threeSides(s, [
+      { ...model, big: "판단", lines: [], what: "어떤 도구를 쓸지 고릅니다", ex: "“우울하니 하늘색으로”" },
+      { tone: TINT.blue, color: COLOR.laptop, name: "우리 앱", big: "실행", lines: [], what: "고른 도구를 실행합니다", code: 'change_color("#87CEEB")' },
+      { ...model, big: "응답", lines: [], what: "결과를 보고 답합니다", ex: "“하늘색으로 바꿨어요”" },
+    ], {
+      gap, dy: 0.25,
+      extra: (item, x, cw, y, i) => {
+        label(s, item.what, x, y + 2.2, cw, 0.5, { size: 20 });
+        if (item.code) mono(s, item.code, x, y + 2.85, cw, 0.5, { size: 16, bold: true });
+        else label(s, item.ex, x, y + 2.85, cw, 0.5, { size: 20, bold: true });
+        if (i < 2) arrow(s, x + cw + 0.08, yMid, x + cw + gap - 0.08, yMid, HEX.slate, 4);
+      },
     });
     s.addNotes(
       "핵심(말로, 화면에는 없음): 어떤 도구를 쓸지 판단은 모델이, 실제 실행은 코드가 맡습니다.\n" +
-        "[8-09 원리 갈무리와 전체 회고] AI 에이전트의 3박자: 스스로 판단(모델) → 도구 실행(코드) → 결과 확인 후 응답(모델).\n" +
+        "[8-09 원리 갈무리와 전체 회고] AI 에이전트의 3박자(말로): 스스로 판단(모델) → 도구 실행(코드) → 결과 확인 후 응답(모델). 화면에서는 모델을 제미나이, 코드를 우리 앱으로 적고 감정 챗봇의 예를 넣었다(2026-12-21).\n" +
         "핵심 카피 뒷문장(말로): 도구가 많아지고 이 과정이 되풀이되면 더 복잡한 일을 해내는 에이전트가 됩니다.\n" +
         "전체 흐름(말로): 01 카운터(st.session_state) → 02 에코봇(chat_message, chat_input) → 03 제미나이 챗봇(@st.cache_resource, chat_session) → 04 페르소나(system_instruction) → 05 감정 챗봇(tools=[change_color]).\n" +
         "기획안에는 이 장에 정적 도해 S1(프로젝트 로드맵)이 있으나 정보량 때문에 뺐다. 옛 S3-01 표지의 S1 자리도 2026-12-10에 지웠으므로 3차시 화면에는 S1 그림이 없다. 필요하면 1차시 전체 로드맵 장(0-02)의 S1 그림을 띄운다."
@@ -289,21 +273,12 @@ module.exports = (d, SEC) => {
   {
     const s = d.slide("8-10", "CONTENT", SEC);
     d.header(s, { kicker: "다음 단계 · 저장소 확장 예제", title: "확장 예제" });
-    const cw = (M.W - G * 2) / 3;
-    const hc = B - T0;
-    const cards = [
-      { id: "E1", path: "examples/E1_stream", title: "스트리밍 응답", body: "타자 치듯 글자가 실시간으로 나옵니다", tone: "blue" },
-      { id: "E2", path: "examples/E2_system_prompt", title: "시스템 프롬프트 파일 분리", body: "긴 시스템 프롬프트를 마크다운 파일로 나눠 관리합니다", tone: "violet" },
-      { id: "E3", path: "examples/E3_pixel", title: "아두이노 네오픽셀", body: "시리얼 통신으로 실제 네오픽셀 조명 색을 바꿉니다", tone: "orange" },
-    ];
-    cards.forEach((c, i) => {
-      const x = M.L + i * (cw + G);
-      const tone = TINT[c.tone];
-      d.box(s, { x, y: T0, w: cw, h: hc });
-      d.txt(s, [{ t: [{ text: c.id, options: { fontSize: 44, bold: true, color: tone.fg } }], lh: 1.1 }], { x: x + 0.35, y: T0 + 0.35, w: 1.8, h: 0.8, valign: "middle" });
-      d.txt(s, [{ t: [{ text: c.path, options: { fontSize: 14, fontFace: MONO, color: HEX.slate } }] }], { x: x + 0.35, y: T0 + 1.25, w: cw - 0.7, h: 0.34, valign: "middle", wrap: false });
-      d.txt(s, [{ t: c.title, size: 21, bold: true, color: K.ink }, { t: c.body, size: 19, gap: 14 }], { x: x + 0.35, y: T0 + 1.95, w: cw - 0.7, h: hc - 1.95 - 0.35, lh: 1.45 });
-    });
+    // 2026-12-21 사용자 결정: 흰 카드 세 장을 7-04와 같은 큰 글자 세 장으로.
+    threeSides(s, [
+      { big: "E1", tone: TINT.blue, color: COLOR.laptop, name: "스트리밍 응답", lines: ["타자 치듯 글자가", "실시간으로 나옵니다"], path: "examples/E1_stream" },
+      { big: "E2", tone: TINT.violet, color: COLOR.api, name: "시스템 프롬프트 파일 분리", lines: ["긴 시스템 프롬프트를", "파일로 나눠 관리합니다"], path: "examples/E2_system_prompt" },
+      { big: "E3", tone: TINT.orange, color: COLOR.key, name: "아두이노 네오픽셀", lines: ["실제 네오픽셀 조명의", "색을 바꿉니다"], path: "examples/E3_pixel" },
+    ], { extra: (item, x, cw, y) => mono(s, item.path, x, y + 3.65, cw, 0.4, { size: 14, color: HEX.slate }) });
     s.addNotes("[8-10 다음 단계] 수업이 끝난 뒤에도 같은 저장소에서 바로 실행해 볼 수 있다. examples/E1_stream(타자 치듯 글자가 실시간으로 나오는 스트리밍 응답, st.write_stream), examples/E2_system_prompt(긴 시스템 프롬프트를 마크다운 파일로 분리해 관리하기), examples/E3_pixel(시리얼 통신으로 실제 아두이노 네오픽셀 조명 색 바꾸기, change_color가 실제 조명을 바꿈).");
   }
 };
