@@ -5,6 +5,8 @@ const { T, T0, B, H, G } = require("./area");
 const { makeBrowser } = require("./browser");
 const { relAlt } = require("../lib");
 const CAP = path.join(__dirname, "..", "assets", "captures");
+const REPO = path.join(__dirname, "../../../..");
+const MEDIA = "docs/slides/deck/assets/media/lesson2";
 
 module.exports = (d, SEC) => {
   const { K, M, px } = d;
@@ -49,7 +51,7 @@ module.exports = (d, SEC) => {
       subtitle: "`examples/02_echobot/echobot.py`",
     });
     d.code(s, { light: true,
-      x: M.L, y: T, w: M.W, h: H, file: "app.py", size: 15.5, name: "코드 app.py",
+      x: M.L, y: T, w: M.W, h: H, file: "app.py", size: 15.5, lh: 1.4, name: "코드 app.py",
       lines: [
         "import streamlit as st",
         "",
@@ -118,7 +120,7 @@ module.exports = (d, SEC) => {
       subtitle: "입력한 글과 챗봇의 답을 대화 목록 `messages`에 차례로 저장합니다.",
     });
     d.code(s, { light: true,
-      x: M.L, y: T, w: M.W, h: H, file: "app.py", right: "더한 줄을 노랗게 표시", start: 10, size: 16, focus: [2, 9], name: "코드 app.py",
+      x: M.L, y: T, w: M.W, h: H, file: "app.py", right: "더한 줄을 노랗게 표시", start: 10, size: 16, lh: 1.75, focus: [2, 9], name: "코드 app.py",
       lines: [
         'if prompt := st.chat_input("따라쟁이에게 물어보기"):',
         '    st.session_state.messages.append({"role": "user", "content": prompt})',
@@ -214,16 +216,19 @@ module.exports = (d, SEC) => {
   {
     const s = d.slide("4-07", "CONTENT", SEC);
     d.header(s, { kicker: "원리 정리", title: "에코봇 실행 흐름" });
-    d.placeholder(s, {
-      kind: "motion", id: "M2", x: M.L, y: T0, w: M.W, h: B - T0,
-      title: "에코봇이 대화를 화면에 그리는 순서",
-      name: "`echobot-loop` · 신규 제안 (제작 여부 확정 필요)",
-      desc: ["입력 → 재실행으로 화면 비움 → 저장된 대화 다시 그리기 → 새 말풍선 추가 및 저장"],
-      note: "1막: 새 글을 입력하면 화면을 처음부터 다시 그립니다. · 2막: 저장된 대화를 먼저 그린 뒤 새 말풍선을 아래에 덧붙입니다.",
+    // 2026-12-21 사용자가 모션 시안 10개 중 I(코드 블록과 화면을 같은 색으로)를 골라 자리 표시 대신 넣음. 1920×852라 본문 자리에 꼭 맞는다.
+    d.video(s, {
+      file: path.join(REPO, MEDIA, "echobot-loop.mp4"), cover: path.join(REPO, MEDIA, "echobot-loop.png"),
+      x: M.L, y: T0, w: M.W, h: (M.W * 852) / 1920, sec: 17, name: "모션 도해 M2",
+      alt: "글을 세 번 입력하는 동안 코드의 for 블록이 저장된 대화를 파란 테두리로 다시 그리고 if 블록이 새 말풍선을 초록 테두리로 더하는 모습",
     });
     s.addNotes(
       "[4-07 원리 정리: 에코봇 실행 흐름] 말로: 채팅 앱의 본질은 ‘저장된 대화 다시 그리기 + 새 말풍선 덧붙이기’의 반복입니다. 이제 response = prompt 딱 이 한 자리(echobot.py 22행)를 제미나이 호출로 바꾸면 진짜 AI 챗봇이 됩니다!\n" +
-        "자리 표시 M2(모션 도해 echobot-loop, 신규 제안 · 제작 여부 확정 필요): 요소 = st.session_state.messages 리스트, 채팅 화면(st.chat_message 말풍선들), 입력창(st.chat_input). 동작 = 사용자가 두 번째 글을 입력하면 ① 재실행과 함께 화면이 비워지고 → ② messages 리스트에 있던 이전 대화가 순서대로 먼저 다시 그려진 뒤 → ③ 새 질문·답변 말풍선이 추가되며 리스트에도 저장된다. 1막: 새 글을 입력하면 화면을 처음부터 다시 그립니다. 2막: 저장된 대화를 먼저 그린 뒤 새 말풍선을 아래에 덧붙입니다."
+        "영상(모션 도해 M2, 17초, 소리 없음): 다음(클릭·화살표)을 누르면 시작하고, 재생 중 영상을 누르면 멈춘다. 왼쪽은 앞 장(4-06)의 7~24행이고, 긴 append(...) 안쪽과 입력창 안내 글은 …로 줄였다.\n" +
+        "색: 회색 = 빈 목록 준비, 파랑 = for 블록과 다시 그린 말풍선, 초록 = if 블록과 새 말풍선, 빨강 = 처음부터 다시 실행.\n" +
+        "짚을 곳: ① 앱을 열 때 회색 블록이 빈 목록을 한 번 만든다. ② ‘안녕’을 보내면 저장된 대화가 없어 초록 말풍선 두 개만 생긴다. ③ ‘반가워’를 보내면 화면이 비워지고 파랑 블록이 ‘안녕’ 두 개를 먼저 다시 그린 뒤 초록 말풍선이 붙는다. ④ ‘잘 가’에서는 파랑이 네 개로 늘고 초록은 그대로 두 개다. 마지막 장면에서 멈춘다.\n" +
+        "참고(말로): 회색 블록의 if 줄은 매번 확인하지만, 목록이 이미 있으면 안쪽 줄은 건너뛴다.\n" +
+        `영상 파일 ${MEDIA}/echobot-loop.mp4`
     );
   }
 };

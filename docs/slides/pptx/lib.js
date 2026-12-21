@@ -520,8 +520,10 @@ function createDeck({ title, subject }) {
     const need = cy - o.y + o.lines.length * lineIn + px(10);
     if (need > o.h + 0.02) warn(`코드 카드 높이 부족: 필요 ${need.toFixed(2)} > ${o.h.toFixed(2)}in`);
     // 강조 줄(2026-12-20 구간 3 B안): 글자 밑에 연한 노란 띠 + 왼쪽 진한 막대. 그림으로 맞춘 위치라 0.03in 내림.
+    // 줄 간격이 1.5보다 넓으면 글자가 줄 아래쪽으로 처지므로 띠도 그만큼 내린다(2026-12-21 4-04).
+    const drop = 0.03 + ((Math.max(lh - 1.5, 0) * size) / 72) * 0.42;
     (o.focus || []).forEach((n) => {
-      const y = cy + (n - 1) * lineIn + 0.03;
+      const y = cy + (n - 1) * lineIn + drop;
       slide.addShape(SH_RECT, { x: o.x + 0.012, y, w: o.w - 0.024, h: lineIn, fill: { color: "F5C400", transparency: 82 }, line: { type: "none" } });
       slide.addShape(SH_RECT, { x: o.x + 0.012, y, w: px(3), h: lineIn, fill: { color: "E0A800" }, line: { type: "none" } });
     });
