@@ -233,7 +233,7 @@ if st.button("저를 눌러주세요!"):
 
 [01 카운터](examples/01_counter/)에는 파일이 두 개 있습니다. 값이 지워지는 카운터를 먼저 실행해 보고, 그다음 `st.session_state`로 고칩니다.
 
-#### 반응형과 재실행
+#### 반응형: 처음부터 다시 실행
 
 버튼을 누르거나 글을 입력하면 Streamlit은 **스크립트 전체를 위에서부터 다시 실행**합니다. 그래서 일반 변수는 실행될 때마다 처음 값으로 돌아갑니다.
 
@@ -269,7 +269,7 @@ uv run streamlit run examples/01_counter/inmemory_counter.py
 
 #### st.session_state
 
-`st.session_state`는 재실행해도 값이 남아 있는 저장소입니다. 처음 한 번만 값을 만들고, 그다음부터는 저장된 값을 꺼내 씁니다.
+`st.session_state`는 다시 실행되어도 값이 남아 있는 저장소입니다. 처음 한 번만 값을 만들고, 그다음부터는 저장된 값을 꺼내 씁니다.
 
 [01 session_counter.py](examples/01_counter/session_counter.py):
 
@@ -352,7 +352,7 @@ if prompt := st.chat_input("따라쟁이에게 물어보기"):
 ]
 ```
 
-재실행되면 화면이 처음부터 다시 그려지므로 앞서 나눈 대화도 화면에서 사라집니다. 그래서 스크립트 앞부분에서 `messages`를 돌면서 지금까지의 대화를 매번 다시 출력합니다.
+다시 실행되면 화면이 처음부터 새로 그려지므로 앞서 나눈 대화도 화면에서 사라집니다. 그래서 스크립트 앞부분에서 `messages`를 돌면서 지금까지의 대화를 매번 다시 출력합니다.
 
 **실행 흐름**
 
@@ -412,7 +412,7 @@ uv run streamlit run examples/03_chatbot/chatbot.py
 
 **연결은 한 번만: `@st.cache_resource`**
 
-재실행될 때마다 제미나이 클라이언트를 새로 만들면 낭비입니다. `@st.cache_resource`를 붙인 함수는 처음 한 번만 실행되고, 그다음부터는 만들어 둔 `client`(연결 정보)를 그대로 돌려줍니다.
+다시 실행될 때마다 제미나이 클라이언트를 새로 만들면 낭비입니다. `@st.cache_resource`를 붙인 함수는 처음 한 번만 실행되고, 그다음부터는 만들어 둔 `client`(연결 정보)를 그대로 돌려줍니다.
 
 ```python
 @st.cache_resource
@@ -432,7 +432,7 @@ client = get_client()
 - `load_dotenv()`는 `.env` 파일의 내용을 환경 변수로 읽어 들입니다. `os.getenv("GEMINI_API_KEY")`는 그중 `GEMINI_API_KEY`의 값을 꺼냅니다.
 - 키가 없으면 `st.error`로 빨간 안내 상자를 보여 주고, `st.stop()`으로 그 아래 코드를 실행하지 않고 멈춥니다.
 
-`st.session_state`와 `@st.cache_resource`는 둘 다 재실행해도 값이 남지만 쓰임이 다릅니다.
+`st.session_state`와 `@st.cache_resource`는 둘 다 다시 실행되어도 값이 남지만 쓰임이 다릅니다.
 
 | | `st.session_state` | `@st.cache_resource` |
 |---|---|---|
@@ -444,7 +444,7 @@ client = get_client()
 
 **대화 기록은 `st.session_state`에**
 
-챗 세션(`chat_session`)은 지금까지 주고받은 대화를 기억합니다. 이것을 `st.session_state`에 넣어 두면 재실행되어도 대화가 이어집니다. 메시지를 보낼 때는 `send_message`를 씁니다.
+챗 세션(`chat_session`)은 지금까지 주고받은 대화를 기억합니다. 이것을 `st.session_state`에 넣어 두면 다시 실행되어도 대화가 이어집니다. 메시지를 보낼 때는 `send_message`를 씁니다.
 
 ```python
 if "chat_session" not in st.session_state:
