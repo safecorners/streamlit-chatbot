@@ -674,14 +674,14 @@ for content in st.session_state.chat_session.get_history():
                 with st.status(f"{part.function_call.name} 함수 호출 요청"):
                     st.json(part.function_call.args)
             if part.function_response:
-                with st.status(f"{part.function_response.name} 함수 실행 완료"):
+                with st.status(f"{part.function_response.name} 함수 실행 결과"):
                     st.json(part.function_response.response)
 ```
 
 - 03·04 예제의 기록에는 `text` 파트만 있었습니다. 05 예제에는 `function_call`과 `function_response` 파트도 있어서, 파트마다 어떤 종류인지 `if`로 확인하고 그립니다. 파트 종류는 위 [응답(response) 구조](#4-응답response-구조) 그림에 있습니다.
 - 글을 한 번 보내면 `get_history()`에 Content 4개가 쌓입니다: 사용자 글(`user`) → `function_call`(`model`) → `function_response`(`user`) → 답변 글(`model`).
 - `st.status`는 눌러서 펼치는 상자입니다. 함수 호출 요청과 실행 결과를 이 상자에 담습니다.
-- "함수 실행 완료" 상자는 사용자 말풍선에 나옵니다. `function_response`의 `role`이 `user`이기 때문입니다. 제미나이가 만들지 않은 내용은 모두 `user` 쪽에 놓입니다.
+- "함수 실행 결과" 상자는 사용자 말풍선에 나옵니다. `function_response`의 `role`이 `user`이기 때문입니다. 제미나이가 만들지 않은 내용은 모두 `user` 쪽에 놓입니다.
 
 **바로 다시 그리기: `st.rerun()`**
 
@@ -705,9 +705,14 @@ if prompt := st.chat_input("챗봇에게 물어보기"):
 uv run streamlit run examples/05_function_tools/function_tools.py
 ```
 
-확인: "오늘 좀 우울해"처럼 기분을 말하면 사이드바의 색이 바뀌고, 대화에 "change_color 함수 호출 요청"과 "change_color 함수 실행 완료" 상자가 나오면 됩니다.
+확인: "오늘 좀 우울해"처럼 기분을 말하면 사이드바의 색이 바뀌고, 대화에 "change_color 함수 호출 요청"과 "change_color 함수 실행 결과" 상자가 나오면 됩니다.
 
-도구를 부를지는 제미나이가 판단합니다. 가끔 함수를 부르지 않고 색을 바꿨다고만 답할 때가 있습니다. 상자가 없으면 함수는 실행되지 않은 것입니다.
+도구를 부를지는 제미나이가 판단합니다. "1+1은?"처럼 색이나 기분과 관계없는 말에는 답만 하고, 색도 상자도 그대로입니다.
+
+기분을 말했는데 상자가 나오지 않으면 이렇게 합니다.
+
+- 오류 없이 답만 나왔을 때: 제미나이가 함수를 부르지 않고 색을 바꿨다고만 답한 것입니다. 한 번 더 말해 봅니다.
+- 오류가 났을 때: 함수가 실행됐는지 알 수 없습니다. 색은 바뀌었는데 답을 받다가 끊겼을 수도 있습니다. 잠시 기다렸다가 `F5`를 눌러 새로 시작하고 다시 보냅니다.
 
 **AI 에이전트**
 

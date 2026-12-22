@@ -62,7 +62,7 @@ for content in st.session_state.chat_session.get_history():
                 with st.status(f"{part.function_call.name} 함수 호출 요청"):
                     st.json(part.function_call.args)
             if part.function_response:
-                with st.status(f"{part.function_response.name} 함수 실행 완료"):
+                with st.status(f"{part.function_response.name} 함수 실행 결과"):
                     st.json(part.function_response.response)
 
 
