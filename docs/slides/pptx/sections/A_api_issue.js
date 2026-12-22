@@ -1,12 +1,13 @@
 "use strict";
-/** 부록 A 제미나이 API 발급 (A-01 ~ A-20) */
+/** 부록 A 제미나이 API 발급 (A-01 ~ A-21) */
 const path = require("path");
 const fs = require("fs");
 const { relAlt } = require("../lib");
 const { T, B, H, G } = require("./area");
+const { makeFigures } = require("./figures");
 
 module.exports = (d, SEC) => {
-  const { K, TINT, M, R, px } = d;
+  const { K, HEX, TINT, M, R, px } = d;
 
   // 화면 캡처(assets/captures/)를 테두리 상자 안에 넣는다. 그림은 자리 비율에 맞춰 잘라 찍었다
   // (비율은 A-01 ~ A-20 블록 위 주석 참고). 2026-12-10·11 플레이라이트로 찍음.
@@ -129,12 +130,11 @@ module.exports = (d, SEC) => {
     });
     stepSlide({
       ...g, id: "A-06", cur: 2, shot: "A-06.png",
-      callout: { tone: "blue", label: "수업 당일", body: "강사가 나눠 준 키를 씁니다. 이 방법은 수업 뒤 내 키를 만들 때 씁니다." },
       notes:
         old + "[A-06 API 키 3/3: 키 복사] [API 키] 목록에서 키를 복사한다. 구간 5에서 .env에 붙여 넣는다.\n" +
-        "말로: 수업 당일에는 편의를 위해 강사가 나눠 준 키를 쓴다. 이 장들은 수업 뒤 자기 키를 만들 때 보는 방법이다.\n" +
+        "수업 당일(말로, 2026-12-22 사용자 요청으로 상자를 빼 화면에는 없음): 수업 당일에는 편의를 위해 강사가 나눠 준 키를 쓴다. 이 장들은 수업 뒤 자기 키를 만들 때 보는 방법이다.\n" +
         "말로(다음 장들로 잇기): 여기부터는 왼쪽 메뉴의 '사용량 및 결제' 묶음을 사용량 → 비율 제한 → 결제(선불 전환·충전) → 지출 순서로 짚는다. 메뉴에서는 [지출]이 [결제]보다 위에 있지만, 결제부터 본다.\n" +
-        "화면 캡처: assets/captures/A-06.png. [API 키] 목록의 복사 아이콘에 빨간 테두리. 키 끝자리·프로젝트 ID는 가림.",
+        "화면 캡처: assets/captures/A-06.png. [API 키] 목록의 복사 아이콘에 빨간 테두리. 키 끝자리·프로젝트 ID는 가림. 2026-12-22 상자를 빼며 넓은 칸 비율에 맞춰 아래 빈 곳을 잘라 냄.",
     });
   }
 
@@ -331,5 +331,50 @@ module.exports = (d, SEC) => {
         "참고(문서 내용): 프로젝트의 소유자·편집자·관리자만 설정할 수 있다. 실험 기능이고, 사용량 반영이 10분쯤 늦어 그사이 한도를 넘을 수 있다(배치 작업처럼 오래 도는 요청은 더 넘을 수 있음). 이와 별도로 결제 계정에는 등급별 월 상한(1등급 250달러, 2등급 2,000달러)이 있어, 거기에 닿으면 다음 달 1일까지 그 계정의 모든 프로젝트가 멈춘다. 청구서(오프라인) 결제 계정에서는 쓸 수 없다.\n" +
         "화면 캡처: assets/captures/A-20.png (2026-12-11 사용자 요청으로 창만 열어 찍음). [지출 한도 수정]을 눌러 뜨는 창(금액 칸과 저장 단추). 값은 바꾸지 않고 취소로 닫았다.",
     });
+  }
+
+  // ═════════ A-21 강의용 키는 수업 뒤 바로 삭제 ═════════
+  // 2026-12-22 사용자 요청으로 새로 만든 장(A-06, A-20의 상자에 넣었다가 뺌). 강사용: 수업 전 → 수업 중 → 수업 뒤.
+  {
+    const { COLOR, label, arrow, key, laptop } = makeFigures(d);
+    const s = d.slide("A-21", "CONTENT", SEC);
+    d.header(s, {
+      kicker: "키 관리 · 강의용 키",
+      title: "강의용 키는 수업 뒤 바로 삭제",
+      subtitle: "강의용으로 임시 발급한 키는 수업이 끝나면 **[API 키]** 목록에서 삭제합니다.",
+    });
+    const gap = 0.7, cw = (M.W - gap * 2) / 3, cy = T + 2.15; // cy: 그림 가운데
+    const steps = [
+      { when: "수업 전", main: "강의용 키 발급", desc: "내가 쓰는 키와 따로 만듭니다", tone: TINT.blue, draw: (cx) => key(s, cx - 0.95, cy - 0.4, 1.9) },
+      {
+        when: "수업 중", main: "수강생에게 나눠 주기", desc: "모두 같은 키를 씁니다", tone: TINT.blue,
+        draw: (cx) => [-1.04, 0, 1.04].forEach((dx) => {
+          laptop(s, cx + dx - 0.45, cy - 0.27, 0.9);
+          key(s, cx + dx - 0.2, cy - 0.12, 0.4);
+        }),
+      },
+      {
+        when: "수업 뒤", main: "바로 삭제", desc: "나눠 준 키를 더는 쓸 수 없습니다", tone: TINT.red, last: true,
+        draw: (cx) => {
+          key(s, cx - 0.95, cy - 0.4, 1.9, HEX.stone);
+          s.addShape("mathMultiply", { x: cx - 0.7, y: cy - 0.7, w: 1.4, h: 1.4, fill: { color: K.crimson }, line: { type: "none" } });
+        },
+      },
+    ];
+    steps.forEach((st, i) => {
+      const x = M.L + i * (cw + gap);
+      d.box(s, { x, y: T, w: cw, h: H, fill: st.last ? st.tone.bg : K.canvas, line: st.last ? K.crimson : HEX.borderStrong, lineW: st.last ? 2.5 : 1.5 });
+      label(s, st.when, x, T + 0.3, cw, 0.5, { size: 22, bold: true, color: st.tone.fg });
+      st.draw(x + cw / 2);
+      label(s, st.main, x, B - 1.6, cw, 0.6, { size: 26, bold: true });
+      label(s, st.desc, x, B - 0.95, cw, 0.45, { size: 17, color: HEX.slate });
+      if (i < 2) arrow(s, x + cw + 0.1, cy, x + cw + gap - 0.1, cy, HEX.steel, 4);
+    });
+    s.addNotes(
+      "[A-21 강의용 키는 수업 뒤 바로 삭제] 2026-12-22 사용자 요청으로 새로 만든 강사용 장. 강의할 때마다 키를 새로 발급하고 수업이 끝나면 지우는 습관을 보여 준다.\n" +
+        "말로: 여러 사람에게 나눠 준 키를 남겨 두면 누가 쓰는지 알 수 없고, 요금은 내 프로젝트로 나온다. 그래서 내가 쓰는 키와 따로 만들어 나눠 주고, 수업이 끝나면 [API 키] 목록(A-06 화면, https://aistudio.google.com/apikey)에서 바로 삭제한다.\n" +
+        "미리 알리기: 키를 삭제하면 수강생 .env에 넣은 키도 더는 쓸 수 없다. 계속 쓸 사람은 자기 키를 만들어(A-04 ~ A-06) .env의 값을 바꿔 넣으라고 수업이 끝나기 전에 말한다.\n" +
+        "확인할 것: 삭제 단추의 이름과 자리는 공식 문서에 없어(2026-12-22 확인) 화면에 적지 않았다."
+    );
   }
 };
