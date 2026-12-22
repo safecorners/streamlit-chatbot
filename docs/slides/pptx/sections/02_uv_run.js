@@ -22,13 +22,17 @@ module.exports = (d, SEC) => {
       title: "uv 설치",
       subtitle: "설치 스크립트를 복사합니다.", // 2026-12-19 사용자 요청: 문서 주소에서 바꿈. 주소는 아래 회색 캡션에 남는다.
     });
-    siteShot(s, "2-01.png", UV_URL);
+    // 2026-12-22 사용자 요청: 왼쪽 메뉴의 Installation과 복사할 명령 블록에 빨간 테두리(1-04와 같은 모양). 2-01.png(2520×920)에서 잰 값
+    siteShot(s, "2-01.png", UV_URL, undefined, [
+      [52 / 2520, 274 / 920, 192 / 2520, 52 / 920],
+      [560 / 2520, 490 / 920, 1400 / 2520, 100 / 920],
+    ]);
     s.addNotes(
       "[2-01 환경 설정 4단계] 핵심(말로, 화면에는 없음): 파이썬과 라이브러리를 한 번에 맞춰 주는 uv를 설치합니다(옛 헤드라인).\n" +
         "말로(2026-12-19 화면에서 뺀 단계): ① 브라우저에서 uv 설치 문서를 연다(검색창에 'uv installation'을 쳐서 docs.astral.sh 문서로 들어가도 된다). ② Standalone installer에서 Windows 탭을 누른다. ③ 명령 오른쪽의 복사 단추를 눌러 복사한다. ④ VS Code 아래 터미널에 붙여 넣고 Enter.\n" +
         "명령(문서와 같음): powershell -ExecutionPolicy ByPass -c \"irm https://astral.sh/uv/install.ps1 | iex\"\n" +
         "설치가 끝난 뒤 VS Code 재시작과 uv --version 확인(전원 확인)은 다음 장(2-02 설치 확인)에서 한다.\n" +
-        "화면 캡처: assets/captures/2-01.png. docs.astral.sh 설치 문서의 Standalone installer, Windows 탭을 누른 화면(윈도우 브라우저로 보이게 찍음, 2026-12-19, uv 0.14.0). 아래 버전 지정 명령은 쓰지 않는다.\n" +
+        "화면 캡처: assets/captures/2-01.png. docs.astral.sh 설치 문서의 Standalone installer, Windows 탭을 누른 화면(윈도우 브라우저로 보이게 찍음, 2026-12-19, uv 0.14.0). 빨간 테두리(왼쪽 메뉴 Installation, 복사할 명령 블록)는 슬라이드에서 그린 도형. 아래 버전 지정 명령은 쓰지 않는다.\n" +
         "자리 표시 M5(모션 도해 setup-terminal)의 앞부분 자리는 2026-12-19에 이 장에서 뺐다. 요소 = VS Code 터미널, 차례로 입력하는 명령(uv 설치 → uv --version → uv python install → uv sync → uv run streamlit run app.py), 명령마다 생기는 것(uv, 파이썬 3.12, .venv, 브라우저 화면). 핵심 문구 = 명령 하나에 준비물 하나가 생깁니다.\n" +
         `이미 있는 파일 ${MEDIA}/setup-terminal-a.mp4 (전체: setup-terminal.mp4)`
     );
