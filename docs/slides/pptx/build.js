@@ -52,7 +52,7 @@ const SECTIONS = [
       "차시 대표 메시지(말로): 시스템 프롬프트가 ‘역할과 말투’를 정한다면, 함수 호출은 챗봇에게 ‘손발’을 달아 줍니다.\n" +
       `제작 로드맵${ROADMAP}: [1 개발 환경] → [2 Streamlit 소개] → [3 에코봇] → [4 제미나이 챗봇] → 이번 차시 [5 페르소나] → [6 감정 챗봇: 도구로 행동하기].`,
   },
-  { file: "08_function_tools", title: "8 Function tools (25분)", notes: "25분 = 함수 호출 20분 + 정리 및 다음 단계 5분." },
+  { file: "08_function_tools", title: "8 Function tools (25분)", notes: "25분 = 함수 호출 20분 + 정리 및 다음 단계 5분. 이 장은 30초.\n다음 장으로 이어 주는 말: 제미나이에게 색 바꾸기를 맡기기 전에, 우리가 버튼으로 색을 바꾸는 앱부터 만져 보겠습니다." },
   { file: "A_api_issue", title: "부록 A 제미나이 API 발급 (수업 뒤 참고용)" },
   { file: "B_setup_errors", title: "부록 B 설치 오류 표 (오류가 났을 때)" },
 ];
