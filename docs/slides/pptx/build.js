@@ -24,19 +24,21 @@ const { execFileSync } = require("child_process");
 const path = require("path");
 const { createDeck } = require("./lib");
 const { noteText } = require("./notes");
+const addGoals = require("./sections/goals");
 
 const OUT = path.join(__dirname, "..", "deck", "streamlit-chatbot.pptx");
 
+// lesson: 차시가 시작하는 구간. 오프너 앞에 그 차시의 학습 목표 장을 둔다(sections/goals.js, 2026-12-23).
 // title: PowerPoint 구간 이름이자 구간 파일 이름(끝의 괄호는 파일 이름에서 빠짐). 오프너 노트는 notes.js의 "구간 n 오프너".
 const SECTIONS = [
   { file: "00_cover", title: "0 표지와 전체 로드맵", opener: false },
-  { file: "01_setup", title: "1 개발 환경 설정 (구간 2와 합쳐 25분)" },
+  { file: "01_setup", title: "1 개발 환경 설정 (구간 2와 합쳐 25분)", lesson: 1 },
   { file: "02_uv_run", title: "2 uv 명령어와 Streamlit 실행 (구간 1과 합쳐 25분)" },
   { file: "03_streamlit_basics", title: "3 Streamlit 기본 개념 (15분)" },
-  { file: "04_echobot", title: "4 에코봇 (10분)" },
+  { file: "04_echobot", title: "4 에코봇 (10분)", lesson: 2 },
   { file: "05_api_key", title: "5 API 개념과 키 설정 (5분)" },
   { file: "06_chatbot", title: "6 제미나이 챗봇 (25분)" },
-  { file: "07_persona", title: "7 페르소나로 익히는 시스템 프롬프트 (15분)" },
+  { file: "07_persona", title: "7 페르소나로 익히는 시스템 프롬프트 (15분)", lesson: 3 },
   { file: "08_function_tools", title: "8 Function tools (25분)" },
   { file: "A_api_issue", title: "부록 A 제미나이 API 발급 (수업 뒤 참고용)" },
   { file: "B_setup_errors", title: "부록 B 설치 오류 표 (오류가 났을 때)" },
@@ -46,6 +48,7 @@ const d = createDeck({ title: "AI × Streamlit: 파이썬으로 완성하는 나
 SECTIONS.forEach(({ title }) => d.pres.addSection({ title }));
 
 SECTIONS.forEach((sec, i) => {
+  if (sec.lesson) addGoals(d, sec.title, sec.lesson);
   if (sec.opener !== false) d.opener(sec.title, i);
   require(`./sections/${sec.file}`)(d, sec.title);
 });
