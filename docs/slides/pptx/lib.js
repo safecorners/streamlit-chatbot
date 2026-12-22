@@ -669,6 +669,13 @@ function createDeck({ title, subject }) {
         });
         return `<a:p>${body}</a:p>`;
       });
+      // 한글로 시작하는 코드 줄은 들여쓰기 공백까지 본문 폰트의 좁은 폭으로 그려진다. 공백만 떼어 고정폭으로 둔다.
+      // Courier New 는 공백 폭이 코드 폰트와 같고(0.6em) 윈도우·맥에 모두 있어, 코드 폰트가 없는 컴퓨터에서도 어긋나지 않는다.
+      xml = xml.replace(/<a:r>(<a:rPr\b(?:(?!<\/a:rPr>)[\s\S])*<\/a:rPr>)<a:t>( +)([가-힣][^<]*)?<\/a:t><\/a:r>/g, (whole, rPr, pad, rest) => {
+        if (!rPr.includes(`<a:latin typeface="${MONO}"`)) return whole;
+        const mono = rPr.replace(`<a:ea typeface="${SANS}"`, '<a:ea typeface="Courier New"').replace('lang="ko-KR" altLang="en-US"', 'lang="en-US" altLang="ko-KR"');
+        return `<a:r>${mono}<a:t>${pad}</a:t></a:r>` + (rest ? `<a:r>${rPr}<a:t>${rest}</a:t></a:r>` : "");
+      });
       const bad = xml.match(/<a:srgbClr val="(?![0-9A-Fa-f]{6}")[^"]*"/);
       if (bad) throw new Error(`${name}: 색 값이 16진수 여섯 자리가 아닙니다 → ${bad[0]}`);
       zip.file(name, withVideo(xml, name));

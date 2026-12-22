@@ -38,7 +38,7 @@ function makeLayouts(d) {
     });
   };
   /**
-   * 큰 글자 상자 세 장(7-04 · 8-09 · 8-10). 2026-12-21 사용자 결정.
+   * 큰 글자 상자 세 장(7-04 · 8-04 · 8-12 · 8-13). 2026-12-21 사용자 결정.
    * items: { tone, color, big, name, lines(글 목록) }
    * gap = 상자 사이, dy = 글을 아래로 내리는 만큼, extra(item, x, cw, y, i) = 상자마다 더 그릴 것.
    */
@@ -55,13 +55,13 @@ function makeLayouts(d) {
     });
   };
   /**
-   * 코드 몇 줄 + 줄마다 설명하는 회색 목록 상자(6-03 ~ 6-08 · 6-11 · 6-12 · 6-15 · 7-02 · 7-03 · 7-05 · 8-03 · 8-04 · 8-06 · 8-07, 부제 없음).
+   * 코드 몇 줄 + 줄마다 설명하는 회색 목록 상자(6-03 ~ 6-08 · 6-11 · 6-12 · 6-15 · 7-02 · 7-03 · 7-05 · 8-02 · 8-05 ~ 8-07 · 8-09 · 8-10, 부제 없음).
    * 2026-12-21 사용자 결정: 부제를 빼고 추가한 줄의 설명을 회색 상자에 넣음. nums에는 완성 파일의 줄 번호를 쓰고, 건너뛴 줄은 "⋮"로 적는다.
-   * hc = 코드 창 높이, focus = 노란 줄(lines에서 몇 번째인지, 1부터), right = 창 머리 오른쪽 글.
+   * hc = 코드 창 높이, focus = 노란 줄(lines에서 몇 번째인지, 1부터), right = 창 머리 오른쪽 글. 부제가 있으면 top: T(8-02, 2026-12-22 사용자 요청).
    */
-  const codeWithNotes = (s, nums, lines, notes, { file = "chatbot.py", right, hc = 2.5, size = 26, lh = 1.5, focus, gap = 18 } = {}) => {
-    d.code(s, { light: true, x: M.L, y: T0, w: M.W, h: hc, file, size, lh, nums, lines, ...(right ? { right } : {}), ...(focus ? { focus } : {}), name: `코드 ${file}` });
-    notesBox(s, T0 + hc + G, notes, gap);
+  const codeWithNotes = (s, nums, lines, notes, { file = "chatbot.py", right, hc = 2.5, size = 26, lh = 1.5, focus, gap = 18, top = T0 } = {}) => {
+    d.code(s, { light: true, x: M.L, y: top, w: M.W, h: hc, file, size, lh, nums, lines, ...(right ? { right } : {}), ...(focus ? { focus } : {}), name: `코드 ${file}` });
+    notesBox(s, top + hc + G, notes, gap);
   };
   return { notesBox, twoSides, threeSides, codeWithNotes };
 }
