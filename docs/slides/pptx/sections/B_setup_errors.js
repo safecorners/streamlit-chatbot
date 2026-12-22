@@ -4,6 +4,7 @@ module.exports = (d, SEC) => {
   const { HEX, M, px } = d;
 
   // ═════════ B-01 부록: 오류 빠른 해결 ═════════
+  // README '자주 나는 오류' 표와 같은 내용이다('방화벽 허용 창', 'import streamlit 노란 밑줄' 줄만 더함). README 표를 고치면 여기도 같이 고친다.
   {
     const s = d.slide("B-01", "CONTENT", SEC);
     d.header(s, { kicker: "부록 · 필요할 때 띄우는 참고 표", title: "환경 설정 중 자주 나는 오류 빠른 해결" });
@@ -39,6 +40,5 @@ module.exports = (d, SEC) => {
     });
     if (y + est > M.bodyB + 0.02) d.warn(`표가 본문 영역을 넘음: 끝 ${(y + est).toFixed(2)} > ${M.bodyB.toFixed(2)}in`);
     s.addTable(table, { x: M.L, y, w: M.W, colW, rowH: 0.39, border: { type: "solid", pt: 0.75, color: HEX.hairline }, objectName: "표 · 오류 빠른 해결" });
-    s.addNotes("[B-01 부록] 본편 순서에는 넣지 않는다. 1차시 설치 중 오류가 났을 때 해당 줄을 띄운다. README ‘자주 나는 오류’ 표와 같은 내용이고, ‘방화벽 허용 창’ 줄과 ‘import streamlit 노란 밑줄’ 줄(2026-12-20, 2-10 옛 1단계에서 옮김)만 더했다. README 표를 고치면 여기도 같이 고친다.");
   }
 };
