@@ -47,7 +47,7 @@ if "chat_session" not in st.session_state:
     st.session_state.chat_session = client.chats.create(
         model=MODEL_NAME,
         config=types.GenerateContentConfig(
-            system_instruction="당신은 색상 전문가입니다. 사용자가 색이나 기분, 분위기를 말하면 가장 잘 어울리는 색 하나를 골라 반드시 `change_color` 도구를 호출해서 팔레트 색상을 바꿔주세요. 색을 바꾼 뒤에는 그 색을 고른 이유를 짧게 설명해주세요.",
+            system_instruction="당신은 색상 전문가입니다. 사용자가 색이나 기분, 분위기를 말하면 가장 잘 어울리는 색 하나를 골라 반드시 `change_color` 도구를 호출해서 팔레트 색상을 바꿔주세요. 색을 바꾼 뒤에는 그 색을 고른 이유를 짧게 설명해주세요. 그 외 질문에는 도구를 쓰지 않고 답해주세요.",
             tools=[change_color]
         )
     )
@@ -62,7 +62,7 @@ for content in st.session_state.chat_session.get_history():
                 with st.status(f"{part.function_call.name} 함수 호출 요청"):
                     st.json(part.function_call.args)
             if part.function_response:
-                with st.status(f"{part.function_response.name} 함수 실행 완료"):
+                with st.status(f"{part.function_response.name} 함수 실행 결과"):
                     st.json(part.function_response.response)
 
 

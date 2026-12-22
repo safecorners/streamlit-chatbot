@@ -650,7 +650,7 @@ if "chat_session" not in st.session_state:
     st.session_state.chat_session = client.chats.create(
         model=MODEL_NAME,
         config=types.GenerateContentConfig(
-            system_instruction="당신은 색상 전문가입니다. 사용자가 색이나 기분, 분위기를 말하면 가장 잘 어울리는 색 하나를 골라 반드시 `change_color` 도구를 호출해서 팔레트 색상을 바꿔주세요. 색을 바꾼 뒤에는 그 색을 고른 이유를 짧게 설명해주세요.",
+            system_instruction="당신은 색상 전문가입니다. 사용자가 색이나 기분, 분위기를 말하면 가장 잘 어울리는 색 하나를 골라 반드시 `change_color` 도구를 호출해서 팔레트 색상을 바꿔주세요. 색을 바꾼 뒤에는 그 색을 고른 이유를 짧게 설명해주세요. 그 외 질문에는 도구를 쓰지 않고 답해주세요.",
             tools=[change_color]
         )
     )
@@ -660,7 +660,7 @@ if "chat_session" not in st.session_state:
 - 제미나이는 이 설명서만 보고 함수를 언제, 어떤 값으로 부를지 정합니다. 그래서 docstring은 주석이 아니라 제미나이가 읽는 글입니다. 타입 힌트가 없으면 오류가 납니다.
 - 함수가 돌려준 사전은 `function_response`의 `result`에 담겨 제미나이에게 돌아갑니다. 제미나이는 이것을 읽고 답을 씁니다.
 - `send_message` 한 번 안에서 SDK가 함수 실행과 결과 전달까지 알아서 합니다. 이 기능(automatic function calling)은 기본으로 켜져 있어서 따로 설정하지 않아도 됩니다. 그 안에서 제미나이에게 요청을 보내는 횟수는 최대 10번입니다.
-- 시스템 프롬프트에는 "반드시 `change_color` 도구를 호출해서"라고 적었습니다. 도구를 부를지는 제미나이가 판단하므로, 언제 불러야 하는지 시스템 프롬프트로 알려 줍니다.
+- 시스템 프롬프트에는 "반드시 `change_color` 도구를 호출해서"라고 적었습니다. 도구를 부를지는 제미나이가 판단하므로, 언제 불러야 하는지 시스템 프롬프트로 알려 줍니다. 색이나 기분과 관계없는 질문에는 도구를 쓰지 말라고도 적었습니다.
 
 **기록 그리기: 파트 종류마다 `if`**
 
@@ -674,14 +674,14 @@ for content in st.session_state.chat_session.get_history():
                 with st.status(f"{part.function_call.name} 함수 호출 요청"):
                     st.json(part.function_call.args)
             if part.function_response:
-                with st.status(f"{part.function_response.name} 함수 실행 완료"):
+                with st.status(f"{part.function_response.name} 함수 실행 결과"):
                     st.json(part.function_response.response)
 ```
 
 - 03·04 예제의 기록에는 `text` 파트만 있었습니다. 05 예제에는 `function_call`과 `function_response` 파트도 있어서, 파트마다 어떤 종류인지 `if`로 확인하고 그립니다. 파트 종류는 위 [응답(response) 구조](#4-응답response-구조) 그림에 있습니다.
 - 글을 한 번 보내면 `get_history()`에 Content 4개가 쌓입니다: 사용자 글(`user`) → `function_call`(`model`) → `function_response`(`user`) → 답변 글(`model`).
 - `st.status`는 눌러서 펼치는 상자입니다. 함수 호출 요청과 실행 결과를 이 상자에 담습니다.
-- "함수 실행 완료" 상자는 사용자 말풍선에 나옵니다. `function_response`의 `role`이 `user`이기 때문입니다. 제미나이가 만들지 않은 내용은 모두 `user` 쪽에 놓입니다.
+- "함수 실행 결과" 상자는 사용자 말풍선에 나옵니다. `function_response`의 `role`이 `user`이기 때문입니다. 제미나이가 만들지 않은 내용은 모두 `user` 쪽에 놓입니다.
 
 **바로 다시 그리기: `st.rerun()`**
 
@@ -705,9 +705,14 @@ if prompt := st.chat_input("챗봇에게 물어보기"):
 uv run streamlit run examples/05_function_tools/function_tools.py
 ```
 
-확인: "오늘 좀 우울해"처럼 기분을 말하면 사이드바의 색이 바뀌고, 대화에 "change_color 함수 호출 요청"과 "change_color 함수 실행 완료" 상자가 나오면 됩니다.
+확인: "오늘 좀 우울해"처럼 기분을 말하면 사이드바의 색이 바뀌고, 대화에 "change_color 함수 호출 요청"과 "change_color 함수 실행 결과" 상자가 나오면 됩니다.
 
-도구를 부를지는 제미나이가 판단합니다. 가끔 함수를 부르지 않고 색을 바꿨다고만 답할 때가 있습니다. 상자가 없으면 함수는 실행되지 않은 것입니다.
+도구를 부를지는 제미나이가 판단합니다. "1+1은?"처럼 색이나 기분과 관계없는 말에는 답만 하고, 색도 상자도 그대로입니다.
+
+기분을 말했는데 상자가 나오지 않으면 이렇게 합니다.
+
+- 오류 없이 답만 나왔을 때: 제미나이가 함수를 부르지 않고 색을 바꿨다고만 답한 것입니다. 한 번 더 말해 봅니다.
+- 오류가 났을 때: 함수가 실행됐는지 알 수 없습니다. 색은 바뀌었는데 답을 받다가 끊겼을 수도 있습니다. 잠시 기다렸다가 `F5`를 눌러 새로 시작하고 다시 보냅니다.
 
 **AI 에이전트**
 
