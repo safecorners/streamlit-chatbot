@@ -69,6 +69,7 @@ streamlit-chatbot/
 ├── uv.lock             # 설치할 라이브러리의 정확한 버전
 ├── .python-version     # 쓸 파이썬 버전 (3.12)
 ├── requirements.txt    # pip용 백업 목록
+├── .streamlit/         # Streamlit 설정 (저장하면 자동으로 다시 실행)
 ├── .vscode/            # VS Code 설정 (가상환경, 추천 확장)
 ├── .venv/              # uv sync가 만듦 (저장소에는 없음)
 ├── .env.example        # API 키 설정 견본
@@ -198,7 +199,6 @@ VS Code가 `.venv`의 파이썬을 자동으로 고릅니다. `app.py`를 열고
 | `No pyproject.toml found`가 나옴 | 프로젝트 폴더가 아닌 곳에서 실행함 | VS Code에서 [파일(File)] → [폴더 열기(Open Folder)]로 `README.md`와 `pyproject.toml`이 보이는 폴더를 열고 그 터미널에서 실행 |
 | `uv sync` 중 인증서(certificate) 오류 | 학교·회사 망의 보안 장비 | `uv sync --system-certs` |
 | `streamlit`을 찾을 수 없다고 나옴 | 앞에 `uv run`을 빠뜨림 | `uv run streamlit run app.py`처럼 앞에 `uv run`을 붙여 실행 |
-| 첫 실행 때 터미널이 이메일을 물어봄 | Streamlit 첫 실행 안내 | 빈칸 그대로 Enter |
 | 브라우저가 자동으로 열리지 않음 | 기본 브라우저 설정 | 터미널에 나온 `http://localhost:8501`을 직접 열기 |
 
 ## 단계별로 만들기
@@ -224,10 +224,7 @@ if st.button("저를 눌러주세요!"):
 
 **코드를 고쳤을 때**
 
-앱을 켜 둔 채 `app.py`의 글자를 바꾸고 Ctrl + S로 저장합니다. 브라우저 오른쪽 위에 `Rerun`과 `Always rerun` 버튼이 나옵니다.
-
-- `Rerun`: 지금 한 번 다시 실행해 바뀐 코드를 반영합니다.
-- `Always rerun`: 앞으로 저장할 때마다 자동으로 다시 실행합니다.
+앱을 켜 둔 채 `app.py`의 글자를 바꾸고 Ctrl + S로 저장하면 브라우저 화면이 자동으로 바뀝니다.
 
 ### 01 카운터: 세션 스테이트
 

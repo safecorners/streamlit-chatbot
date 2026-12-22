@@ -15,7 +15,6 @@ module.exports = (d, SEC) => {
       ["`No pyproject.toml found`", "`README.md`와 `pyproject.toml`이 보이는 폴더를 열고 그 터미널에서 실행"],
       ["`uv sync` 인증서(`certificate`) 오류", "`uv sync --system-certs`"],
       ["`streamlit`을 찾을 수 없음", "명령어 맨 앞에 `uv run` 붙이기"],
-      ["첫 실행 때 터미널이 이메일을 물어봄", "빈칸 그대로 `Enter`"],
       ["방화벽 허용 창이 뜸", "허용"],
       ["브라우저가 자동으로 열리지 않음", "터미널에 나온 `http://localhost:8501`을 직접 열기"],
       ["`import streamlit`에 노란 밑줄", "`Ctrl + Shift + P` → `Python: Select Interpreter` → `.venv`"],
