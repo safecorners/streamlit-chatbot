@@ -205,7 +205,7 @@ module.exports = (d, SEC) => {
     );
   }
 
-  // ═════════ 2-07 ~ 2-09 Streamlit 실행 ═════════ (2026-12-20 사용자 요청: 옛 2-07 한 장을 세 장으로 나눔(시안 2안). ① 명령 + Email ② 방화벽 허용 ③ 브라우저 확인)
+  // ═════════ 2-07 ~ 2-09 Streamlit 실행 ═════════ (2026-12-20 사용자 요청: 옛 2-07 한 장을 세 장으로 나눔(시안 2안). ① 명령 ② 방화벽 허용 ③ 브라우저 확인)
   const RUN_KICK = "환경 설정 · 5단계(이어서): Streamlit 실행";
   const RUN_CMD = "uv run streamlit run app.py";
   const BAR = px(40);
@@ -266,37 +266,19 @@ module.exports = (d, SEC) => {
       subtitle: "명령 앞에 반드시 `uv run`을 붙입니다.",
       // 2026-12-19 사용자 요청: 체크포인트 배지 뺌(다섯 장 모두). 확인은 '전원 확인'(말로·상자)으로만.
     });
-    // 화면 너비 밝은 터미널(틀만 그리고 줄은 직접 놓음). 안내문은 Streamlit 첫 실행 그대로(2026-12-20 빈 설정으로 실행해 확인, 첫 줄의 손 흔드는 이모지는 그림에서 깨질 수 있어 뺌)
-    d.terminal(s, { x: M.L, y: T, w: M.W, h: H, size: 20, light: true, tab: "term", fromTop: true, prompt: "", cmds: [""] });
-    const x = M.L + px(22);
-    const lines = [
-      [monoR("> ", 22, HEX.stone), monoR(RUN_CMD, 22, HEX.ink, true)],
-      null,
-      [monoR("  Welcome to Streamlit!", 15, HEX.slate)],
-      null,
-      [monoR("  If you'd like to receive helpful onboarding emails, news, offers, promotions,", 15, HEX.slate)],
-      [monoR("  and the occasional swag, please enter your email address below. Otherwise,", 15, HEX.slate)],
-      [monoR("  leave this field blank.", 15, HEX.slate)],
-      null,
-    ];
-    let y = T + BAR + 0.3;
-    lines.forEach((ln, i) => {
-      const h = i === 0 ? 0.5 : 0.3;
-      if (ln) line1(s, ln, { x, y, w: M.W - 0.5, h, name: i === 0 ? "명령" : undefined });
-      y += ln ? h : 0.14;
+    // 2026-12-23 사용자 요청: .streamlit/config.toml(showEmailPrompt = false)로 이메일을 묻지 않아 Email 안내를 빼고 실제 실행 화면으로 바꿈. 3-01과 같은 모양.
+    // 출력 문구는 그날 새로 복제한 폴더와 빈 HOME으로 돌려 확인. 로그 줄과 'Help agents …' 두 줄은 뺌.
+    d.terminal(s, {
+      x: M.L, y: T, w: M.W, h: H, size: 26, light: true, tab: "term", fromTop: true, prompt: "> ", name: "터미널 Streamlit 실행",
+      cmds: [RUN_CMD],
+      out: ["", "  You can now view your Streamlit app in your browser.", "", "  URL: http://localhost:8501"],
     });
-    const ey = y + 0.05, eh = 0.48;
-    d.box(s, { x: M.L + 0.12, y: ey, w: M.W - 0.24, h: eh, fill: TINT.yellow.bg, line: null, radius: R.sm });
-    line1(s, [monoR("  Email: ", 18, HEX.ink, true), monoR("▏", 18, HEX.ink)], { x, y: ey, w: 3, h: eh });
-    const px0 = M.L + 3.3, pw = 4.6, ph = eh - 0.12;
-    d.box(s, { x: px0, y: ey + 0.06, w: pw, h: ph, fill: TINT.yellow.fg, line: null, radius: ph / 2 });
-    line1(s, [sansR("←  빈칸 그대로 ", 16, HEX.canvas, true), monoR("Enter", 16, HEX.canvas, true)], { x: px0, y: ey + 0.06, w: pw, h: ph, align: "center" });
-    line1(s, [sansR("이메일을 묻는 안내입니다. 아무것도 치지 않고 Enter를 누르면 실행이 이어집니다.", 15, HEX.slate)], { x, y: ey + eh + 0.3, w: M.W - 0.5, h: 0.35 });
     s.addNotes(
       "[2-07 환경 설정 5단계(이어서): Streamlit 실행하기 (1/3)] (2026-12-20 사용자 요청으로 옛 2-07 한 장을 세 장으로 나눈 첫째 장)\n" +
         "옛 제목(말로, 화면에는 없음, 2026-12-20 제목을 바꾸며 옮김): 첫 웹 앱을 띄우고 풍선을 날려 봅시다!\n" +
         "말로: 2-05의 uv run hello.py와 같은 uv run이고, 사이에 streamlit run이 들어간다. 결과는 터미널이 아니라 브라우저에 뜬다(다다음 장).\n" +
-        "말로: Email: 은 Streamlit이 처음 한 번만 묻는 소식 받기 안내다. 아무것도 치지 않고 Enter. 이메일을 쳐도 실행은 되지만 수업에서는 비워 둔다.\n" +
+        "말로: URL 줄이 나오면 실행된 것이다. 그 아래 Help agents write better Streamlit apps? 두 줄이 더 나올 수 있는데 그냥 두면 된다(화면에서는 뺌).\n" +
+        "이메일 안내(2026-12-23 화면에서 뺌): 프로젝트의 .streamlit/config.toml에 showEmailPrompt = false가 있어 첫 실행 때 이메일을 묻지 않는다. 그래도 Email: 이 나오면 프로젝트 폴더가 아닌 곳에서 실행했거나 옛 파일을 받은 것이다. 빈칸 그대로 Enter를 누르면 이어진다.\n" +
         "생기는 것(말로, 화면에는 없음): 브라우저 화면. 2026-12-19 사용자 요청으로 터미널을 밝은 모양(시안 E)으로 바꾸며 이름표 'Streamlit 실행'과 함께 뺌."
     );
   }
@@ -311,6 +293,7 @@ module.exports = (d, SEC) => {
     s.addNotes(
       "[2-08 환경 설정 5단계(이어서): 방화벽 창이 뜨면 허용하기 (2/3)] (2026-12-20 사용자 요청으로 옛 2-07을 나눈 둘째 장. 제목·부제는 내가 정함)\n" +
         "핵심(말로, 화면에는 없음, 2026-12-20 사용자 요청으로 오른쪽 단계 두 개를 부제에 넣으며 옮김): 옛 부제 '처음 실행할 때 윈도우가 네트워크 사용을 묻습니다.' / 창이 보이지 않으면 작업 표시줄을 확인.\n" +
+        "먼저 확인(2026-12-23): .streamlit/config.toml에 address = localhost를 넣어 앱이 이 컴퓨터에서만 열린다. 그래서 이 창이 안 뜰 수 있다. 안 뜨면 이 장은 건너뛴다. 윈도우 리허설에서 안 뜨는 것을 확인하면 이 장과 부록 B의 방화벽 줄을 뺀다.\n" +
         "말로: 파이썬이 처음으로 네트워크 포트(8501)를 열 때 윈도우가 묻는다. 허용하지 않아도 이 컴퓨터 브라우저에서는 보통 열리지만, 수업에서는 허용으로 통일한다.\n" +
         "말로: 윈도우 버전에 따라 창이 두 가지다. ① 새 창(화면 그림): 이름 'Windows 보안', 버튼 [허용] / [취소]. ② 예전 창: 이름 'Windows 보안 경고', 문구 'Windows Defender 방화벽에서 이 앱의 일부 기능을 차단했습니다.', 개인·공용 네트워크 체크 상자, 버튼 [액세스 허용(A)] / [취소]. 예전 창은 체크 상자를 그대로 두고 [액세스 허용]을 누른다.\n" +
         "말로: [취소]를 누르면 차단 규칙이 만들어진다. 이 컴퓨터의 localhost:8501은 보통 열리므로 수업은 그대로 이어 간다.\n" +
@@ -330,8 +313,8 @@ module.exports = (d, SEC) => {
     appBrowser(s, M.L, T, M.W, H);
     s.addNotes(
       "[2-09 환경 설정 5단계(이어서): 브라우저에서 확인하기 (3/3)] (2026-12-20 사용자 요청으로 옛 2-07을 나눈 셋째 장. 제목·부제는 내가 정함) 전원 확인: 브라우저에 화면이 뜨고 버튼을 누르면 풍선이 날아가는지 전원 확인.\n" +
-        "핵심(말로, 화면에는 없음, 2026-12-20 사용자 요청으로 오른쪽 세 상자를 노트로 옮김): ① 터미널에 Local URL: http://localhost:8501 이 나온다. ② 안 열리면: 브라우저 주소창에 localhost:8501. ③ 전원 확인: 브라우저에 화면이 뜨고 버튼을 누르면 풍선이 날아가나요?\n" +
-        "말로: 브라우저가 저절로 열리지 않으면 터미널의 Local URL(http://localhost:8501)을 주소창에 친다. 터미널을 닫으면 앱도 꺼진다.\n" +
+        "핵심(말로, 화면에는 없음, 2026-12-20 사용자 요청으로 오른쪽 세 상자를 노트로 옮김): ① 터미널에 URL: http://localhost:8501 이 나온다. ② 안 열리면: 브라우저 주소창에 localhost:8501. ③ 전원 확인: 브라우저에 화면이 뜨고 버튼을 누르면 풍선이 날아가나요?\n" +
+        "말로: 브라우저가 저절로 열리지 않으면 터미널의 URL(http://localhost:8501)을 주소창에 친다. 터미널을 닫으면 앱도 꺼진다.\n" +
         "화면의 브라우저는 그림(app.py 화면: 제목 Streamlit, 안녕하세요., 저를 눌러주세요! 버튼, 풍선)이다.\n" +
         `R2(녹화 영상, 2026-12-20 사용자 요청으로 화면의 자리 표시를 뺌. "실행 확인 화면 없어도 됨"): app.py에서 버튼을 누르면 풍선이 날아가는 화면. 이미 있는 파일 ${MEDIA}/r2-balloons.mp4`
     );

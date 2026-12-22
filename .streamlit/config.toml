@@ -1,0 +1,7 @@
+[server]
+runOnSave = true
+address = "localhost"
+showEmailPrompt = false
+
+[browser]
+gatherUsageStats = false

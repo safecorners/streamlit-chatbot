@@ -22,19 +22,19 @@ module.exports = (d, SEC) => {
 
   // ═════════ 3-01 Streamlit 다시 실행하기 ═════════
   // 2026-12-20 사용자 요청("페이지 2 전에 재실행 페이지", "uv run streamlit run app.py 재실행 안내"). 2-07과 같은 밝은 터미널.
-  // 출력 문구는 그날 실제로 돌려 확인(You can now view your Streamlit app in your browser. / Local URL). Network·External URL 줄과 로그 줄은 뺌.
+  // 출력 문구는 그날 실제로 돌려 확인(You can now view your Streamlit app in your browser. / URL). 로그 줄은 뺌. 2026-12-23 config.toml(address = localhost)로 'Local URL'이 'URL'로 바뀌고 Network·External URL 줄이 없어져 다시 돌려 확인하고 고침.
   {
     const s = d.slide("3-01", "CONTENT", SEC);
     d.header(s, { kicker: "직접 작성: app.py · 준비", title: "Streamlit 다시 실행하기", subtitle: "앱이 꺼져 있으면 터미널에서 다시 실행합니다." });
     d.terminal(s, {
       x: M.L, y: T, w: M.W, h: H, size: 26, light: true, tab: "term", fromTop: true, prompt: "> ", name: "터미널 Streamlit 다시 실행",
       cmds: ["uv run streamlit run app.py"],
-      out: ["", "  You can now view your Streamlit app in your browser.", "", "  Local URL: http://localhost:8501"],
+      out: ["", "  You can now view your Streamlit app in your browser.", "", "  URL: http://localhost:8501"],
     });
     s.addNotes(
       "[3-01 Streamlit 다시 실행하기] 2026-12-20 사용자 요청으로 넣은 장. 구간 3에서 app.py를 고치기 전에 앱이 켜져 있는지 확인한다.\n" +
         "말로: 구간 2에서 켠 앱이 그대로 돌고 있고 브라우저에 화면이 보이면 이 장은 건너뛴다. 터미널을 닫았거나 Ctrl + C로 껐다면 VS Code 터미널에서 uv run streamlit run app.py를 다시 친다(앞에 꼭 uv run). 브라우저가 저절로 열리지 않으면 주소창에 localhost:8501.\n" +
-        "화면의 출력은 2026-12-20 맥에서 실제로 돌려 본 문구다(로그 줄과 Network URL·External URL 줄은 뺌). 처음 실행이 아니므로 Email 안내는 나오지 않는다."
+        "화면의 출력은 2026-12-23 맥에서 실제로 돌려 본 문구다(로그 줄과 Help agents … 두 줄은 뺌)."
     );
   }
 
@@ -45,7 +45,7 @@ module.exports = (d, SEC) => {
     d.header(s, { kicker: "직접 작성: app.py · Streamlit 기본 사용법", title: "파이썬 함수가 곧 웹 화면 부품입니다", subtitle: "위에서 아래로 부른 순서 그대로 웹 화면이 됩니다." });
     editorBrowser(s, { lines: APP_PY, size: 24, focus: [3, 5, 7], name: "코드 app.py" }, [{ title: "Streamlit" }, { text: "안녕하세요." }, { button: "저를 눌러주세요!" }, { balloons: true }], LW, { center: true });
     s.addNotes(
-      "[3-02 직접 작성: app.py] 서버를 켜 둔 채(Always rerun, 켜는 방법은 3-03 노트) app.py를 직접 고쳐 타이핑하는 구간의 시작.\n" +
+      "[3-02 직접 작성: app.py] 서버를 켜 둔 채 app.py를 직접 고쳐 타이핑하는 구간의 시작.\n" +
         "핵심(말로, 화면에는 없음, 2026-12-20 시안 B로 하단 띠를 빼고 줄인 말을 부제로): HTML 없이 파이썬 함수를 위에서 아래로 부른 순서 그대로 웹 화면이 됩니다.\n" +
         "화면의 브라우저는 그림이다. 노란 줄(st.title · st.text · st.button)과 오른쪽 화면 요소를 손으로 짚으며 잇는다.\n" +
         "정적 도해 S3(파이썬 함수 ↔ 웹 화면 1:1 대응도, 2026-12-20 화면의 자리 표시를 빼고 그린 브라우저로 대신함): app.py의 함수 호출(st.title, st.text, st.button, st.balloons)과 브라우저 화면 요소를 잇는 선. 만들면 두 창 사이에 긋는다.\n" +
@@ -67,10 +67,8 @@ module.exports = (d, SEC) => {
       "[3-03 라이브코딩 1] app.py를 덮어쓰고 Ctrl + S. 참고 정답: examples/01_counter/inmemory_counter.py. 실행 확인: “더하기” 버튼을 여러 번 눌러도 카운트가 1에서 멈춘다.\n" +
         "화면(2026-12-20 시안 B): 오른쪽 브라우저는 여러 번 누른 뒤에도 '카운트: 1'에 멈춘 모습(그림).\n" +
         "옛 화면(말로, 2026-12-20 시안 B로 화면에서 뺌): 옛 부제 '버튼을 누르면 숫자가 올라가는 카운터?' / 실행 확인 상자 '브라우저에서 \"더하기\" 버튼을 여러 번 눌러 보기 → 아무리 눌러도 카운트가 1에서 멈춤!' / 아래 줄 'app.py 덮어쓰기 후 Ctrl + S · 참고 정답: examples/01_counter/inmemory_counter.py'.\n" +
-        "Always rerun 켜기(말로, 화면에는 없음, 2026-12-20 사용자 요청으로 옛 2-10 'Always rerun 켜기' 장을 지우고 처음 저장하는 장 노트로 옮김. 같은 날 미션 장(옛 3-02)을 지워 카운터 장으로 다시 옮김. 사용자: 실질적으로 코드를 고치는 건 구간 3부터): " +
-        "처음 저장하면 브라우저 오른쪽 위에 Rerun · Always rerun 단추가 나타난다 → Always rerun 클릭. 이제 에코봇까지는 터미널을 건드리지 않고 app.py만 고쳐 저장(Ctrl + S)하며 바로 결과를 확인한다. " +
-        "주의: Always rerun은 지금 열린 탭에만 적용된다. 새로고침(F5)·새 탭·서버 재시작 뒤에 저장했는데 화면이 그대로면 오른쪽 위에서 다시 누른다(3-05 끝의 새로고침 확인과 이어짐).\n" +
-        "옛 2-10 확대 화면 캡처: docs/slides/deck/assets/media/lesson1/always-rerun.png"
+        "저장하면 바로 반영(말로): .streamlit/config.toml에 runOnSave = true가 있어 저장(Ctrl + S)할 때마다 브라우저 화면이 자동으로 바뀐다. 이제 에코봇까지는 터미널을 건드리지 않고 app.py만 고쳐 저장하며 바로 결과를 확인한다. 화면이 그대로면 저장했는지(탭의 ●)부터 본다.\n" +
+        "2026-12-23 사용자 요청으로 뺀 것: Always rerun 단추를 켜고, 새로고침 뒤 다시 누르라는 안내. 설정 덕분에 단추가 나오지 않고 새로고침 뒤에도 자동으로 바뀐다."
     );
   }
 
@@ -122,8 +120,7 @@ module.exports = (d, SEC) => {
         "화면(2026-12-20 시안 B): 코드의 '# 변경 ①②③' 주석 세 줄은 빼고 노란 줄로 대신한다(주석은 말로). 오른쪽 브라우저는 세 번 누른 뒤 '카운트: 3'(그림). 참고 정답 줄과 코드 머리 '바뀌는 줄을 노랗게 표시'도 화면에서 뺌.\n" +
         "자리 표시 M1 2막(모션 도해 rerun-session-state, 2026-12-20 시안 B로 화면의 자리 표시를 빼고 노트로. 영상을 띄워 보여 줄 수 있다): if \"count\" not in st.session_state: 조건 덕분에 두 번째 실행부터 초기화 줄을 건너뛰고 숫자가 1 → 2 → 3으로 누적된다. 핵심 문구 = st.session_state에 둔 값은 다시 실행되어도 사라지지 않습니다.\n" +
         `이미 있는 파일 ${MEDIA}/rerun-session-state.mp4\n` +
-        "새로고침 확인(말로, 옛 3-06 '언제까지 기억하고 언제 지워질까?' 장을 2026-12-21 사용자 요청으로 지워 화면에는 없음): 숫자가 올라간 것을 본 뒤 F5를 한 번 누른다. 카운트가 0으로 돌아간다. st.session_state는 버튼을 눌러 다시 실행될 때는 남지만, 새로고침하면 새로 시작하면서 지워진다. 페르소나를 바꾼 뒤 F5를 누르는 까닭(7-05)이 이것이다.\n" +
-        "확인한 뒤(말로): 새로고침으로 Always rerun도 풀렸다. 다음에 저장했을 때 화면이 그대로면 오른쪽 위 Always rerun을 다시 누른다."
+        "새로고침 확인(말로, 옛 3-06 '언제까지 기억하고 언제 지워질까?' 장을 2026-12-21 사용자 요청으로 지워 화면에는 없음): 숫자가 올라간 것을 본 뒤 F5를 한 번 누른다. 카운트가 0으로 돌아간다. st.session_state는 버튼을 눌러 다시 실행될 때는 남지만, 새로고침하면 새로 시작하면서 지워진다. 페르소나를 바꾼 뒤 F5를 누르는 까닭(7-05)이 이것이다."
     );
   }
 
