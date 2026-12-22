@@ -381,7 +381,9 @@ module.exports = (d, SEC) => {
       { big: "E3", tone: TINT.orange, color: COLOR.key, name: "아두이노 네오픽셀", lines: ["실제 네오픽셀 조명의", "색을 바꿉니다"], path: "examples/E3_pixel" },
     ], { extra: (item, x, cw, y) => mono(s, item.path, x, y + 3.65, cw, 0.4, { size: 14, color: HEX.slate }) });
     s.addNotes(
-      "[8-13 다음 단계] 수업이 끝난 뒤에도 같은 저장소에서 바로 실행해 볼 수 있다. examples/E1_stream(타자 치듯 글자가 실시간으로 나오는 스트리밍 응답, st.write_stream), examples/E2_system_prompt(긴 시스템 프롬프트를 마크다운 파일로 분리해 관리하기), examples/E3_pixel(시리얼 통신으로 실제 아두이노 네오픽셀 조명 색 바꾸기, change_color가 실제 조명을 바꿈)." +
+      "[8-13 다음 단계] 수업이 끝난 뒤에도 같은 저장소에서 바로 실행해 볼 수 있다. examples/E1_stream(타자 치듯 글자가 실시간으로 나오는 스트리밍 응답, st.write_stream), examples/E2_system_prompt(긴 시스템 프롬프트를 마크다운 파일로 분리해 관리하기), examples/E3_pixel(시리얼 통신으로 실제 아두이노 네오픽셀 조명 색 바꾸기)." +
+        "\nE3 예제(말로, 2026-12-23 사용자 요청, 화면에는 없음): palette.py처럼 먼저 수동으로 실제 네오픽셀 색을 바꾸는 예제입니다. 오늘 배운 change_color 안에 이 시리얼 전송 코드만 넣으면 AI가 실제 조명을 바꾸게 됩니다!" +
+        "\n참고(질문이 나오면): pixel.py는 색 선택 도구(st.color_picker)로 고른 색을 보내고, 챗봇과는 아직 이어져 있지 않다. 옮길 때는 포트 연결(get_ser)과 HEX → RGB 바꾸기(hex_to_rgb)도 함께 가져온다." +
         "\n시간(말로): 2분 30초. 구간 시작부터 25분까지."
     );
   }
