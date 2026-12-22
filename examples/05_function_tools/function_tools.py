@@ -48,11 +48,7 @@ if "chat_session" not in st.session_state:
         model=MODEL_NAME,
         config=types.GenerateContentConfig(
             system_instruction="당신은 색상 전문가입니다. 사용자가 색이나 기분, 분위기를 말하면 가장 잘 어울리는 색 하나를 골라 반드시 `change_color` 도구를 호출해서 팔레트 색상을 바꿔주세요. 색을 바꾼 뒤에는 그 색을 고른 이유를 짧게 설명해주세요.",
-            tools=[change_color],
-            automatic_function_calling=types.AutomaticFunctionCallingConfig(
-                disable = False,
-                maximum_remote_calls=10
-            )
+            tools=[change_color]
         )
     )
 

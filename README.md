@@ -654,11 +654,7 @@ if "chat_session" not in st.session_state:
         model=MODEL_NAME,
         config=types.GenerateContentConfig(
             system_instruction="당신은 색상 전문가입니다. 사용자가 색이나 기분, 분위기를 말하면 가장 잘 어울리는 색 하나를 골라 반드시 `change_color` 도구를 호출해서 팔레트 색상을 바꿔주세요. 색을 바꾼 뒤에는 그 색을 고른 이유를 짧게 설명해주세요.",
-            tools=[change_color],
-            automatic_function_calling=types.AutomaticFunctionCallingConfig(
-                disable = False,
-                maximum_remote_calls=10
-            )
+            tools=[change_color]
         )
     )
 ```
@@ -666,7 +662,7 @@ if "chat_session" not in st.session_state:
 - `tools=[change_color]`처럼 함수를 그대로 넘깁니다. SDK가 함수 이름, 타입 힌트(`hex_code: str`), docstring(함수 바로 아래 `"""`로 감싼 설명)을 읽어 도구 설명서를 만들고 제미나이에게 보냅니다.
 - 제미나이는 이 설명서만 보고 함수를 언제, 어떤 값으로 부를지 정합니다. 그래서 docstring은 주석이 아니라 제미나이가 읽는 글입니다. 타입 힌트가 없으면 오류가 납니다.
 - 함수가 돌려준 사전은 `function_response`의 `result`에 담겨 제미나이에게 돌아갑니다. 제미나이는 이것을 읽고 답을 씁니다.
-- `automatic_function_calling`을 켜 두었습니다. 그래서 `send_message` 한 번 안에서 SDK가 함수 실행과 결과 전달까지 알아서 합니다. `maximum_remote_calls=10`은 그 안에서 제미나이에게 요청을 보내는 횟수의 한도입니다.
+- `send_message` 한 번 안에서 SDK가 함수 실행과 결과 전달까지 알아서 합니다. 이 기능(automatic function calling)은 기본으로 켜져 있어서 따로 설정하지 않아도 됩니다. 그 안에서 제미나이에게 요청을 보내는 횟수는 최대 10번입니다.
 - 시스템 프롬프트에는 "반드시 `change_color` 도구를 호출해서"라고 적었습니다. 도구를 부를지는 제미나이가 판단하므로, 언제 불러야 하는지 시스템 프롬프트로 알려 줍니다.
 
 **기록 그리기: 파트 종류마다 `if`**

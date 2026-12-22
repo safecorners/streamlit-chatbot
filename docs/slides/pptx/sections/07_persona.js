@@ -1,13 +1,13 @@
 "use strict";
 /** 7 페르소나로 익히는 시스템 프롬프트 (7-01 ~ 7-05) */
-const { T, T0, B, G } = require("./area");
+const { T } = require("./area");
 const { makeFigures } = require("./figures");
 const { makeLayouts } = require("./layouts");
 
 module.exports = (d, SEC) => {
-  const { HEX, TINT, M, R } = d;
-  const { COLOR, label, line, paper } = makeFigures(d);
-  const { twoSides, codeWithNotes } = makeLayouts(d); // 구간 6과 같은 모양
+  const { HEX, TINT } = d;
+  const { COLOR, line, paper } = makeFigures(d);
+  const { twoSides, threeSides, codeWithNotes } = makeLayouts(d); // 구간 6과 같은 모양
   const FILE = "persona.py";
   const range = (from, to) => Array.from({ length: to - from + 1 }, (_, i) => from + i);
 
@@ -58,7 +58,7 @@ module.exports = (d, SEC) => {
     ], { file: FILE, right: "chatbot.py에서 더한 줄", hc: 2.75, focus: [3] });
     s.addNotes(
       "[7-02 라이브코딩 해설 · 페르소나 (1/2)] examples/04_persona/persona.py 1~3행(줄 번호는 파일과 같다). 03_chatbot과 달라진 곳은 3행 from google.genai import types 한 줄(노란 줄).\n" +
-        "말로: google.genai 안의 types에는 제미나이에 보낼 설정이나 내용을 담는 틀(클래스)이 모여 있다. 이번 차시에서 쓰는 것은 대화 설정을 담는 types.GenerateContentConfig(다음 장)와, 구간 8에서 쓰는 types.AutomaticFunctionCallingConfig다. 2행 genai는 2차시에서 genai.Client로 연결 객체를 만들 때 썼다."
+        "말로: google.genai 안의 types에는 제미나이에 보낼 설정이나 내용을 담는 틀(클래스)이 모여 있다. 이번 차시에서 쓰는 것은 대화 설정을 담는 types.GenerateContentConfig(다음 장)다. 2행 genai는 2차시에서 genai.Client로 연결 객체를 만들 때 썼다."
     );
   }
 
@@ -85,7 +85,7 @@ module.exports = (d, SEC) => {
     s.addNotes(
       "[7-03 라이브코딩 해설 · 페르소나 (2/2)] examples/04_persona/persona.py 27~33행(줄 번호는 파일과 같다). 03_chatbot과 달라진 곳(노란 줄): 30~32행 config=types.GenerateContentConfig(system_instruction=...).\n" +
         "말로: 챗 세션을 만들 때 config 객체에 시스템 프롬프트를 담아 넘긴다. 03 챗봇은 client.chats.create(model=MODEL_NAME) 한 줄이었다(chatbot.py 27행). 여기에 config를 더하느라 여러 줄로 나눴다. config는 types.GenerateContentConfig로 만든 설정 객체이고, 그 안의 system_instruction에 시스템 프롬프트 문장을 넣는다. 세션을 만들 때 한 번만 넘기므로 시스템 프롬프트는 대화 메시지가 아니라 세션의 설정이다. 그래서 get_history()에 들어가지 않고 사용자 화면에도 노출되지 않는다.\n" +
-        "구간 8에서 같은 config 안에 tools를 더한다(8-04에서 코드로 본다).\n" +
+        "구간 8에서 같은 config 안에 tools를 더한다(8-07에서 코드로 본다).\n" +
         "실행(말로, 옛 S3-05 실습 1 장을 지워 화면에는 없음): 터미널 클릭 → Ctrl + C로 03 챗봇 종료 → uv run streamlit run examples/04_persona/persona.py → 고양이에게 말 걸기. 고양이 말투(\"야옹!\")로 대답하는지 확인."
     );
   }
@@ -95,19 +95,11 @@ module.exports = (d, SEC) => {
     const s = d.slide("7-04", "CONTENT", SEC);
     d.header(s, { kicker: "개념 해부 · 시스템 프롬프트 3요소", title: "좋은 시스템 프롬프트의 3요소" });
     // 2026-12-21 사용자 결정: 흰 카드 세 장을 7-01과 같은 큰 글자 상자 세 장으로.
-    const cw = (M.W - G * 2) / 3;
-    [
-      { big: "역할", tone: TINT.blue, color: COLOR.laptop, what: "챗봇이 누구인지", ex: ["“너는 초등학생에게", "과학을 알려 주는", "로봇 선생님이야.”"] },
-      { big: "말투", tone: TINT.violet, color: COLOR.api, what: "어떻게 말할지", ex: ["“문장 끝마다", "‘삐빅’을 붙여.”"] },
-      { big: "규칙", tone: TINT.orange, color: COLOR.key, what: "지킬 것과 피할 것", ex: ["“답은 세 문장 이내로", "짧게 해.”"] },
-    ].forEach(({ big, tone, color, what, ex }, i) => {
-      const x = M.L + i * (cw + G), cx = x + cw / 2, y = T0 + 0.45;
-      d.box(s, { x, y: T0, w: cw, h: B - T0, fill: tone.bg, line: null, radius: R.lg });
-      label(s, big, x, y, cw, 1, { size: 48, bold: true, color: tone.fg });
-      label(s, what, x, y + 1.05, cw, 0.5, { size: 22, bold: true, color });
-      line(s, cx - 1.4, y + 1.9, cx + 1.4, y + 1.9, color, 1.25);
-      ex.forEach((t, j) => label(s, t, x, y + 2.2 + j * 0.52, cw, 0.52, { size: 22 }));
-    });
+    threeSides(s, [
+      { big: "역할", tone: TINT.blue, color: COLOR.laptop, name: "챗봇이 누구인지", lines: ["“너는 초등학생에게", "과학을 알려 주는", "로봇 선생님이야.”"] },
+      { big: "말투", tone: TINT.violet, color: COLOR.api, name: "어떻게 말할지", lines: ["“문장 끝마다", "‘삐빅’을 붙여.”"] },
+      { big: "규칙", tone: TINT.orange, color: COLOR.key, name: "지킬 것과 피할 것", lines: ["“답은 세 문장 이내로", "짧게 해.”"] },
+    ]);
     s.addNotes("[7-04 3요소 공식] 역할: 챗봇이 누구인지(\"너는 초등학생에게 과학을 알려 주는 로봇 선생님이야.\"). 말투: 어떻게 말할지(\"문장 끝마다 ‘삐빅’을 붙여.\"). 규칙: 지킬 것과 피할 것(\"답은 세 문장 이내로 짧게 해.\"). 세 가지를 한 문장씩 적어 이어 붙이면 캐릭터가 또렷해진다.\n캐릭터 변신 예시 아이디어(말로): 조선시대 선비 고민 상담소, 단호한 운동 코치, 탐정 추리 봇 등.");
   }
 
@@ -133,7 +125,7 @@ module.exports = (d, SEC) => {
     ], { file: FILE, right: "예시 · 가위바위보 고양이", hc: 3.35, size: 15.5, lh: 1.75, focus: [5], gap: 8 });
     s.addNotes(
       "[7-05 실습] 수정 위치: examples/04_persona/persona.py 31행 system_instruction의 문장 하나만 바꾼다(2026-12-07 사용자 요청: 제목·캡션·입력창 문구는 고치지 않음). 코드 상자는 27~33행.\n" +
-        "화면의 31행은 고친 뒤의 예시(가위바위보 고양이)다. 파일 원래 31행: system_instruction=\"너는 야옹이야. 고양이처럼 말해야해. 야옹!\". 예시 프롬프트는 examples/E2_system_prompt/system_prompt.md(3행 \"너는 야옹이야. 고양이처럼 말해야해. 야옹!\", 7행 \"가위바위보를 할 때 가위를 낼 수 없습니다.\")를 한 줄로 줄인 것이다. 고양이 발로는 가위를 못 낸다는 규칙 한 줄로 캐릭터가 또렷해진다(말로). 긴 프롬프트를 파일로 나누는 방법은 확장 예제 E2(8-10)에서.\n" +
+        "화면의 31행은 고친 뒤의 예시(가위바위보 고양이)다. 파일 원래 31행: system_instruction=\"너는 야옹이야. 고양이처럼 말해야해. 야옹!\". 예시 프롬프트는 examples/E2_system_prompt/system_prompt.md(3행 \"너는 야옹이야. 고양이처럼 말해야해. 야옹!\", 7행 \"가위바위보를 할 때 가위를 낼 수 없습니다.\")를 한 줄로 줄인 것이다. 고양이 발로는 가위를 못 낸다는 규칙 한 줄로 캐릭터가 또렷해진다(말로). 긴 프롬프트를 파일로 나누는 방법은 확장 예제 E2(8-13)에서.\n" +
         "고양이 챗봇이 꺼져 있으면(말로): Ctrl + C 후 uv run streamlit run examples/04_persona/persona.py로 다시 켠다.\n" +
         "새로고침이 필요한 이유(말로): st.session_state에 예전 시스템 프롬프트로 만든 chat_session이 남아 있기 때문에, 새로고침으로 새 세션을 만들어야 바뀐 캐릭터가 적용된다."
    +
