@@ -19,18 +19,23 @@ function makeLayouts(d) {
   /**
    * 비교 장: 큰 글자 두 장(6-09 · 6-16 · 7-01). 2026-12-21 사용자 결정(시안 E).
    * sides: { tone, color, draw(cx, y), big, name(글자 조각 목록), what, until }
+   * big을 글 두 개의 배열로 주면 두 줄로 쓴다(7-01, 2026-12-23 사용자 결정 시안 B). 이때는 top: T에서만 쓴다.
    * top: 상자 위쪽. 부제가 있는 장은 T를 준다(높이가 줄어 줄 사이를 좁힌다).
    */
   const twoSides = (s, sides, { top = T0 } = {}) => {
     const cw = (M.W - G) / 2;
-    const at = top > T0
+    const twoLines = sides.some((side) => Array.isArray(side.big));
+    const at = twoLines
+      ? { y: 0.3, big: 1.35, bigH: 0.9, name: 2.44, rule: 3.1, what: 3.26, until: 3.78, nameSize: 22, whatSize: 22 }
+      : top > T0
       ? { y: 0.35, big: 1.2, bigH: 0.9, name: 2.08, rule: 2.76, what: 2.92, until: 3.44, nameSize: 22, whatSize: 22 }
       : { y: 0.45, big: 1.4, bigH: 0.95, name: 2.35, rule: 3.12, what: 3.32, until: 3.86, nameSize: 20, whatSize: 24 };
     sides.forEach((side, i) => {
       const x = M.L + i * (cw + G), cx = x + cw / 2, y = top + at.y;
       d.box(s, { x, y: top, w: cw, h: B - top, fill: side.tone.bg, line: null, radius: R.lg });
       side.draw(cx, y, side.color);
-      label(s, side.big, x, y + at.big, cw, at.bigH, { size: 44, bold: true, color: side.tone.fg });
+      if (Array.isArray(side.big)) side.big.forEach((t, j) => label(s, t, x, y + at.big - 0.15 + j * 0.57, cw, 0.6, { size: 32, bold: true, color: side.tone.fg }));
+      else label(s, side.big, x, y + at.big, cw, at.bigH, { size: 44, bold: true, color: side.tone.fg });
       label(s, side.name.map(({ text, code }) => ({ text, options: { fontSize: at.nameSize, bold: true, color: side.color, ...(code ? { fontFace: MONO } : {}) } })), x, y + at.name, cw, 0.5);
       line(s, cx - 2.2, y + at.rule, cx + 2.2, y + at.rule, side.color, 1.25);
       label(s, side.what, x, y + at.what, cw, 0.5, { size: at.whatSize, bold: true });
