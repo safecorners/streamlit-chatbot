@@ -31,11 +31,6 @@ module.exports = (d, SEC) => {
       cmds: ["uv run streamlit run app.py"],
       out: ["", "  You can now view your Streamlit app in your browser.", "", "  URL: http://localhost:8501"],
     });
-    s.addNotes(
-      "[3-01 Streamlit 다시 실행하기] 2026-12-20 사용자 요청으로 넣은 장. 구간 3에서 app.py를 고치기 전에 앱이 켜져 있는지 확인한다.\n" +
-        "말로: 구간 2에서 켠 앱이 그대로 돌고 있고 브라우저에 화면이 보이면 이 장은 건너뛴다. 터미널을 닫았거나 Ctrl + C로 껐다면 VS Code 터미널에서 uv run streamlit run app.py를 다시 친다(앞에 꼭 uv run). 브라우저가 저절로 열리지 않으면 주소창에 localhost:8501.\n" +
-        "화면의 출력은 2026-12-23 맥에서 실제로 돌려 본 문구다(로그 줄과 Help agents … 두 줄은 뺌)."
-    );
   }
 
   // ═════════ 3-02 파이썬 함수가 곧 웹 화면 부품 ═════════
@@ -44,14 +39,6 @@ module.exports = (d, SEC) => {
     const s = d.slide("3-02", "CONTENT", SEC);
     d.header(s, { kicker: "직접 작성: app.py · Streamlit 기본 사용법", title: "파이썬 함수가 곧 웹 화면 부품입니다", subtitle: "위에서 아래로 부른 순서 그대로 웹 화면이 됩니다." });
     editorBrowser(s, { lines: APP_PY, size: 24, focus: [3, 5, 7], name: "코드 app.py" }, [{ title: "Streamlit" }, { text: "안녕하세요." }, { button: "저를 눌러주세요!" }, { balloons: true }], LW, { center: true });
-    s.addNotes(
-      "[3-02 직접 작성: app.py] 서버를 켜 둔 채 app.py를 직접 고쳐 타이핑하는 구간의 시작.\n" +
-        "핵심(말로, 화면에는 없음, 2026-12-20 시안 B로 하단 띠를 빼고 줄인 말을 부제로): HTML 없이 파이썬 함수를 위에서 아래로 부른 순서 그대로 웹 화면이 됩니다.\n" +
-        "화면의 브라우저는 그림이다. 노란 줄(st.title · st.text · st.button)과 오른쪽 화면 요소를 손으로 짚으며 잇는다.\n" +
-        "정적 도해 S3(파이썬 함수 ↔ 웹 화면 1:1 대응도, 2026-12-20 화면의 자리 표시를 빼고 그린 브라우저로 대신함): app.py의 함수 호출(st.title, st.text, st.button, st.balloons)과 브라우저 화면 요소를 잇는 선. 만들면 두 창 사이에 긋는다.\n" +
-        "옛 3-02 미션(말로, 2026-12-20 사용자 요청으로 장을 지움): 제목과 인사말을 내 이름으로 바꿔 보세요. st.title · st.text · st.button 안의 문자열을 바꾸고 Ctrl + S로 저장하면 화면에 바로 반영된다(예: 나의 첫 앱 / 안녕하세요, 저는 ○○입니다. / 풍선 날리기).\n" +
-        "다음 단계(말로, 옛 3-02에서 옮김): 버튼을 누를 때만 왜 if st.button(...): 안쪽의 풍선이 날아갈까요? 이제 숫자를 세는 카운터를 만들어 보겠습니다."
-    );
   }
 
   // ═════════ 3-03 라이브코딩 1: 카운터 ═════════
@@ -63,13 +50,6 @@ module.exports = (d, SEC) => {
       subtitle: "버튼을 여러 번 눌러 보세요. 숫자가 올라가나요?",
     });
     editorBrowser(s, { lines: ["import streamlit as st", "", "count = 0", "", 'if st.button("더하기"):', "    count += 1", "", 'st.write("카운트:", count)'], size: 24, name: "코드 app.py" }, [{ button: "더하기" }, { count: 1 }], LW, { scale: 1.5, center: true });
-    s.addNotes(
-      "[3-03 라이브코딩 1] app.py를 덮어쓰고 Ctrl + S. 참고 정답: examples/01_counter/inmemory_counter.py. 실행 확인: “더하기” 버튼을 여러 번 눌러도 카운트가 1에서 멈춘다.\n" +
-        "화면(2026-12-20 시안 B): 오른쪽 브라우저는 여러 번 누른 뒤에도 '카운트: 1'에 멈춘 모습(그림).\n" +
-        "옛 화면(말로, 2026-12-20 시안 B로 화면에서 뺌): 옛 부제 '버튼을 누르면 숫자가 올라가는 카운터?' / 실행 확인 상자 '브라우저에서 \"더하기\" 버튼을 여러 번 눌러 보기 → 아무리 눌러도 카운트가 1에서 멈춤!' / 아래 줄 'app.py 덮어쓰기 후 Ctrl + S · 참고 정답: examples/01_counter/inmemory_counter.py'.\n" +
-        "저장하면 바로 반영(말로): .streamlit/config.toml에 runOnSave = true가 있어 저장(Ctrl + S)할 때마다 브라우저 화면이 자동으로 바뀐다. 이제 에코봇까지는 터미널을 건드리지 않고 app.py만 고쳐 저장하며 바로 결과를 확인한다. 화면이 그대로면 저장했는지(탭의 ●)부터 본다.\n" +
-        "2026-12-23 사용자 요청으로 뺀 것: Always rerun 단추를 켜고, 새로고침 뒤 다시 누르라는 안내. 설정 덕분에 단추가 나오지 않고 새로고침 뒤에도 자동으로 바뀐다."
-    );
   }
 
   // ═════════ 3-04 원리 해부: 스크립트 전체를 다시 실행 ═════════
@@ -87,13 +67,6 @@ module.exports = (d, SEC) => {
       x: M.L, y: T, w: M.W, h: (M.W * 780) / 1920, sec: 14, name: "모션 도해 M1 1막",
       alt: "더하기 버튼을 세 번 누르는 동안 코드가 첫 줄부터 다시 실행되어 변수 count가 매번 0으로 돌아갔다가 1이 되는 모습",
     });
-    s.addNotes(
-      "[3-04 원리 해부]\n" +
-        "핵심(말로, 화면에는 없음, 2026-12-20 시안 B로 오른쪽 단계 카드 네 개를 노트로 옮김): ① 버튼을 누르면 Streamlit은 스크립트 전체를 맨 위 첫 줄부터 다시 실행합니다. ② count = 0이 다시 실행되어 숫자가 매번 0으로 돌아갑니다. ③ 방금 눌린 실행에서만 st.button(\"더하기\")가 True가 되어 1이 더해집니다. ④ 다시 눌러도 똑같이 0 → 1이 반복됩니다.\n" +
-        "영상(모션 도해 M1 1막, 14초, 소리 없음): 다음(클릭·화살표)을 누르면 시작하고, 재생 중 영상을 누르면 멈춘다. 4쪽과 같은 코드에서 노란 띠가 실행 중인 줄이다.\n" +
-        "짚을 곳: 첫 번째 누름은 천천히 0 → 1. 두 번째 누름에서 빨간 화살표가 첫 줄로 돌아가고 3번째 줄 count = 0이 빨갛게 켜질 때 '1이 다시 0이 되었다'고 말한다. 세 번째는 같은 흐름을 빠르게 되풀이한다. 마지막 장면에서 멈춘다.\n" +
-        `영상 파일 ${MEDIA}/rerun-variable-lines.mp4 (다른 모양: ${MEDIA}/rerun-variable.mp4)`
-    );
   }
 
   // ═════════ 3-05 라이브코딩 2: st.session_state ═════════
@@ -112,15 +85,6 @@ module.exports = (d, SEC) => {
         lines: ["import streamlit as st", "", 'if "count" not in st.session_state:', "    st.session_state.count = 0", "", 'if st.button("더하기"):', "    st.session_state.count += 1", "", 'st.write("카운트:", st.session_state.count)'],
       },
       [{ button: "더하기" }, { count: 3 }], LW, { scale: 1.5, center: true }
-    );
-    s.addNotes(
-      "핵심(말로, 화면에는 없음, 2026-12-21 옛 제목·부제): st.session_state는 다시 실행되어도 지워지지 않는 저장소입니다. 처음 한 번만 만들어 st.session_state에 두면, 다시 실행되어도 값이 남아 있습니다.\n" +
-      "(말로) 카운터 코드에서 세 군데만 바꿉니다. 노란 줄을 고치고 버튼을 여러 번 눌러 보세요. 이번에는 숫자가 올라가나요?\n" +
-      "[3-05 라이브코딩 2] 바뀌는 3곳: ① 아직 저장소에 없을 때(맨 처음 한 번만) 0으로 만들기 ② 저장소 값 1 증가 ③ 저장소 값 출력. 참고 정답: examples/01_counter/session_counter.py\n" +
-        "화면(2026-12-20 시안 B): 코드의 '# 변경 ①②③' 주석 세 줄은 빼고 노란 줄로 대신한다(주석은 말로). 오른쪽 브라우저는 세 번 누른 뒤 '카운트: 3'(그림). 참고 정답 줄과 코드 머리 '바뀌는 줄을 노랗게 표시'도 화면에서 뺌.\n" +
-        "자리 표시 M1 2막(모션 도해 rerun-session-state, 2026-12-20 시안 B로 화면의 자리 표시를 빼고 노트로. 영상을 띄워 보여 줄 수 있다): if \"count\" not in st.session_state: 조건 덕분에 두 번째 실행부터 초기화 줄을 건너뛰고 숫자가 1 → 2 → 3으로 누적된다. 핵심 문구 = st.session_state에 둔 값은 다시 실행되어도 사라지지 않습니다.\n" +
-        `이미 있는 파일 ${MEDIA}/rerun-session-state.mp4\n` +
-        "새로고침 확인(말로, 옛 3-06 '언제까지 기억하고 언제 지워질까?' 장을 2026-12-21 사용자 요청으로 지워 화면에는 없음): 숫자가 올라간 것을 본 뒤 F5를 한 번 누른다. 카운트가 0으로 돌아간다. st.session_state는 버튼을 눌러 다시 실행될 때는 남지만, 새로고침하면 새로 시작하면서 지워진다. 페르소나를 바꾼 뒤 F5를 누르는 까닭(7-05)이 이것이다."
     );
   }
 
@@ -144,10 +108,5 @@ module.exports = (d, SEC) => {
       x: PANEL.x + PANEL.padX, y: 2.95, w: PANEL.w - PANEL.padX * 2, h: 2.75, file: "기억할 두 줄", numbers: false, size: 34, lh: 1.9, border: true, name: "코드 핵심 패턴",
       lines: ['if "이름" not in st.session_state:', "    st.session_state.이름 = 초기값"],
     });
-    s.addNotes(
-      "[3-06 Streamlit 기본 개념 핵심 요약] 기억할 두 줄: if \"이름\" not in st.session_state: / st.session_state.이름 = 초기값.\n" +
-        "초기값(말로, 화면에는 없음): 카운터에서는 초기값에 숫자 0을 넣었다. 에코봇에서는 대화 기록을 담을 빈 리스트 []를 넣는다.\n" +
-        "에코봇 예고(말로, 화면에는 없음): 숫자(0) 대신 빈 리스트([])를 넣어 두면 지금까지 나눈 대화를 차곡차곡 담아 둘 수 있다."
-    );
   }
 };

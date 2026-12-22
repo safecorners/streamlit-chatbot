@@ -134,7 +134,8 @@ function pyTokens(line, light) {
 }
 
 // ── 도구 묶음 ────────────────────────────────────────────────
-function createDeck({ title, subject }) {
+/** noteText(번호): 그 장의 발표자 노트를 돌려주는 함수(notes.js). 시안 덱처럼 안 주면 노트를 넣지 않는다. */
+function createDeck({ title, subject, noteText }) {
   const pres = new PptxGenJS();
   pres.layout = "LAYOUT_WIDE"; // 13.333 × 7.5 in
   pres.title = title;
@@ -606,9 +607,12 @@ function createDeck({ title, subject }) {
   }
 
   // ── 슬라이드 만들기 ──
+  const made = []; // [슬라이드, 번호]. 노트는 save에서 넣는다(먼저 넣으면 도형 번호가 하나씩 밀린다).
   function slide(id, layout, section) {
     current = id;
-    return pres.addSlide({ masterName: layout, sectionTitle: section });
+    const s = pres.addSlide({ masterName: layout, sectionTitle: section });
+    made.push([s, id]);
+    return s;
   }
 
   /**
@@ -619,8 +623,7 @@ function createDeck({ title, subject }) {
     const m = section.match(/^(\d|부록 [A-Z])\s+(.*?)\s*\(([^()]+)\)\s*$/);
     const num = m ? m[1] : String(n);
     const title = o.title || (m ? m[2] : section);
-    // 2026-12-10 사용자 요청: 오프너 화면에는 구간 시간(예: 20분)을 쓰지 않는다. 시간은 노트에만 남긴다.
-    const time = m ? m[3] : "";
+    // 2026-12-10 사용자 요청: 오프너 화면에는 구간 시간(예: 20분)을 쓰지 않는다. 시간은 노트(notes.js)에만 적는다.
     const sub = o.sub ?? "";
     current = `구간 ${num} 오프너`;
     const s = pres.addSlide({ masterName: `OPENER${((n - 1) % SEC_COLORS.length) + 1}`, sectionTitle: section });
@@ -632,12 +635,13 @@ function createDeck({ title, subject }) {
     if (sub) s.addText(sub, { placeholder: "subtitle" });
     const tw = PANEL.w - PANEL.padX * 2;
     if (estLines([{ text: title, options: { fontSize: 38, bold: true } }], tw) > 2) warn(`오프너 제목이 두 줄을 넘음: ${title}`);
-    s.addNotes(o.notes || `[구간 ${num} 오프너] ${title}${time ? ` (${time})` : ""}`);
+    made.push([s, current]);
     return s;
   }
 
   /** 파일을 쓰고, 테마 색과 한글 폰트를 맞춘다. */
   async function save(outPath) {
+    if (noteText) made.forEach(([s, id]) => s.addNotes(noteText(id)));
     await pres.writeFile({ fileName: outPath });
     const zip = await JSZip.loadAsync(fs.readFileSync(outPath));
     const themePath = "ppt/theme/theme1.xml";
